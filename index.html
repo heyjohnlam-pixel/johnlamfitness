@@ -172,14 +172,15 @@ footer span{color:var(--text2)}
   <div>
     <h1>John Lam <span>Fitness Report</span></h1>
     <div class="header-meta">
-      <span id="snapshot-range">Nov 25 - Dec 1, 2026</span><span>·</span>
-      <span id="snapshot-source">Cronometer food logged through Nov 30 · Apple Health workouts and VO2 max through Nov 27; sleep through Nov 29; resting HR through Nov 30; steps and HRV include Dec 1 partial-day readings · coach targets verified Dec 1 · DEXA x2</span>
+      <span id="snapshot-range">Nov 26 - Dec 2, 2026</span><span>·</span>
+      <span id="snapshot-source">Cronometer food logged through Dec 1 · Apple Health workouts and resting HR through Dec 1; sleep through Nov 30; VO2 max through Nov 27; steps and HRV include Dec 2 partial-day readings · coach targets verified Dec 2 · DEXA x2</span>
     </div>
   </div>
   <div style="text-align:right">
     <label class="scan-badge snapshot-menu">
       <select class="snapshot-select" id="snapshot-select" onchange="setSnapshot(this.value)">
-        <option value="dec01" selected>Latest snapshot -- Dec 1, 2026</option>
+        <option value="dec02" selected>Latest snapshot -- Dec 2, 2026</option>
+        <option value="dec01">Dec 1 snapshot</option>
         <option value="nov30">Nov 30 snapshot</option>
         <option value="nov29">Nov 29 snapshot</option>
         <option value="nov28">Nov 28 snapshot</option>
@@ -231,32 +232,32 @@ footer span{color:var(--text2)}
     <div class="pulse-strip">
       <div class="pulse-intro">
         <div class="pulse-kicker">Rolling 7-day goal pulse</div>
-        <h2 class="pulse-title" id="pulse-title">Nov 25-Dec 1, 2026</h2>
+        <h2 class="pulse-title" id="pulse-title">Nov 26-Dec 2, 2026</h2>
         <div class="pulse-window">Trailing 7 days · today in progress</div>
       </div>
 
       <article class="pulse-metric">
         <div class="pulse-top"><div class="pulse-label">Nutrition + macros</div><span class="pulse-state sync">6 logged · today pending</span></div>
-        <div class="pulse-value">13,830 <small>projected / 17,080 kcal goal</small></div>
-        <div class="pulse-context">11,854 kcal logged · projected 3,250 kcal below goal · <span class="p">P 82%</span> · <span class="c">C 72%</span> · <span class="f">F 89%</span> of daily targets on logged days</div>
-        <div class="pulse-action"><strong>Gap to 7-day targets:</strong> 5,225.8 kcal · P 319.2g · C 741.4g · F 133.8g. Stick to today's usual targets.</div>
-        <div class="pulse-track" role="progressbar" aria-label="Rolling seven-day calories logged" aria-valuemin="0" aria-valuemax="100" aria-valuenow="69"><div class="pulse-fill" style="width:69%"></div></div>
+        <div class="pulse-value">13,984 <small>projected / 17,080 kcal goal</small></div>
+        <div class="pulse-context">11,986 kcal logged · projected 3,096 kcal below goal · <span class="p">P 88%</span> · <span class="c">C 70%</span> · <span class="f">F 88%</span> of daily targets on logged days</div>
+        <div class="pulse-action"><strong>Gap to 7-day targets:</strong> 5,093.9 kcal · P 270.5g · C 773.8g · F 138.7g. Stick to today's usual targets.</div>
+        <div class="pulse-track" role="progressbar" aria-label="Rolling seven-day calories logged" aria-valuemin="0" aria-valuemax="100" aria-valuenow="70"><div class="pulse-fill" style="width:70%"></div></div>
       </article>
 
       <article class="pulse-metric">
-        <div class="pulse-top"><div class="pulse-label">Strength</div><span class="pulse-state focus">2 sessions left</span></div>
-        <div class="pulse-value">1 <small>/ 3 sessions</small></div>
-        <div class="pulse-context">60.6 min · Nov 27 strength session</div>
-        <div class="pulse-action"><strong>Rolling target:</strong> 2 more sessions would close the rolling gap today. Keep your usual training schedule.</div>
-        <div class="pulse-track" role="progressbar" aria-label="Rolling seven-day strength sessions" aria-valuemin="0" aria-valuemax="100" aria-valuenow="33"><div class="pulse-fill strength" style="width:33%"></div></div>
+        <div class="pulse-top"><div class="pulse-label">Strength</div><span class="pulse-state focus">1 session left</span></div>
+        <div class="pulse-value">2 <small>/ 3 sessions</small></div>
+        <div class="pulse-context">124.2 min · Nov 27 and Dec 1 strength sessions</div>
+        <div class="pulse-action"><strong>Rolling target:</strong> One more session would meet the rolling goal. Keep your usual training schedule.</div>
+        <div class="pulse-track" role="progressbar" aria-label="Rolling seven-day strength sessions" aria-valuemin="0" aria-valuemax="100" aria-valuenow="67"><div class="pulse-fill strength" style="width:67%"></div></div>
       </article>
 
       <article class="pulse-metric">
-        <div class="pulse-top"><div class="pulse-label">Daily steps</div><span class="pulse-state focus">19,968 left</span></div>
-        <div class="pulse-value">50,032 <small>/ 70,000 steps</small></div>
-        <div class="pulse-context">49,629 over 6 finished days + 403 today · 57,901 projected at prior pace</div>
-        <div class="pulse-action"><strong>Rolling target:</strong> 19,968 more steps would close the rolling gap. 9,597 more would meet today's usual goal.</div>
-        <div class="pulse-track" role="progressbar" aria-label="Rolling seven-day steps toward seventy thousand" aria-valuemin="0" aria-valuemax="100" aria-valuenow="72"><div class="pulse-fill steps" style="width:72%"></div></div>
+        <div class="pulse-top"><div class="pulse-label">Daily steps</div><span class="pulse-state focus">18,589 left</span></div>
+        <div class="pulse-value">51,411 <small>/ 70,000 steps</small></div>
+        <div class="pulse-context">50,783 over 6 finished days + 628 today · 59,247 projected at prior pace</div>
+        <div class="pulse-action"><strong>Rolling target:</strong> 18,589 more steps would meet the rolling goal. 9,372 more would meet today's usual goal.</div>
+        <div class="pulse-track" role="progressbar" aria-label="Rolling seven-day steps toward seventy thousand" aria-valuemin="0" aria-valuemax="100" aria-valuenow="73"><div class="pulse-fill steps" style="width:73%"></div></div>
       </article>
 
       <article class="pulse-metric">
@@ -271,7 +272,7 @@ footer span{color:var(--text2)}
 
   <!-- TODAY'S LOGGED INTAKE -->
   <div class="cg-full card" style="padding:26px 22px">
-    <div class="card-lbl" style="margin-bottom:4px">Today's logged intake -- Dec 1</div>
+    <div class="card-lbl" style="margin-bottom:4px">Today's logged intake -- Dec 2</div>
     <div style="font-family:var(--sans);font-size:12px;color:var(--text3);margin-bottom:18px">Cronometer has no food entries yet today. Every value remains pending and is excluded from completed-day averages and projections.</div>
     <div class="today-grid">
       <div style="background:var(--bg2);padding:14px 12px;text-align:center"><div style="font-family:var(--mono);font-size:10px;color:var(--text3);text-transform:uppercase;letter-spacing:.08em;margin-bottom:5px">Calories</div><div style="font-size:1.25rem;font-weight:700;color:var(--accent)">Pending</div><div style="font-family:var(--mono);font-size:10px;color:var(--text3);margin-top:2px">target 2,440 kcal</div></div>
@@ -285,7 +286,7 @@ footer span{color:var(--text2)}
       <div><div style="display:flex;justify-content:space-between;margin-bottom:4px"><span style="font-family:var(--sans);font-size:12px;color:var(--text2)">Protein</span><span style="font-family:var(--mono);font-size:11px;color:#66f0c8">Pending</span></div><div style="height:5px;background:var(--border2)"></div></div>
       <div><div style="display:flex;justify-content:space-between;margin-bottom:4px"><span style="font-family:var(--sans);font-size:12px;color:var(--text2)">Fat</span><span style="font-family:var(--mono);font-size:11px;color:#f0b866">Pending</span></div><div style="height:5px;background:var(--border2)"></div></div>
     </div>
-    <div style="padding:12px 14px;background:var(--bg2);border-left:2px solid var(--amber);font-family:var(--sans);font-size:12px;color:var(--text2);line-height:1.6">The projection uses the six prior dates with food entries (Nov 25-30). Today's empty diary is excluded.</div>
+    <div style="padding:12px 14px;background:var(--bg2);border-left:2px solid var(--amber);font-family:var(--sans);font-size:12px;color:var(--text2);line-height:1.6">The projection uses the six completed dates with food entries (Nov 26-Dec 1). Today's empty diary is excluded.</div>
   </div>
 
 </div>
@@ -295,51 +296,52 @@ footer span{color:var(--text2)}
   <div class="st" style="padding-top:0">What's working</div>
   <div class="ins-list">
     <div class="ins"><div class="ins-ic ic">+</div><div><h4>Body recomposition confirmed -- -3.8 lb fat, +3.5 lb lean between DEXA scans</h4><p>Lost 3.8 lb of fat while gaining 3.5 lb of lean mass (Jan 7 to Jun 6). This is genuine recomposition in a deficit -- the ideal outcome of consistent heavy strength training.</p></div></div>
-    <div class="ins"><div class="ins-ic ig">S</div><div><h4>Two strength sessions and two cardio sessions</h4><p>Nov 27 added 60.6 min of strength and 18.8 min on the elliptical. The Nov 26 run and the elliptical count toward cardio; walking does not.</p></div></div>
-    <div class="ins"><div class="ins-ic ic">L</div><div><h4>A full week of food logs is available</h4><p>All seven dates from Nov 24-30 have food entries. Nov 30 logged 154g protein, close to the 155g target.</p></div></div>
-    <div class="ins"><div class="ins-ic ic">P</div><div><h4>Sleep averaged just over seven hours</h4><p>Apple Health averaged about 7h15 across Nov 23-29, with five of seven records reaching seven hours.</p></div></div>
+    <div class="ins"><div class="ins-ic ig">S</div><div><h4>Two strength sessions and two cardio sessions</h4><p>The Dec 1 lift added 63.6 min, on top of 60.6 min on Nov 27. The Nov 26 run and Nov 27 elliptical count toward cardio; walking does not.</p></div></div>
+    <div class="ins"><div class="ins-ic ic">L</div><div><h4>A full week of food logs is available</h4><p>All seven dates from Nov 25 to Dec 1 have food entries. Dec 1 logged 168.2g protein, above the 155g target.</p></div></div>
+    <div class="ins"><div class="ins-ic ic">P</div><div><h4>Sleep averaged just over seven hours</h4><p>Apple Health averaged about 7h05 across Nov 24-30, with four of seven records reaching seven hours.</p></div></div>
   </div>
 
   <div class="st">Watchout areas</div>
   <div class="ins-list">
-    <div class="ins"><div class="ins-ic ia">C</div><div><h4>Carbs are the biggest nutrition gap</h4><p>Nov 24-30 averaged 198.4g carbs (72% of target) and 2,024 logged kcal (83%). No day reached the carb target. Dec 1 intake is unlogged.</p></div></div>
+    <div class="ins"><div class="ins-ic ia">C</div><div><h4>Carbs are the biggest nutrition gap</h4><p>Nov 25-Dec 1 averaged 198.4g carbs (72% of target) and 2,019 logged kcal (83%). No day reached the carb target. Dec 2 intake is unlogged.</p></div></div>
     <div class="ins"><div class="ins-ic ir">V</div><div><h4>VAT increased 81% between DEXA scans -- most important watchout</h4><p>Visceral fat rose from 1.28 to 2.32 lb while all other fat metrics improved. The dashboard cannot identify the cause from these two scans alone. Use the next DEXA scan to confirm the direction and discuss the result with your clinician if it remains elevated.</p></div></div>
-    <div class="ins"><div class="ins-ic ir">T</div><div><h4>Strength and cardio are below their rolling goals</h4><p>Nov 25-Dec 1 has one of three strength sessions and 55.5 of 120 dedicated cardio minutes recorded through Nov 27. The Nov 24 session has rolled out of the pulse.</p></div></div>
-    <div class="ins"><div class="ins-ic ia">R</div><div><h4>Steps remain below the daily goal</h4><p>Steps averaged 7,838 across Nov 24-30. Nov 26 and 27 reached 10,000; the other five days did not.</p></div></div>
+    <div class="ins"><div class="ins-ic ir">T</div><div><h4>Strength and cardio are below their rolling goals</h4><p>Nov 26-Dec 2 has two of three strength sessions and 55.5 of 120 dedicated cardio minutes. Walking does not count toward that cardio goal.</p></div></div>
+    <div class="ins"><div class="ins-ic ia">R</div><div><h4>Steps remain below the daily goal</h4><p>Steps averaged 8,109 across Nov 25-Dec 1. Nov 26 and 27 reached 10,000; the other five days did not.</p></div></div>
   </div>
 
   <div class="st">Top 3 actions this week</div>
   <div class="ins-list">
     <div class="ins"><div class="ins-ic ic">1</div><div><h4>Plan carbs earlier in the day</h4><p>Pre-log a carb serving with lunch and dinner, then use the usual 2,440 kcal, 155g protein, 275g carbs, and 80g fat targets to check the plan.</p></div></div>
     <div class="ins"><div class="ins-ic ic">2</div><div><h4>Book the next strength and cardio sessions</h4><p>Put your next strength session and a dedicated cardio session on the calendar. Keep your usual session lengths instead of trying to close the rolling gaps today.</p></div></div>
-    <div class="ins"><div class="ins-ic ic">3</div><div><h4>Build steps into the day</h4><p>Use a walk break to work toward 10,000 steps and keep the sleep routine that gave you five seven-hour nights.</p></div></div>
+    <div class="ins"><div class="ins-ic ic">3</div><div><h4>Build steps into the day</h4><p>Use a walk break to work toward 10,000 steps and aim for a consistent bedtime.</p></div></div>
   </div>
 </div>
 
 <!-- ── TRAINING ──────────────────────────────────────────── -->
 <div id="training" class="section">
   <div class="sg">
-    <div class="sc"><div class="lbl">Dedicated workouts</div><div class="val">4</div><div class="sub">Nov 21-27 · 3 workout days</div></div>
-    <div class="sc"><div class="lbl">Strength sessions</div><div class="val">2</div><div class="sub">139.7 min · goal 3 sessions</div></div>
+    <div class="sc"><div class="lbl">Dedicated workouts</div><div class="val">4</div><div class="sub">Nov 25-Dec 1 · 3 workout days</div></div>
+    <div class="sc"><div class="lbl">Strength sessions</div><div class="val">2</div><div class="sub">124.2 min · goal 3 sessions</div></div>
     <div class="sc"><div class="lbl">Cardio sessions</div><div class="val">2</div><div class="sub">Run + elliptical</div></div>
-    <div class="sc"><div class="lbl">Workout volume</div><div class="val">195<sup>min</sup></div><div class="sub">Strength + dedicated cardio</div></div>
+    <div class="sc"><div class="lbl">Workout volume</div><div class="val">180<sup>min</sup></div><div class="sub">Strength + dedicated cardio</div></div>
     <div class="sc"><div class="lbl">Cardio target</div><div class="val">120<sup>min</sup></div><div class="sub">55.5 min logged · walking excluded</div></div>
-    <div class="sc"><div class="lbl">Longest session</div><div class="val">79<sup>min</sup></div><div class="sub">Strength · Nov 24</div></div>
+    <div class="sc"><div class="lbl">Longest session</div><div class="val">64<sup>min</sup></div><div class="sub">Strength · Dec 1</div></div>
   </div>
 
   <div class="cg2">
     <div class="card">
-      <div class="card-lbl">Training volume -- Nov 21-27</div>
+      <div class="card-lbl">Training volume -- Nov 25-Dec 1</div>
       <div class="legend">
         <div class="li"><div class="ld" style="background:#a066f0"></div>Strength</div>
         <div class="li"><div class="ld" style="background:#66f0c8"></div>Dedicated cardio</div>
       </div>
-      <div style="position:relative;height:220px"><canvas id="trainChart" role="img" aria-label="Dedicated training volume by type for November 21 to 27"></canvas></div>
-      <div style="font-size:12px;color:var(--text3);line-height:1.55;margin-top:12px">No workouts newer than Nov 27 were available on Dec 1. The chart shows the latest seven days ending at that workout cutoff. Walking is excluded from cardio and workout totals. The cardio goal is 120 min per seven days.</div>
+      <div style="position:relative;height:220px"><canvas id="trainChart" role="img" aria-label="Dedicated training volume by type from November 25 to December 1"></canvas></div>
+      <div style="font-size:12px;color:var(--text3);line-height:1.55;margin-top:12px">The chart shows the seven completed days through Dec 1. The newest workout is the Dec 1 strength session. Walking is excluded from cardio and workout totals. The cardio goal is 120 min per seven days.</div>
     </div>
     <div class="card">
       <div class="card-lbl">Recent sessions</div>
       <div style="display:flex;flex-direction:column">
+        <div style="padding:9px 0;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;align-items:center"><div><div style="font-size:13px;font-weight:600">Strength · Dec 1</div><div style="font-size:12px;color:var(--text3);margin-top:1px">63.6 min · Apple Health</div></div><div style="font-family:var(--mono);font-size:12px;color:var(--accent2)">222 active kcal</div></div>
         <div style="padding:9px 0;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;align-items:center"><div><div style="font-size:13px;font-weight:600">Elliptical · Nov 27</div><div style="font-size:12px;color:var(--text3);margin-top:1px">18.8 min · Apple Health</div></div><div style="font-family:var(--mono);font-size:12px;color:var(--accent2)">161 active kcal</div></div>
         <div style="padding:9px 0;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;align-items:center"><div><div style="font-size:13px;font-weight:600">Strength · Nov 27</div><div style="font-size:12px;color:var(--text3);margin-top:1px">60.6 min · Apple Health</div></div><div style="font-family:var(--mono);font-size:12px;color:var(--accent2)">232 active kcal</div></div>
         <div style="padding:9px 0;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;align-items:center"><div><div style="font-size:13px;font-weight:600">Run · Nov 26</div><div style="font-size:12px;color:var(--text3);margin-top:1px">36.7 min · 2.87 mi</div></div><div style="font-family:var(--mono);font-size:12px;color:var(--accent2)">266 active kcal</div></div>
@@ -407,11 +409,11 @@ footer span{color:var(--text2)}
   <div class="macro-flag" role="note" aria-label="Macro watchout from the latest complete week">
     <div class="macro-flag-head">
       <div class="macro-flag-icon">!</div>
-      <div><div class="macro-flag-kicker">Macro watchout</div><div class="macro-flag-period">Latest complete week · Nov 24-30</div></div>
+      <div><div class="macro-flag-kicker">Macro watchout</div><div class="macro-flag-period">Latest complete week · Nov 25-Dec 1</div></div>
     </div>
     <div class="macro-flag-signals">
       <span class="macro-chip low">Carbs -76.6g/day</span>
-      <span class="macro-chip low">Protein -19.8g/day</span>
+      <span class="macro-chip low">Protein -21.6g/day</span>
       <span class="macro-chip low">Fat -6.3g/day</span>
     </div>
     <div class="macro-flag-action"><strong>For the next few days:</strong> pre-log carb portions at lunch and dinner. Keep the usual daily targets; there's no need to make up last week's gap.</div>
@@ -419,33 +421,33 @@ footer span{color:var(--text2)}
 
   <!-- LATEST GUIDANCE BANNER -->
   <div class="cg-full card" style="border:1px solid rgba(200,240,102,.2);background:rgba(200,240,102,.04)">
-    <div style="font-family:var(--sans);font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);margin-bottom:14px">Nutrition insights -- Nov 24-30</div>
+    <div style="font-family:var(--sans);font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);margin-bottom:14px">Nutrition insights -- Nov 25-Dec 1</div>
     <div style="display:flex;flex-direction:column;gap:14px">
       <div style="display:flex;gap:13px;align-items:flex-start"><div style="width:26px;height:26px;background:rgba(200,240,102,.12);border-radius:2px;display:flex;align-items:center;justify-content:center;font-family:var(--sans);font-size:12px;font-weight:700;color:#c8f066;flex-shrink:0">1</div><div><div style="font-size:13px;font-weight:600;margin-bottom:3px">Targets remain verified and unchanged</div><div style="font-size:13px;color:var(--text2);line-height:1.65">Cronometer and the newest populated coach block both show 2,440 kcal, 155g protein, 275g carbs, and 80g fat. Blank future coach blocks are treated as missing, not zero.</div></div></div>
-      <div style="display:flex;gap:13px;align-items:flex-start"><div style="width:26px;height:26px;background:rgba(240,184,102,.12);border-radius:2px;display:flex;align-items:center;justify-content:center;font-family:var(--sans);font-size:12px;font-weight:700;color:#f0b866;flex-shrink:0">2</div><div><div style="font-size:13px;font-weight:600;margin-bottom:3px">Logged intake averaged 2,024 kcal</div><div style="font-size:13px;color:var(--text2);line-height:1.65">That's 416 kcal below the daily target, or 83% of plan. Nov 26 was the only day above 2,440 kcal.</div></div></div>
+      <div style="display:flex;gap:13px;align-items:flex-start"><div style="width:26px;height:26px;background:rgba(240,184,102,.12);border-radius:2px;display:flex;align-items:center;justify-content:center;font-family:var(--sans);font-size:12px;font-weight:700;color:#f0b866;flex-shrink:0">2</div><div><div style="font-size:13px;font-weight:600;margin-bottom:3px">Logged intake averaged 2,019 kcal</div><div style="font-size:13px;color:var(--text2);line-height:1.65">That's 421 kcal below the daily target, or 83% of plan. Nov 26 was the only day above 2,440 kcal.</div></div></div>
       <div style="display:flex;gap:13px;align-items:flex-start"><div style="width:26px;height:26px;background:rgba(160,102,240,.12);border-radius:2px;display:flex;align-items:center;justify-content:center;font-family:var(--sans);font-size:12px;font-weight:700;color:#a066f0;flex-shrink:0">3</div><div><div style="font-size:13px;font-weight:600;margin-bottom:3px">Carbs were below target all seven days</div><div style="font-size:13px;color:var(--text2);line-height:1.65">Carbs averaged 198.4g (72% of target). Protein reached target on two days and fat on three.</div></div></div>
     </div>
   </div>
 
   <div class="sg">
-    <div class="sc"><div class="lbl">Avg calories</div><div class="val">2,024</div><div class="sub">Target 2,440 <span class="ta">83%</span> n=7</div></div>
-    <div class="sc"><div class="lbl">Avg protein</div><div class="val">135.2<sup>g</sup></div><div class="sub">Target 155g <span class="ta">87%</span></div></div>
+    <div class="sc"><div class="lbl">Avg calories</div><div class="val">2,019</div><div class="sub">Target 2,440 <span class="ta">83%</span> n=7</div></div>
+    <div class="sc"><div class="lbl">Avg protein</div><div class="val">133.4<sup>g</sup></div><div class="sub">Target 155g <span class="ta">86%</span></div></div>
     <div class="sc"><div class="lbl">Avg carbs</div><div class="val">198.4<sup>g</sup></div><div class="sub">Target 275g <span class="ta">72%</span></div></div>
     <div class="sc"><div class="lbl">Avg fat</div><div class="val">73.7<sup>g</sup></div><div class="sub">Target 80g <span class="ta">92%</span></div></div>
     <div class="sc"><div class="lbl">Within 5% of current target</div><div class="val">0 / 7</div><div class="sub">Calories · target 2,440</div></div>
-    <div class="sc"><div class="lbl">Days with food entries</div><div class="val">7 / 7</div><div class="sub">Nov 24-30 · Dec 1 pending</div></div>
+    <div class="sc"><div class="lbl">Days with food entries</div><div class="val">7 / 7</div><div class="sub">Nov 25-Dec 1 · Dec 2 pending</div></div>
   </div>
 
   <div class="cg-eq">
     <div class="card">
-      <div class="card-lbl">Daily calories -- Nov 24-30</div>
+      <div class="card-lbl">Daily calories -- Nov 25-Dec 1</div>
       <div class="legend"><div class="li"><div class="ld" style="background:#c8f066"></div>Calories</div><div class="li"><div class="ld" style="background:#3a5a2a;height:2px;border-radius:0;width:14px"></div>Current target 2,440</div></div>
-      <div style="position:relative;height:200px"><canvas id="calW2" role="img" aria-label="Daily calorie intake November 24 to 30"></canvas></div>
+      <div style="position:relative;height:200px"><canvas id="calW2" role="img" aria-label="Daily calorie intake November 25 to December 1"></canvas></div>
     </div>
     <div class="card">
-      <div class="card-lbl">Daily carbs -- Nov 24-30</div>
+      <div class="card-lbl">Daily carbs -- Nov 25-Dec 1</div>
       <div class="legend"><div class="li"><div class="ld" style="background:#a066f0"></div>Carbs (g)</div><div class="li"><div class="ld" style="background:#3a2a5a;height:2px;border-radius:0;width:14px"></div>Current target 275g</div></div>
-      <div style="position:relative;height:200px"><canvas id="carbW2" role="img" aria-label="Daily carb intake November 24 to 30"></canvas></div>
+      <div style="position:relative;height:200px"><canvas id="carbW2" role="img" aria-label="Daily carb intake November 25 to December 1"></canvas></div>
     </div>
   </div>
 
@@ -467,27 +469,27 @@ footer span{color:var(--text2)}
 <!-- ── RECOVERY ──────────────────────────────────────────── -->
 <div id="recovery" class="section">
   <div class="sg">
-    <div class="sc"><div class="lbl">HRV average</div><div class="val">48.7<sup>ms</sup></div><div class="sub">Range 37.8-66.3 · Nov 24-30</div></div>
-    <div class="sc"><div class="lbl">RHR average</div><div class="val">54.7<sup>bpm</sup></div><div class="sub">Range 47-62 · 7 of 7 days Nov 24-30</div></div>
+    <div class="sc"><div class="lbl">HRV average</div><div class="val">51.0<sup>ms</sup></div><div class="sub">Range 37.8-66.3 · Nov 25-Dec 1</div></div>
+    <div class="sc"><div class="lbl">RHR average</div><div class="val">54.6<sup>bpm</sup></div><div class="sub">Range 47-62 · 7 of 7 days Nov 25-Dec 1</div></div>
     <div class="sc"><div class="lbl">VO2 max</div><div class="val">47.6</div><div class="sub">Latest Nov 27 · 48.6 on Nov 26</div></div>
-    <div class="sc"><div class="lbl">Sleep average</div><div class="val">7.2<sup>h</sup></div><div class="sub">About 7h15 · Apple Health Nov 23-29</div></div>
+    <div class="sc"><div class="lbl">Sleep average</div><div class="val">7.1<sup>h</sup></div><div class="sub">About 7h05 · Apple Health Nov 24-30</div></div>
     <div class="sc"><div class="lbl">Weight average</div><div class="val">137.2<sup>lb</sup></div><div class="sub">7 coach check-ins Nov 22-28 · range 135.2-138.4</div></div>
-    <div class="sc"><div class="lbl">Steps average</div><div class="val">8,071</div><div class="sub">2 of 7 days at 10k · Nov 24-30</div></div>
+    <div class="sc"><div class="lbl">Steps average</div><div class="val">8,109</div><div class="sub">2 of 7 days at 10k · Nov 25-Dec 1</div></div>
   </div>
 
   <div class="cg-eq">
     <div class="card">
-      <div class="card-lbl">HRV -- Nov 24-30</div>
-      <div class="legend"><div class="li"><div class="ld" style="background:#a066f0"></div>HRV (ms)</div><div class="li"><div class="ld" style="background:#3a3a5a;height:2px;border-radius:0;width:14px"></div>Average (48.7ms)</div></div>
-      <div style="position:relative;height:200px"><canvas id="hrvChart" role="img" aria-label="HRV trend November 24 to 30"></canvas></div>
-      <div style="font-size:12px;color:var(--text3);line-height:1.55;margin-top:12px">Nov 30 HRV was 45.4ms and resting heart rate was 53 bpm. Dec 1 HRV was 66.2ms at the refresh and is excluded from the completed-week average.</div>
+      <div class="card-lbl">HRV -- Nov 25-Dec 1</div>
+      <div class="legend"><div class="li"><div class="ld" style="background:#a066f0"></div>HRV (ms)</div><div class="li"><div class="ld" style="background:#3a3a5a;height:2px;border-radius:0;width:14px"></div>Average (51.0ms)</div></div>
+      <div style="position:relative;height:200px"><canvas id="hrvChart" role="img" aria-label="HRV trend November 25 to December 1"></canvas></div>
+      <div style="font-size:12px;color:var(--text3);line-height:1.55;margin-top:12px">Dec 1 HRV was 64.2ms and resting heart rate was 54 bpm. Dec 2 HRV was 54.7ms at refresh and is excluded from the completed-day average.</div>
     </div>
     <div class="card">
-      <div class="card-lbl">Sleep -- Nov 23-29</div>
-      <div style="position:relative;height:180px;margin-bottom:16px"><canvas id="sleepChart" role="img" aria-label="Apple Health sleep duration November 23 to 29"></canvas></div>
+      <div class="card-lbl">Sleep -- Nov 24-30</div>
+      <div style="position:relative;height:180px;margin-bottom:16px"><canvas id="sleepChart" role="img" aria-label="Apple Health sleep duration November 24 to 30"></canvas></div>
       <div style="padding:10px 0;border-top:1px solid var(--border)">
         <div style="font-size:13px;font-weight:600;margin-bottom:4px">7 of 7 nights recorded</div>
-        <div style="font-size:13px;color:var(--text2);line-height:1.6">Apple Health averaged about 7h15, with five records at seven hours or more. Apple Health lists about 8h18 on Nov 28; the coach check-in lists 5h41. The chart uses Apple Health only.</div>
+        <div style="font-size:13px;color:var(--text2);line-height:1.6">Apple Health averaged about 7h05, with four records at seven hours or more. Apple Health lists about 8h18 on Nov 28; the coach check-in lists 5h41. The chart uses Apple Health only.</div>
       </div>
     </div>
   </div>
@@ -498,11 +500,11 @@ footer span{color:var(--text2)}
       <div style="position:relative;height:160px"><canvas id="vo2Chart" role="img" aria-label="VO2 max readings November 6 to 27"></canvas></div>
     </div>
     <div class="card">
-      <div class="card-lbl">Daily steps -- Nov 24-30</div>
+      <div class="card-lbl">Daily steps -- Nov 25-Dec 1</div>
       <div class="legend"><div class="li"><div class="ld" style="background:#66f0c8"></div>10k+</div><div class="li"><div class="ld" style="background:#f06666"></div>Below 10k</div><div class="li"><div class="ld" style="background:#f0b866;height:2px;border-radius:0;width:14px"></div>10k target</div></div>
-      <div style="position:relative;height:180px;margin-bottom:16px"><canvas id="stepsChart" role="img" aria-label="Daily steps November 24 to 30"></canvas></div>
+      <div style="position:relative;height:180px;margin-bottom:16px"><canvas id="stepsChart" role="img" aria-label="Daily steps November 25 to December 1"></canvas></div>
       <div style="padding:10px 0;border-top:1px solid var(--border)">
-        <div style="font-size:13px;font-weight:600;margin-bottom:4px">7,838 steps per day</div>
+        <div style="font-size:13px;font-weight:600;margin-bottom:4px">8,109 steps per day</div>
         <div style="font-size:13px;color:var(--text2);line-height:1.6">Nov 26 and 27 reached 10,000 steps (15,192 and 10,463). Today's partial count appears in Strategy, not in this average.</div>
       </div>
     </div>
@@ -512,8 +514,8 @@ footer span{color:var(--text2)}
 </main>
 
 <footer>
-  <p>John Lam -- Fitness Dashboard -- <span id="footer-range">Nov 25-Dec 1, 2026 rolling 7-day pulse</span></p>
-  <p>Nutrition: <span id="footer-nutrition">Nov 25-30 logged; Dec 1 pending</span> -- <span id="footer-updated">Updated Dec 1, 2026</span></p>
+  <p>John Lam -- Fitness Dashboard -- <span id="footer-range">Nov 26-Dec 2, 2026 rolling 7-day pulse</span></p>
+  <p>Nutrition: <span id="footer-nutrition">Nov 26-Dec 1 logged; Dec 2 pending</span> -- <span id="footer-updated">Updated Dec 2, 2026</span></p>
 </footer>
 
 <script>
@@ -525,13 +527,13 @@ function showTab(id,el){
 }
 
 const snapshots={
-  dec01:{
-    range:'Nov 25 - Dec 1, 2026',
-    source:'Cronometer food logged through Nov 30 - Apple Health workouts and VO2 max through Nov 27; sleep through Nov 29; resting HR through Nov 30; steps and HRV include Dec 1 partial-day readings - coach targets verified Dec 1 - DEXA x2',
-    badge:'Latest snapshot -- Dec 1, 2026',
-    footerRange:'Nov 25-Dec 1, 2026 rolling 7-day pulse',
-    footerNutrition:'Nov 25-30 logged; Dec 1 pending',
-    updated:'Updated Dec 1, 2026'
+  dec02:{
+    range:'Nov 26 - Dec 2, 2026',
+    source:'Cronometer food logged through Dec 1 - Apple Health workouts and resting HR through Dec 1; sleep through Nov 30; VO2 max through Nov 27; steps and HRV include Dec 2 partial-day readings - coach targets verified Dec 2 - DEXA x2',
+    badge:'Latest snapshot -- Dec 2, 2026',
+    footerRange:'Nov 26-Dec 2, 2026 rolling 7-day pulse',
+    footerNutrition:'Nov 26-Dec 1 logged; Dec 2 pending',
+    updated:'Updated Dec 2, 2026'
   },
   nov23:{
     range:'Nov 17 - Nov 23, 2026',
@@ -567,6 +569,7 @@ const snapshots={
   }
 };
 const snapshotPages={
+  dec01:'snapshots/dec-01-2026.html',
   nov30:'snapshots/nov-30-2026.html',
   nov29:'snapshots/nov-29-2026.html',
   nov28:'snapshots/nov-28-2026.html',
@@ -596,7 +599,7 @@ const snapshotPages={
   jun:'snapshots/jun-14-2026.html'
 };
 function setSnapshot(id){
-  if(id!=='dec01'){
+  if(id!=='dec02'){
     window.location.href=snapshotPages[id];
     return;
   }
@@ -608,7 +611,7 @@ function setSnapshot(id){
   document.getElementById('footer-updated').textContent=s.updated;
   document.getElementById('snapshot-select').value=id;
 }
-setSnapshot('dec01');
+setSnapshot('dec02');
 
 // -- CHARTS --
 const gc='rgba(255,255,255,0.05)',tc='#7a7672';
@@ -617,10 +620,10 @@ const base=(extra={})=>({responsive:true,maintainAspectRatio:false,plugins:{lege
 
 // Training chart
 new Chart(document.getElementById('trainChart'),{type:'bar',data:{
-  labels:['Nov 21','Nov 22','Nov 23','Nov 24','Nov 25','Nov 26','Nov 27'],
+  labels:['Nov 25','Nov 26','Nov 27','Nov 28','Nov 29','Nov 30','Dec 1'],
   datasets:[
-    {label:'Strength',data:[0,0,0,79.09,0,0,60.62],backgroundColor:'#a066f0'},
-    {label:'Dedicated cardio',data:[0,0,0,0,0,36.73,18.77],backgroundColor:'#66f0c8'}
+    {label:'Strength',data:[0,0,60.62,0,0,0,63.58],backgroundColor:'#a066f0'},
+    {label:'Dedicated cardio',data:[0,36.73,18.77,0,0,0,0],backgroundColor:'#66f0c8'}
   ]},options:base()});
 
 // DEXA chart
@@ -634,9 +637,9 @@ new Chart(document.getElementById('dexaChart'),{type:'bar',data:{
   ]},options:{...base(),plugins:{legend:{display:false},tooltip:{...tt,mode:'index',intersect:false}}}});
 
 // Latest complete nutrition window.
-const w2days=['Nov 24','Nov 25','Nov 26','Nov 27','Nov 28','Nov 29','Nov 30'];
-const w2cals=[2311.1,2148,2630.5,1675.2,1990.6,1494.8,1915.1];
-const w2carbs=[205.2,237.3,258.5,176.2,204.2,113.3,194.1];
+const w2days=['Nov 25','Nov 26','Nov 27','Nov 28','Nov 29','Nov 30','Dec 1'];
+const w2cals=[2148,2630.5,1675.2,1990.6,1494.8,1915.1,2279.9];
+const w2carbs=[237.3,258.5,176.2,204.2,113.3,194.1,204.9];
 new Chart(document.getElementById('calW2'),{type:'bar',data:{labels:w2days,datasets:[
   {label:'Calories',data:w2cals,backgroundColor:w2cals.map(v=>v===null?'transparent':v>=2440?'#c8f066':'#708646')},
   {label:'Target',data:Array(w2days.length).fill(2440),type:'line',borderColor:'rgba(200,240,102,0.3)',pointRadius:0,borderWidth:1,borderDash:[4,3],backgroundColor:'transparent'}
@@ -647,15 +650,15 @@ new Chart(document.getElementById('carbW2'),{type:'bar',data:{labels:w2days,data
   {label:'Target',data:Array(w2days.length).fill(275),type:'line',borderColor:'rgba(160,102,240,0.3)',pointRadius:0,borderWidth:1,borderDash:[4,3],backgroundColor:'transparent'}
   ]},options:{...base(),scales:{y:{min:0,max:300,grid:{color:gc},ticks:{color:tc,font:{family:'IBM Plex Mono, monospace',size:10},callback:v=>v+'g'}},x:{grid:{color:gc},ticks:{color:tc,font:{family:'IBM Plex Mono, monospace',size:10}}}}}});
 
-// Nov 24-30 HRV from Apple Health.
-const hrvDates=['Nov 24','Nov 25','Nov 26','Nov 27','Nov 28','Nov 29','Nov 30'];
-const hrvVals=[49.0,49.5,66.3,41.1,37.8,51.9,45.4];
+// Nov 25-Dec 1 HRV from Apple Health.
+const hrvDates=['Nov 25','Nov 26','Nov 27','Nov 28','Nov 29','Nov 30','Dec 1'];
+const hrvVals=[49.5,66.3,41.1,37.8,51.7,46.6,64.2];
 new Chart(document.getElementById('hrvChart'),{type:'line',data:{labels:hrvDates,datasets:[
   {label:'HRV',data:hrvVals,borderColor:'#a066f0',backgroundColor:'rgba(160,102,240,0.06)',fill:true,pointRadius:2,pointBackgroundColor:'#a066f0',borderWidth:1.5,tension:0.3},
-  {label:'Avg',data:Array(hrvDates.length).fill(48.7),borderColor:'#3a3a5a',backgroundColor:'transparent',pointRadius:0,borderWidth:1,borderDash:[6,4]}
+  {label:'Avg',data:Array(hrvDates.length).fill(51.0),borderColor:'#3a3a5a',backgroundColor:'transparent',pointRadius:0,borderWidth:1,borderDash:[6,4]}
   ]},options:{...base(),scales:{y:{min:0,max:90,grid:{color:gc},ticks:{color:tc,font:{family:'IBM Plex Mono, monospace',size:10},callback:v=>v+'ms'}},x:{grid:{color:gc},ticks:{color:tc,font:{family:'IBM Plex Mono, monospace',size:9},maxRotation:45,autoSkip:true,maxTicksLimit:10}}}}});
 
-const sleepDates=['Nov 23','Nov 24','Nov 25','Nov 26','Nov 27','Nov 28','Nov 29'];
+const sleepDates=['Nov 24','Nov 25','Nov 26','Nov 27','Nov 28','Nov 29','Nov 30'];
 const toHours=value=>{
   if(value===null)return null;
   const parts=value.split(':').map(Number);
@@ -665,7 +668,7 @@ const formatHours=value=>{
   const totalMinutes=Math.round(value*60);
   return Math.floor(totalMinutes/60)+'h '+String(totalMinutes%60).padStart(2,'0')+'m';
 };
-const sleepText=['7:18','7:48','7:06','6:54','6:12','8:18','7:06'];
+const sleepText=['7:48','7:06','6:54','6:12','8:18','7:06','6:12'];
 const sleepVals=sleepText.map(toHours);
 new Chart(document.getElementById('sleepChart'),{type:'bar',data:{labels:sleepDates,datasets:[
   {label:'Sleep',data:sleepVals,backgroundColor:sleepVals.map(v=>v===null?'transparent':v>=7?'#a066f0':v>=6?'#a066f088':'#f06666')}
@@ -675,8 +678,8 @@ new Chart(document.getElementById('vo2Chart'),{type:'line',data:{labels:['Nov 6'
   {label:'VO2 max',data:[53.7,52.8,51.3,50.9,50.7,50.4,49.2,48.6,47.6],borderColor:'#c8f066',backgroundColor:'rgba(200,240,102,0.06)',fill:true,pointRadius:3,pointBackgroundColor:'#c8f066',borderWidth:2,tension:0.3}
   ]},options:{...base(),scales:{y:{min:47,max:55,grid:{color:gc},ticks:{color:tc,font:{family:'IBM Plex Mono, monospace',size:10}}},x:{grid:{color:gc},ticks:{color:tc,font:{family:'IBM Plex Mono, monospace',size:9},maxRotation:45}}}}});
 
-const stepDates=['Nov 24','Nov 25','Nov 26','Nov 27','Nov 28','Nov 29','Nov 30'];
-const stepVals=[5239,5977,15192,10463,7533,6048,4416];
+const stepDates=['Nov 25','Nov 26','Nov 27','Nov 28','Nov 29','Nov 30','Dec 1'];
+const stepVals=[5977,15192,10463,7533,6048,4416,7131];
 new Chart(document.getElementById('stepsChart'),{type:'bar',data:{labels:stepDates,datasets:[
   {label:'Steps',data:stepVals,backgroundColor:stepVals.map(v=>v===null?'transparent':v>=10000?'#66f0c8':'#f06666')},
   {label:'Target',data:Array(stepDates.length).fill(10000),type:'line',borderColor:'rgba(240,184,102,0.45)',pointRadius:0,borderWidth:1,borderDash:[4,3],backgroundColor:'transparent'}
