@@ -1,0 +1,724 @@
+<!doctype html>
+<html lang="en"><head>
+<base href="../">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>John's Fitness Dashboard · 2026</title>
+<link rel="icon" href="data:,">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@300;400;500&amp;family=Geist:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+<style>
+:root{
+  --bg:#0a0a0a;--bg2:#111;--bg3:#1a1a1a;
+  --border:rgba(255,255,255,0.08);--border2:rgba(255,255,255,0.14);
+  --text:#f0ede8;--text2:#a8a4a0;--text3:#7a7672;
+  --accent:#c8f066;--accent2:#66f0c8;--red:#f06666;--amber:#f0b866;--purple:#a066f0;
+  --mono:'IBM Plex Mono',monospace;--sans:'Geist',sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--text);font-family:var(--sans);min-height:100vh;overflow-x:hidden}
+body::before{content:'';position:fixed;inset:0;background-image:linear-gradient(rgba(200,240,102,0.02) 1px,transparent 1px),linear-gradient(90deg,rgba(200,240,102,0.02) 1px,transparent 1px);background-size:40px 40px;pointer-events:none;z-index:0}
+header{position:relative;z-index:1;padding:48px 48px 36px;border-bottom:1px solid var(--border);display:flex;align-items:flex-end;justify-content:space-between;flex-wrap:wrap;gap:20px}
+h1{font-size:clamp(2rem,4vw,3.6rem);font-weight:800;letter-spacing:-0.03em;line-height:1}
+h1 span{color:var(--accent);display:block}
+.header-meta{font-family:var(--sans);font-size:13px;color:var(--text3);margin-top:10px;display:flex;gap:14px;flex-wrap:wrap}
+.header-meta span{color:var(--text2)}
+.scan-badge{display:inline-flex;align-items:center;gap:8px;background:rgba(200,240,102,0.07);border:1px solid rgba(200,240,102,0.2);border-radius:4px;padding:8px 14px;font-family:var(--sans);font-size:13px;color:var(--accent);margin-bottom:8px}
+.scan-badge::before{content:'';width:6px;height:6px;background:var(--accent);border-radius:50%;animation:pulse 2s ease infinite}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:0.4;transform:scale(0.7)}}
+.sources{font-family:var(--sans);font-size:12px;color:var(--text3)}
+nav{position:sticky;top:0;z-index:10;background:rgba(10,10,10,0.92);backdrop-filter:blur(12px);border-bottom:1px solid var(--border);display:flex;padding:0 48px;overflow-x:auto;scrollbar-width:none}
+nav::-webkit-scrollbar{display:none}
+.nav-btn{font-family:var(--sans);font-size:12px;letter-spacing:0.04em;text-transform:uppercase;padding:14px 18px;background:none;border:none;border-bottom:2px solid transparent;color:var(--text3);cursor:pointer;transition:color .2s,border-color .2s;white-space:nowrap}
+.nav-btn:hover{color:var(--text2)}
+.nav-btn.active{color:var(--accent);border-bottom-color:var(--accent)}
+main{position:relative;z-index:1}
+.section{display:none;padding:40px 48px;animation:fadeUp .4s ease both}
+.section.active{display:flex;flex-direction:column;gap:1px}
+@keyframes fadeUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
+/* GRIDS */
+.sg{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:1px;background:var(--border);border:1px solid var(--border)}
+.cg2{display:grid;grid-template-columns:2fr 1fr;gap:1px;background:var(--border);border:1px solid var(--border)}
+.cg-eq{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--border);border:1px solid var(--border)}
+.cg-full{display:grid;gap:1px;background:var(--border);border:1px solid var(--border)}
+.cg3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:1px;background:var(--border);border:1px solid var(--border)}
+.cg2>*,.cg-eq>*,.cg3>*,.cg-full>*{min-width:0}
+canvas{max-width:100%}
+/* CARDS */
+.sc{background:var(--bg);padding:22px 18px;transition:background .2s}
+.sc:hover{background:var(--bg2)}
+.card{background:var(--bg);padding:26px 22px;transition:background .2s}
+.card:hover{background:var(--bg2)}
+.lbl{font-family:var(--sans);font-size:11px;letter-spacing:0.07em;text-transform:uppercase;color:var(--text3);margin-bottom:7px}
+.val{font-size:2rem;font-weight:700;line-height:1;color:var(--text)}
+.val sup{font-size:.8rem;font-weight:400;color:var(--text2);vertical-align:super}
+.sub{font-family:var(--sans);font-size:12px;color:var(--text3);margin-top:5px}
+.tag{display:inline-block;font-family:var(--sans);font-size:11px;padding:2px 7px;border-radius:3px;font-weight:500}
+.tg{background:rgba(102,240,200,.12);color:var(--accent2)}
+.tr{background:rgba(240,102,102,.12);color:var(--red)}
+.ta{background:rgba(240,184,102,.12);color:var(--amber)}
+.tc{background:rgba(200,240,102,.12);color:var(--accent)}
+.card-lbl{font-family:var(--sans);font-size:11px;letter-spacing:0.07em;text-transform:uppercase;color:var(--text3);margin-bottom:14px}
+.snapshot-menu{padding:0;margin-bottom:8px;position:relative}
+.snapshot-menu::after{content:'▾';font-family:var(--mono);font-size:10px;color:var(--accent);position:absolute;right:12px;top:50%;transform:translateY(-50%);pointer-events:none}
+.snapshot-select{appearance:none;-webkit-appearance:none;background:transparent;border:0;color:var(--accent);font-family:var(--sans);font-size:13px;padding:8px 30px 8px 14px;cursor:pointer;outline:none}
+.snapshot-select option{background:#111;color:var(--text)}
+/* PROGRESS BARS */
+.pr{display:flex;align-items:center;gap:10px;margin-bottom:9px}
+.pl{font-family:var(--sans);font-size:12px;color:var(--text2);width:62px;flex-shrink:0;text-transform:uppercase;letter-spacing:.04em}
+.pb{flex:1;height:5px;background:var(--border2);border-radius:0}
+.pf{height:100%;border-radius:0;transition:width .6s ease}
+.pp{font-family:var(--mono);font-size:11px;color:var(--text2);width:36px;text-align:right;flex-shrink:0}
+/* INSIGHTS */
+.ins-list{display:flex;flex-direction:column;gap:1px;background:var(--border);border:1px solid var(--border)}
+.ins{background:var(--bg);padding:18px 22px;display:flex;gap:14px;align-items:flex-start;transition:background .2s}
+.ins:hover{background:var(--bg2)}
+.ins-ic{width:30px;height:30px;border-radius:2px;display:flex;align-items:center;justify-content:center;font-family:var(--sans);font-size:13px;font-weight:700;flex-shrink:0}
+.ig{background:rgba(102,240,200,.1);color:var(--accent2)}
+.ir{background:rgba(240,102,102,.1);color:var(--red)}
+.ia{background:rgba(240,184,102,.1);color:var(--amber)}
+.ic{background:rgba(200,240,102,.1);color:var(--accent)}
+.ins h4{font-size:13px;font-weight:600;color:var(--text);margin-bottom:4px;letter-spacing:-.01em}
+.ins p{font-family:var(--sans);font-size:13px;color:var(--text2);line-height:1.65}
+/* LEGEND */
+.legend{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:10px}
+.li{display:flex;align-items:center;gap:5px;font-family:var(--sans);font-size:12px;color:var(--text3)}
+.ld{width:8px;height:8px;border-radius:1px;flex-shrink:0}
+/* SECTION TITLE */
+.st{font-family:var(--sans);font-size:11px;letter-spacing:0.08em;text-transform:uppercase;color:var(--text3);padding:18px 0 10px}
+/* TABLE */
+.dt{width:100%;border-collapse:collapse;font-family:var(--sans);font-size:13px}
+.dt th{text-align:left;padding:8px 10px;color:var(--text3);font-size:10px;font-family:var(--mono);letter-spacing:.06em;text-transform:uppercase;border-bottom:1px solid var(--border);font-weight:400}
+.dt td{padding:9px 10px;border-bottom:1px solid var(--border);color:var(--text2)}
+.dt tr:last-child td{border-bottom:none}
+.dt tr:hover td{background:rgba(255,255,255,.02);color:var(--text)}
+.dt td:first-child{color:var(--text)}
+.dpos{color:var(--accent2)}.dneg{color:var(--red)}
+footer{position:relative;z-index:1;border-top:1px solid var(--border);padding:20px 48px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px}
+footer p{font-family:var(--sans);font-size:12px;color:var(--text3)}
+footer span{color:var(--text2)}
+
+.scores-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.scores-grid .pl{width:94px}
+
+/* NUTRITION WATCHOUT */
+.macro-flag{display:grid;grid-template-columns:minmax(170px,.65fr) minmax(260px,1fr) minmax(300px,1.35fr);align-items:center;gap:22px;padding:18px 20px;margin-bottom:14px;background:rgba(240,184,102,.055);border:1px solid rgba(240,184,102,.32);border-left:3px solid var(--amber)}
+.macro-flag-head{display:flex;align-items:center;gap:10px;min-width:0}
+.macro-flag-icon{width:28px;height:28px;display:flex;align-items:center;justify-content:center;flex-shrink:0;background:rgba(240,184,102,.13);color:var(--amber);font-family:var(--mono);font-size:13px;font-weight:500}
+.macro-flag-kicker{font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--amber)}
+.macro-flag-period{font-family:var(--mono);font-size:9px;color:var(--text3);margin-top:3px}
+.macro-flag-signals{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.macro-chip{font-family:var(--mono);font-size:10px;padding:5px 8px;border-radius:3px;white-space:nowrap}
+.macro-chip.high{color:var(--red);background:rgba(240,102,102,.1)}
+.macro-chip.low{color:var(--purple);background:rgba(160,102,240,.11)}
+.macro-chip.good{color:var(--accent2);background:rgba(102,240,200,.1)}
+.macro-flag-action{font-size:12px;color:var(--text2);line-height:1.6}
+.macro-flag-action strong{color:var(--text);font-weight:600}
+
+/* WEEKLY GOAL PULSE */
+.week-pulse{border:1px solid var(--border);background:var(--bg);margin-bottom:14px;overflow:hidden}
+.pulse-strip{display:grid;grid-template-columns:1fr;gap:1px;background:var(--border)}
+.pulse-intro,.pulse-metric{background:var(--bg);min-width:0}
+.pulse-intro{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:16px;padding:14px 20px}
+.pulse-kicker{font-family:var(--mono);font-size:9px;letter-spacing:.1em;text-transform:uppercase;color:var(--accent)}
+.pulse-title{font-size:14px;font-weight:650;line-height:1.2;letter-spacing:0}
+.pulse-window{font-family:var(--mono);font-size:9px;color:var(--text3);text-align:right}
+.pulse-metric{position:relative;display:grid;grid-template-columns:minmax(135px,.75fr) minmax(175px,1fr) minmax(190px,1.2fr) minmax(260px,1.5fr);align-items:center;column-gap:22px;row-gap:14px;padding:18px 20px}
+.pulse-top{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:6px}
+.pulse-label{font-size:10px;text-transform:uppercase;letter-spacing:.07em;color:var(--text3)}
+.pulse-state{font-family:var(--mono);font-size:9px;text-transform:uppercase;letter-spacing:.04em;white-space:nowrap}
+.pulse-state.good{color:var(--accent2)}.pulse-state.focus{color:var(--amber)}.pulse-state.sync{color:var(--purple)}
+.pulse-value{font-family:var(--mono);font-size:1.55rem;font-weight:500;line-height:1;color:var(--text);white-space:nowrap}
+.pulse-value small{display:block;margin-top:5px;font-size:10px;font-weight:400;color:var(--text3)}
+.pulse-context{font-family:var(--mono);font-size:10px;color:var(--text3);line-height:1.55}
+.pulse-context .p{color:var(--accent2)}.pulse-context .c{color:var(--purple)}.pulse-context .f{color:var(--amber)}
+.pulse-action{font-family:var(--mono);font-size:10px;color:var(--text2);line-height:1.55}
+.pulse-action strong{color:var(--accent);font-weight:500}
+.pulse-track{grid-column:1/-1;height:4px;background:var(--border2);overflow:hidden}
+.pulse-fill{height:100%;background:var(--accent)}
+.pulse-fill.over{background:var(--red)}
+.pulse-fill.strength{background:var(--accent2)}.pulse-fill.steps{background:var(--purple)}.pulse-fill.cardio{background:var(--amber)}
+.today-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--border);border:1px solid var(--border);margin-bottom:20px}
+.meal-targets{margin-top:20px;padding-top:16px;border-top:1px solid var(--border)}
+.meal-targets h2{margin-bottom:8px;font-weight:600;color:var(--text2);letter-spacing:0}
+.meal-targets dl>div{display:grid;grid-template-columns:minmax(0,230px) 1fr;gap:4px 16px;align-items:baseline;padding:6px 0;line-height:1.5}
+.meal-targets dt{font-size:13px;font-weight:600}
+.meal-targets dd{display:flex;flex-wrap:wrap;gap:0 14px;font-family:var(--mono);font-size:12px;color:var(--text2)}
+.meal-targets dd span{white-space:nowrap}
+
+@media(max-width:900px){
+  header{padding:28px 20px 22px}
+  nav{padding:0 16px}
+  .nav-btn{font-size:11px;padding:12px 12px}
+  .section{padding:22px 16px}
+  .sg{grid-template-columns:1fr 1fr}
+  .cg2,.cg-eq,.cg3,.scores-grid{grid-template-columns:1fr}
+  .today-grid{grid-template-columns:1fr 1fr}
+  .pulse-intro{grid-template-columns:1fr auto;gap:7px 12px;padding:13px 14px}
+  .pulse-kicker{grid-column:1/-1}
+  .pulse-window{margin:0}
+  .pulse-metric{grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);column-gap:14px;row-gap:10px;padding:15px 14px}
+  .pulse-value{font-size:1.35rem;text-align:right;white-space:normal}
+  .pulse-context,.pulse-action{grid-column:1/-1;font-size:9.5px;line-height:1.55}
+  .pulse-action{text-align:left}
+  .pulse-track{margin-top:1px}
+  .macro-flag{grid-template-columns:1fr;gap:13px;padding:16px 14px}
+  footer{padding:16px 20px;flex-direction:column;gap:4px}
+}
+@media(max-width:480px){
+  .meal-targets dl>div{grid-template-columns:1fr}
+  .nav-btn{font-size:10px;padding:11px 10px;letter-spacing:.01em}
+  .pulse-intro{grid-template-columns:1fr}
+  .pulse-kicker,.pulse-window{grid-column:auto;text-align:left}
+}
+</style>
+</head>
+<body>
+<header>
+  <div>
+    <h1>John Lam <span>Fitness Report</span></h1>
+    <div class="header-meta">
+      <span id="snapshot-range">Dec 2 - Dec 8, 2026</span><span>·</span>
+      <span id="snapshot-source">Cronometer food logged through Dec 7 · Apple Health steps and heart metrics through Dec 7; sleep through Dec 6; latest walk Dec 7 via Cronometer; latest dedicated session Dec 2; VO2 max Dec 7 · coach targets verified Dec 8 · DEXA x2</span>
+    </div>
+  </div>
+  <div style="text-align:right">
+    <label class="scan-badge snapshot-menu">
+      <select class="snapshot-select" id="snapshot-select" onchange="setSnapshot(this.value)">
+        <option value="latest">Back to latest snapshot</option>
+        <option value="dec08" selected>Dec 8 snapshot</option>
+        <option value="dec07">Dec 7 snapshot</option>
+        <option value="dec06">Dec 6 snapshot</option>
+        <option value="dec04">Dec 4 snapshot</option>
+        <option value="dec03">Dec 3 snapshot</option>
+        <option value="dec02">Dec 2 snapshot</option>
+        <option value="dec01">Dec 1 snapshot</option>
+        <option value="nov30">Nov 30 snapshot</option>
+        <option value="nov29">Nov 29 snapshot</option>
+        <option value="nov28">Nov 28 snapshot</option>
+        <option value="nov27">Nov 27 snapshot</option>
+        <option value="nov25">Nov 25 snapshot</option>
+        <option value="nov24">Nov 24 snapshot</option>
+        <option value="nov23">Nov 23 snapshot</option>
+        <option value="nov10">Nov 10 snapshot</option>
+        <option value="nov5">Nov 5 snapshot</option>
+        <option value="nov3">Nov 3 snapshot</option>
+        <option value="nov2">Nov 2 snapshot</option>
+        <option value="nov1">Nov 1 snapshot</option>
+        <option value="oct31">Oct 31 snapshot</option>
+        <option value="oct30">Oct 30 snapshot</option>
+        <option value="oct29">Oct 29 snapshot</option>
+        <option value="oct28">Oct 28 snapshot</option>
+        <option value="oct27">Oct 27 snapshot</option>
+        <option value="oct26">Oct 26 snapshot</option>
+        <option value="oct25">Oct 25 snapshot</option>
+        <option value="oct24">Oct 24 snapshot</option>
+        <option value="oct19">Oct 19 snapshot</option>
+        <option value="oct11">Oct 11 snapshot</option>
+        <option value="oct10">Oct 10 snapshot</option>
+        <option value="aug29">Aug 29 snapshot</option>
+        <option value="aug8">Aug 8 snapshot</option>
+        <option value="july">Aug 1 snapshot</option>
+        <option value="jun">Jun 14 snapshot</option>
+      </select>
+    </label>
+    <div class="sources">BodySpec · Cronometer · Apple Health Auto Export</div>
+  </div>
+</header>
+
+<nav>
+  <button class="nav-btn active" onclick="showTab('strategy',this)">Strategy</button>
+  <button class="nav-btn" onclick="showTab('insights',this)">Insights</button>
+  <button class="nav-btn" onclick="showTab('training',this)">Training</button>
+  <button class="nav-btn" onclick="showTab('body',this)">Body Comp</button>
+  <button class="nav-btn" onclick="showTab('nutrition',this)">Nutrition</button>
+  <button class="nav-btn" onclick="showTab('recovery',this)">Recovery</button>
+</nav>
+
+<main>
+
+<!-- ── STRATEGY ──────────────────────────────────────────── -->
+<div id="strategy" class="section active">
+
+  <section class="week-pulse" aria-labelledby="pulse-title">
+    <div class="pulse-strip">
+      <div class="pulse-intro">
+        <div class="pulse-kicker">Rolling 7-day goal pulse</div>
+        <h2 class="pulse-title" id="pulse-title">Dec 2-Dec 8, 2026</h2>
+        <div class="pulse-window">Trailing 7 days · today in progress</div>
+      </div>
+
+      <article class="pulse-metric">
+        <div class="pulse-top"><div class="pulse-label">Nutrition + macros</div><span class="pulse-state sync">6 logged · today pending</span></div>
+        <div class="pulse-value">11,483 <small>projected / 17,080 kcal goal</small></div>
+        <div class="pulse-context">9,843 kcal logged · projected 5,597 kcal below goal · <span class="p">P 531.8g (57%)</span> · <span class="c">C 1,214.6g (74%)</span> · <span class="f">F 315.7g (66%)</span> of daily targets on logged days</div>
+        <div class="pulse-action"><strong>Gap to 7-day targets:</strong> 7,237.2 kcal · P 553.2g · C 710.4g · F 244.3g. This is the gap to the seven-day totals, not a recommendation for today.</div>
+        <div class="pulse-track" role="progressbar" aria-label="Rolling seven-day calories logged" aria-valuemin="0" aria-valuemax="100" aria-valuenow="58"><div class="pulse-fill" style="width:58%"></div></div>
+      </article>
+
+      <article class="pulse-metric">
+        <div class="pulse-top"><div class="pulse-label">Strength</div><span class="pulse-state focus">2 sessions left</span></div>
+        <div class="pulse-value">1 <small>/ 3 sessions</small></div>
+        <div class="pulse-context">62.2 min · Dec 2 lift; Dec 1 is outside the window</div>
+        <div class="pulse-action"><strong>Rolling target:</strong> Two more sessions would meet the rolling goal. Keep the usual training schedule.</div>
+        <div class="pulse-track" role="progressbar" aria-label="Rolling seven-day strength sessions" aria-valuemin="0" aria-valuemax="100" aria-valuenow="33"><div class="pulse-fill strength" style="width:33%"></div></div>
+      </article>
+
+      <article class="pulse-metric">
+        <div class="pulse-top"><div class="pulse-label">Daily steps</div><span class="pulse-state focus">20,742 left</span></div>
+        <div class="pulse-value">49,258 <small>/ 70,000 steps</small></div>
+        <div class="pulse-context">49,258 over 6 completed days · 57,468 projected at prior pace · Dec 8 pending sync</div>
+        <div class="pulse-action"><strong>Rolling target:</strong> 20,742 steps short as of the last sync. Today's usual goal is 10,000; today's count is not yet available.</div>
+        <div class="pulse-track" role="progressbar" aria-label="Rolling seven-day steps toward seventy thousand" aria-valuemin="0" aria-valuemax="100" aria-valuenow="70"><div class="pulse-fill steps" style="width:70%"></div></div>
+      </article>
+
+      <article class="pulse-metric">
+        <div class="pulse-top"><div class="pulse-label">Cardio</div><span class="pulse-state focus">120 min left</span></div>
+        <div class="pulse-value">0 <small>/ 120 min</small></div>
+        <div class="pulse-context">No dedicated cardio synced in this window · Dec 5 and 7 walks excluded</div>
+        <div class="pulse-action"><strong>Rolling target:</strong> 120 min short as of the last sync. Keep your normal session lengths.</div>
+        <div class="pulse-track" role="progressbar" aria-label="Rolling seven-day dedicated cardio minutes" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div class="pulse-fill cardio" style="width:0%"></div></div>
+      </article>
+    </div>
+  </section>
+
+  <!-- TODAY'S LOGGED INTAKE -->
+  <div class="cg-full card" style="padding:26px 22px">
+    <div class="card-lbl" style="margin-bottom:4px">Today's logged intake -- Dec 8</div>
+    <div style="font-family:var(--sans);font-size:12px;color:var(--text3);margin-bottom:18px">Cronometer has no food entries yet today. Every value remains pending and is excluded from completed-day averages and projections.</div>
+    <div class="today-grid">
+      <div style="background:var(--bg2);padding:14px 12px;text-align:center"><div style="font-family:var(--mono);font-size:10px;color:var(--text3);text-transform:uppercase;letter-spacing:.08em;margin-bottom:5px">Calories</div><div style="font-size:1.25rem;font-weight:700;color:var(--accent)">Pending</div><div style="font-family:var(--mono);font-size:10px;color:var(--text3);margin-top:2px">target 2,440 kcal</div></div>
+      <div style="background:var(--bg2);padding:14px 12px;text-align:center"><div style="font-family:var(--mono);font-size:10px;color:var(--text3);text-transform:uppercase;letter-spacing:.08em;margin-bottom:5px">Carbs</div><div style="font-size:1.25rem;font-weight:700;color:#a066f0">Pending</div><div style="font-family:var(--mono);font-size:10px;color:var(--text3);margin-top:2px">target 275g</div></div>
+      <div style="background:var(--bg2);padding:14px 12px;text-align:center"><div style="font-family:var(--mono);font-size:10px;color:var(--text3);text-transform:uppercase;letter-spacing:.08em;margin-bottom:5px">Protein</div><div style="font-size:1.25rem;font-weight:700;color:#66f0c8">Pending</div><div style="font-family:var(--mono);font-size:10px;color:var(--text3);margin-top:2px">target 155g</div></div>
+      <div style="background:var(--bg2);padding:14px 12px;text-align:center"><div style="font-family:var(--mono);font-size:10px;color:var(--text3);text-transform:uppercase;letter-spacing:.08em;margin-bottom:5px">Fat</div><div style="font-size:1.25rem;font-weight:700;color:#f0b866">Pending</div><div style="font-family:var(--mono);font-size:10px;color:var(--text3);margin-top:2px">target 80g</div></div>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:9px;margin-bottom:16px">
+      <div><div style="display:flex;justify-content:space-between;margin-bottom:4px"><span style="font-family:var(--sans);font-size:12px;color:var(--text2)">Calories</span><span style="font-family:var(--mono);font-size:11px;color:var(--accent)">Pending</span></div><div style="height:5px;background:var(--border2)"></div></div>
+      <div><div style="display:flex;justify-content:space-between;margin-bottom:4px"><span style="font-family:var(--sans);font-size:12px;color:var(--text2)">Carbs</span><span style="font-family:var(--mono);font-size:11px;color:#a066f0">Pending</span></div><div style="height:5px;background:var(--border2)"></div></div>
+      <div><div style="display:flex;justify-content:space-between;margin-bottom:4px"><span style="font-family:var(--sans);font-size:12px;color:var(--text2)">Protein</span><span style="font-family:var(--mono);font-size:11px;color:#66f0c8">Pending</span></div><div style="height:5px;background:var(--border2)"></div></div>
+      <div><div style="display:flex;justify-content:space-between;margin-bottom:4px"><span style="font-family:var(--sans);font-size:12px;color:var(--text2)">Fat</span><span style="font-family:var(--mono);font-size:11px;color:#f0b866">Pending</span></div><div style="height:5px;background:var(--border2)"></div></div>
+    </div>
+    <div style="padding:12px 14px;background:var(--bg2);border-left:2px solid var(--amber);font-family:var(--sans);font-size:12px;color:var(--text2);line-height:1.6">The projection uses the six completed dates with food entries (Dec 2-7). Dec 8 has no food entries yet and is excluded.</div>
+    <section class="meal-targets" aria-labelledby="meal-targets-title">
+      <h2 class="card-lbl" id="meal-targets-title">Meal &amp; snack targets</h2>
+      <dl>
+        <div>
+          <dt>Breakfast, lunch &amp; dinner (each)</dt>
+          <dd><span>640 kcal</span><span>75 g carbs</span><span>22 g fat</span><span>35 g protein</span></dd>
+        </div>
+        <div>
+          <dt>2&ndash;3 snacks (combined)</dt>
+          <dd><span>520 kcal</span><span>50 g carbs</span><span>14 g fat</span><span>50 g protein</span></dd>
+        </div>
+      </dl>
+    </section>
+  </div>
+
+</div>
+
+<!-- ── INSIGHTS ──────────────────────────────────────────── -->
+<div id="insights" class="section">
+  <div class="st" style="padding-top:0">What's working</div>
+  <div class="ins-list">
+    <div class="ins"><div class="ins-ic ic">+</div><div><h4>Body recomposition confirmed -- -3.8 lb fat, +3.5 lb lean between DEXA scans</h4><p>Lost 3.8 lb of fat while gaining 3.5 lb of lean mass (Jan 7 to Jun 6). This is genuine recomposition in a deficit -- the ideal outcome of consistent heavy strength training.</p></div></div>
+    <div class="ins"><div class="ins-ic ig">S</div><div><h4>Two strength sessions on consecutive days</h4><p>The Dec 1 and 2 lifts total 125.8 min in the completed week. The Dec 1 lift has rolled out of the current pulse.</p></div></div>
+    <div class="ins"><div class="ins-ic ic">L</div><div><h4>Protein met target on Dec 1 and 7</h4><p>Dec 1 logged 168.2g and Dec 7 logged 156.6g, both above the 155g daily target.</p></div></div>
+    <div class="ins"><div class="ins-ic ic">P</div><div><h4>Dec 5 cleared the step goal</h4><p>Apple Health recorded 18,748 steps, the highest day in the completed window and the only day at or above 10,000.</p></div></div>
+  </div>
+
+  <div class="st">Watchout areas</div>
+  <div class="ins-list">
+    <div class="ins"><div class="ins-ic ia">C</div><div><h4>Protein was furthest below target</h4><p>Dec 1-7 averaged 100.0g protein (65% of target), 202.8g carbs (74%), and 1,732 logged kcal (71%). Dec 6 logged 830 kcal; that reflects entries, not necessarily total intake.</p></div></div>
+    <div class="ins"><div class="ins-ic ir">V</div><div><h4>VAT increased 81% between DEXA scans -- most important watchout</h4><p>Visceral fat rose from 1.28 to 2.32 lb while all other fat metrics improved. The dashboard cannot identify the cause from these two scans alone. Use the next DEXA scan to confirm the direction and discuss the result with your clinician if it remains elevated.</p></div></div>
+    <div class="ins"><div class="ins-ic ir">T</div><div><h4>Dedicated cardio is below the rolling goal</h4><p>No dedicated cardio was synced for Dec 2-8. The Dec 5 and 7 walking workouts are not counted as cardio.</p></div></div>
+    <div class="ins"><div class="ins-ic ia">R</div><div><h4>Steps and sleep were uneven</h4><p>Steps averaged 8,056 across Dec 1-7. Apple Health sleep averaged about 6h46 over Nov 30-Dec 6, the latest complete sleep window.</p></div></div>
+  </div>
+
+  <div class="st">Top 3 actions this week</div>
+  <div class="ins-list">
+    <div class="ins"><div class="ins-ic ic">1</div><div><h4>Plan protein earlier</h4><p>Use the 35g protein target at each main meal and 50g across snacks, then check the total against the 155g daily goal.</p></div></div>
+    <div class="ins"><div class="ins-ic ic">2</div><div><h4>Book the next dedicated cardio session</h4><p>Put a dedicated cardio session on the calendar and keep your next strength session at its usual time.</p></div></div>
+    <div class="ins"><div class="ins-ic ic">3</div><div><h4>Build steps into the day</h4><p>Use a walk break to work toward 10,000 steps and aim for a consistent bedtime.</p></div></div>
+  </div>
+</div>
+
+<!-- ── TRAINING ──────────────────────────────────────────── -->
+<div id="training" class="section">
+  <div class="sg">
+    <div class="sc"><div class="lbl">Dedicated workouts</div><div class="val">2</div><div class="sub">Dec 1-7 · 2 workout days</div></div>
+    <div class="sc"><div class="lbl">Strength sessions</div><div class="val">2</div><div class="sub">125.8 min · goal 3 sessions</div></div>
+    <div class="sc"><div class="lbl">Cardio sessions</div><div class="val">0</div><div class="sub">Dec 5 and 7 walks excluded</div></div>
+    <div class="sc"><div class="lbl">Workout volume</div><div class="val">126<sup>min</sup></div><div class="sub">Strength + dedicated cardio</div></div>
+    <div class="sc"><div class="lbl">Cardio target</div><div class="val">120<sup>min</sup></div><div class="sub">0 min logged · walking excluded</div></div>
+    <div class="sc"><div class="lbl">Longest session</div><div class="val">64<sup>min</sup></div><div class="sub">Strength · Dec 1</div></div>
+  </div>
+
+  <div class="cg2">
+    <div class="card">
+      <div class="card-lbl">Training volume -- Dec 1-7</div>
+      <div class="legend">
+        <div class="li"><div class="ld" style="background:#a066f0"></div>Strength</div>
+        <div class="li"><div class="ld" style="background:#66f0c8"></div>Dedicated cardio</div>
+      </div>
+      <div style="position:relative;height:220px"><canvas id="trainChart" role="img" aria-label="Dedicated training volume by type from December 1 to December 7"></canvas></div>
+      <div style="font-size:12px;color:var(--text3);line-height:1.55;margin-top:12px">The chart covers completed days through Dec 7. The Dec 2 lift was the latest dedicated session. The Dec 5 and 7 walks are excluded from cardio and workout totals. The cardio goal is 120 min per seven days.</div>
+    </div>
+    <div class="card">
+      <div class="card-lbl">Recent sessions</div>
+      <div style="display:flex;flex-direction:column">
+        <div style="padding:9px 0;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;align-items:center"><div><div style="font-size:13px;font-weight:600">Strength · Dec 2</div><div style="font-size:12px;color:var(--text3);margin-top:1px">62.2 min · Apple Health</div></div><div style="font-family:var(--mono);font-size:12px;color:var(--accent2)">213 active kcal</div></div>
+        <div style="padding:9px 0;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;align-items:center"><div><div style="font-size:13px;font-weight:600">Strength · Dec 1</div><div style="font-size:12px;color:var(--text3);margin-top:1px">63.6 min · Apple Health</div></div><div style="font-family:var(--mono);font-size:12px;color:var(--accent2)">222 active kcal</div></div>
+        <div style="padding:9px 0;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;align-items:center"><div><div style="font-size:13px;font-weight:600">Elliptical · Nov 27</div><div style="font-size:12px;color:var(--text3);margin-top:1px">18.8 min · Apple Health</div></div><div style="font-family:var(--mono);font-size:12px;color:var(--accent2)">161 active kcal</div></div>
+        <div style="padding:9px 0;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;align-items:center"><div><div style="font-size:13px;font-weight:600">Strength · Nov 27</div><div style="font-size:12px;color:var(--text3);margin-top:1px">60.6 min · Apple Health</div></div><div style="font-family:var(--mono);font-size:12px;color:var(--accent2)">232 active kcal</div></div>
+        <div style="padding:9px 0;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;align-items:center"><div><div style="font-size:13px;font-weight:600">Run · Nov 26</div><div style="font-size:12px;color:var(--text3);margin-top:1px">36.7 min · 2.87 mi</div></div><div style="font-family:var(--mono);font-size:12px;color:var(--accent2)">266 active kcal</div></div>
+        <div style="padding:9px 0;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;align-items:center"><div><div style="font-size:13px;font-weight:600">Strength · Nov 24</div><div style="font-size:12px;color:var(--text3);margin-top:1px">79.1 min · Apple Health</div></div><div style="font-family:var(--mono);font-size:12px;color:var(--accent2)">294 active kcal</div></div>
+        <div style="padding:9px 0;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;align-items:center"><div><div style="font-size:13px;font-weight:600">Strength · Nov 20</div><div style="font-size:12px;color:var(--text3);margin-top:1px">63.4 min · Apple Health</div></div><div style="font-family:var(--mono);font-size:12px;color:var(--accent2)">236 active kcal</div></div>
+        <div style="padding:9px 0;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;align-items:center"><div><div style="font-size:13px;font-weight:600">Strength · Nov 19</div><div style="font-size:12px;color:var(--text3);margin-top:1px">58.4 min · Apple Health</div></div><div style="font-family:var(--mono);font-size:12px;color:var(--accent2)">226 active kcal</div></div>
+        <div style="padding:9px 0;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;align-items:center"><div><div style="font-size:13px;font-weight:600">Strength · Nov 18</div><div style="font-size:12px;color:var(--text3);margin-top:1px">52.8 min · Apple Health</div></div><div style="font-family:var(--mono);font-size:12px;color:var(--accent2)">197 active kcal</div></div>
+        <div style="padding:9px 0;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;align-items:center"><div><div style="font-size:13px;font-weight:600">Run · Nov 17</div><div style="font-size:12px;color:var(--text3);margin-top:1px">19.8 min · 1.64 mi</div></div><div style="font-family:var(--mono);font-size:12px;color:var(--accent2)">150 active kcal</div></div>
+        <div style="padding:9px 0;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;align-items:center"><div><div style="font-size:13px;font-weight:600">Strength · Nov 17</div><div style="font-size:12px;color:var(--text3);margin-top:1px">75.9 min · Apple Health</div></div><div style="font-family:var(--mono);font-size:12px;color:var(--accent2)">316 active kcal</div></div>
+        <div style="padding:9px 0;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;align-items:center"><div><div style="font-size:13px;font-weight:600">Run · Nov 16</div><div style="font-size:12px;color:var(--text3);margin-top:1px">21.8 min · 1.79 mi</div></div><div style="font-family:var(--mono);font-size:12px;color:var(--accent2)">180 active kcal</div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ── BODY COMP ──────────────────────────────────────────── -->
+<div id="body" class="section">
+  <div class="sg">
+    <div class="sc"><div class="lbl">Body fat (Jun 6)</div><div class="val">19.8<sup>%</sup></div><div class="sub">Was 22.7% Jan 7 <span class="tg">-2.9%</span></div></div>
+    <div class="sc"><div class="lbl">Fat tissue</div><div class="val">28.3<sup>lb</sup></div><div class="sub">Jan: 32.5 lb <span class="tg">-4.2 lb</span></div></div>
+    <div class="sc"><div class="lbl">Lean tissue</div><div class="val">108.7<sup>lb</sup></div><div class="sub">Jan: 105.2 lb <span class="tg">+3.5 lb</span></div></div>
+    <div class="sc"><div class="lbl">DEXA RMR</div><div class="val">1,433<sup>cal</sup></div><div class="sub">Jan: 1,402 cal</div></div>
+    <div class="sc"><div class="lbl">VAT mass</div><div class="val">2.32<sup>lb</sup></div><div class="sub">Jan: 1.28 lb <span class="tr">+81%</span></div></div>
+    <div class="sc"><div class="lbl">A/G ratio</div><div class="val">1.32</div><div class="sub">Target less than 1.0 <span class="ta">watch</span></div></div>
+  </div>
+
+  <div class="cg2">
+    <div class="card">
+      <div class="card-lbl">Regional fat -- Jan 7 vs Jun 6 (lbs)</div>
+      <div class="legend">
+        <div class="li"><div class="ld" style="background:#2a4a6b"></div>Jan 7</div>
+        <div class="li"><div class="ld" style="background:#f06666"></div>Jun 6</div>
+        <div class="li"><div class="ld" style="background:#1a4a3a"></div>Lean Jan</div>
+        <div class="li"><div class="ld" style="background:#66f0c8"></div>Lean Jun</div>
+      </div>
+      <div style="position:relative;height:220px"><canvas id="dexaChart" role="img" aria-label="DEXA regional body composition comparison Jan vs Jun 2026"></canvas></div>
+    </div>
+    <div class="card">
+      <div class="card-lbl">Regional breakdown -- Jun 6</div>
+      <div style="overflow-x:auto"><table class="dt">
+        <thead><tr><th>Region</th><th>Fat%</th><th>Fat lb</th><th>Lean lb</th><th>Chg</th></tr></thead>
+        <tbody>
+          <tr><td>Arms</td><td>15.1%</td><td>2.7</td><td>14.2</td><td class="dpos">-0.7</td></tr>
+          <tr><td>Legs</td><td>15.9%</td><td>7.6</td><td>38.5</td><td class="dpos">-0.6</td></tr>
+          <tr><td>Trunk</td><td>24.1%</td><td>16.1</td><td>49.1</td><td class="dpos">-2.6</td></tr>
+          <tr><td>Android</td><td>24.8%</td><td>2.4</td><td>7.2</td><td class="dpos">-0.4</td></tr>
+          <tr><td>Gynoid</td><td>18.8%</td><td>4.2</td><td>18.1</td><td class="dpos">-0.6</td></tr>
+          <tr><td style="color:var(--accent);font-weight:600">Total</td><td style="color:var(--accent)">19.8%</td><td style="color:var(--accent)">28.3</td><td style="color:var(--accent)">108.7</td><td class="dpos">-3.8</td></tr>
+        </tbody>
+      </table></div>
+      <div style="margin-top:14px;padding-top:12px;border-top:1px solid var(--border)">
+        <div class="card-lbl" style="margin-bottom:6px">Bone density Z-score</div>
+        <div style="display:flex;align-items:baseline;gap:8px">
+          <div style="font-size:1.8rem;font-weight:700;color:var(--accent)">0.3</div>
+          <div style="font-size:13px;color:var(--text2)">age-matched -- top 57th percentile</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ── NUTRITION ──────────────────────────────────────────── -->
+<div id="nutrition" class="section">
+
+  <div class="macro-flag" role="note" aria-label="Macro watchout from the latest complete week">
+    <div class="macro-flag-head">
+      <div class="macro-flag-icon">!</div>
+      <div><div class="macro-flag-kicker">Macro watchout</div><div class="macro-flag-period">Dec 1-7 · 7 logged days</div></div>
+    </div>
+    <div class="macro-flag-signals">
+      <span class="macro-chip low">Carbs -72.2g/day</span>
+      <span class="macro-chip low">Protein -55.0g/day</span>
+      <span class="macro-chip low">Fat -22.1g/day</span>
+    </div>
+    <div class="macro-flag-action"><strong>For the next few days:</strong> pre-log protein and carb portions at lunch and dinner. Keep the usual daily targets; there's no need to make up last week's gap.</div>
+  </div>
+
+  <!-- LATEST GUIDANCE BANNER -->
+  <div class="cg-full card" style="border:1px solid rgba(200,240,102,.2);background:rgba(200,240,102,.04)">
+    <div style="font-family:var(--sans);font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);margin-bottom:14px">Nutrition insights -- Dec 1-7</div>
+    <div style="display:flex;flex-direction:column;gap:14px">
+      <div style="display:flex;gap:13px;align-items:flex-start"><div style="width:26px;height:26px;background:rgba(200,240,102,.12);border-radius:2px;display:flex;align-items:center;justify-content:center;font-family:var(--sans);font-size:12px;font-weight:700;color:#c8f066;flex-shrink:0">1</div><div><div style="font-size:13px;font-weight:600;margin-bottom:3px">Targets remain verified and unchanged</div><div style="font-size:13px;color:var(--text2);line-height:1.65">Cronometer and the latest populated coach target block both show 2,440 kcal, 155g protein, 275g carbs, and 80g fat. Blank future coach blocks are treated as missing, not zero.</div></div></div>
+      <div style="display:flex;gap:13px;align-items:flex-start"><div style="width:26px;height:26px;background:rgba(240,184,102,.12);border-radius:2px;display:flex;align-items:center;justify-content:center;font-family:var(--sans);font-size:12px;font-weight:700;color:#f0b866;flex-shrink:0">2</div><div><div style="font-size:13px;font-weight:600;margin-bottom:3px">Logged intake averaged 1,732 kcal</div><div style="font-size:13px;color:var(--text2);line-height:1.65">That's 708 kcal below the daily target, or 71% of plan. All seven completed days have entries; the Dec 8 diary is still unlogged.</div></div></div>
+      <div style="display:flex;gap:13px;align-items:flex-start"><div style="width:26px;height:26px;background:rgba(160,102,240,.12);border-radius:2px;display:flex;align-items:center;justify-content:center;font-family:var(--sans);font-size:12px;font-weight:700;color:#a066f0;flex-shrink:0">3</div><div><div style="font-size:13px;font-weight:600;margin-bottom:3px">Protein met target on two of seven logged days</div><div style="font-size:13px;color:var(--text2);line-height:1.65">Protein averaged 100.0g (65% of target). Carbs averaged 202.8g (74% of target) and did not reach target on any logged day.</div></div></div>
+    </div>
+  </div>
+
+  <div class="sg">
+    <div class="sc"><div class="lbl">Avg calories</div><div class="val">1,732</div><div class="sub">Target 2,440 <span class="ta">71%</span> n=7</div></div>
+    <div class="sc"><div class="lbl">Avg protein</div><div class="val">100.0<sup>g</sup></div><div class="sub">Target 155g <span class="ta">65%</span></div></div>
+    <div class="sc"><div class="lbl">Avg carbs</div><div class="val">202.8<sup>g</sup></div><div class="sub">Target 275g <span class="ta">74%</span></div></div>
+    <div class="sc"><div class="lbl">Avg fat</div><div class="val">57.9<sup>g</sup></div><div class="sub">Target 80g <span class="ta">72%</span></div></div>
+    <div class="sc"><div class="lbl">Within 5% of current target</div><div class="val">0 / 7</div><div class="sub">Logged days · target 2,440 kcal</div></div>
+    <div class="sc"><div class="lbl">Days with food entries</div><div class="val">7 / 7</div><div class="sub">Dec 1-7 · Dec 8 pending</div></div>
+  </div>
+
+  <div class="cg-eq">
+    <div class="card">
+      <div class="card-lbl">Daily calories -- Dec 1-7</div>
+      <div class="legend"><div class="li"><div class="ld" style="background:#c8f066"></div>Calories</div><div class="li"><div class="ld" style="background:#3a5a2a;height:2px;border-radius:0;width:14px"></div>Current target 2,440</div></div>
+      <div style="position:relative;height:200px"><canvas id="calW2" role="img" aria-label="Daily calorie intake December 1 to December 7"></canvas></div>
+    </div>
+    <div class="card">
+      <div class="card-lbl">Daily carbs -- Dec 1-7</div>
+      <div class="legend"><div class="li"><div class="ld" style="background:#a066f0"></div>Carbs (g)</div><div class="li"><div class="ld" style="background:#3a2a5a;height:2px;border-radius:0;width:14px"></div>Current target 275g</div></div>
+      <div style="position:relative;height:200px"><canvas id="carbW2" role="img" aria-label="Daily carb intake December 1 to December 7"></canvas></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-lbl">Last available nutrition scores -- Nov 3-9</div>
+    <div class="scores-grid">
+      <div class="pr" style="margin-bottom:0"><div class="pl">All targets</div><div class="pb"><div class="pf" style="width:66%;background:#f0b866"></div></div><div class="pp" style="color:#f0b866">66%</div></div>
+      <div class="pr" style="margin-bottom:0"><div class="pl">Vitamins</div><div class="pb"><div class="pf" style="width:44%;background:#f0b866"></div></div><div class="pp">44%</div></div>
+      <div class="pr" style="margin-bottom:0"><div class="pl">Minerals</div><div class="pb"><div class="pf" style="width:67%;background:#66f0c8"></div></div><div class="pp">67%</div></div>
+      <div class="pr" style="margin-bottom:0"><div class="pl">Electrolytes</div><div class="pb"><div class="pf" style="width:70%;background:#66f0c8"></div></div><div class="pp">70%</div></div>
+      <div class="pr" style="margin-bottom:0"><div class="pl">Antioxidants</div><div class="pb"><div class="pf" style="width:35%;background:#f06666"></div></div><div class="pp" style="color:#f06666">35%</div></div>
+      <div class="pr" style="margin-bottom:0"><div class="pl">Fiber</div><div class="pb"><div class="pf" style="width:51%;background:#66f0c8"></div></div><div class="pp" style="color:#66f0c8">51%</div></div>
+      <div class="pr" style="margin-bottom:0"><div class="pl">Bone health</div><div class="pb"><div class="pf" style="width:57%;background:#66f0c8"></div></div><div class="pp" style="color:#66f0c8">57%</div></div>
+      <div class="pr" style="margin-bottom:0"><div class="pl">Latest log coverage</div><div class="pb"><div class="pf" style="width:100%;background:#66f0c8"></div></div><div class="pp">100%</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- ── RECOVERY ──────────────────────────────────────────── -->
+<div id="recovery" class="section">
+  <div class="sg">
+    <div class="sc"><div class="lbl">HRV average</div><div class="val">50.2<sup>ms</sup></div><div class="sub">Range 41.7-60.6 · Dec 1-7</div></div>
+    <div class="sc"><div class="lbl">RHR average</div><div class="val">54.6<sup>bpm</sup></div><div class="sub">Range 50-61 · 7 of 7 days Dec 1-7</div></div>
+    <div class="sc"><div class="lbl">VO2 max</div><div class="val">44.7</div><div class="sub">Latest Dec 7 · 47.6 on Nov 27</div></div>
+    <div class="sc"><div class="lbl">Sleep average</div><div class="val">6.8<sup>h</sup></div><div class="sub">About 6h46 · Apple Health Nov 30-Dec 6</div></div>
+    <div class="sc"><div class="lbl">Weight average</div><div class="val">136.5<sup>lb</sup></div><div class="sub">7 coach check-ins Nov 29-Dec 5 · range 133.6-140.8</div></div>
+    <div class="sc"><div class="lbl">Steps average</div><div class="val">8,056</div><div class="sub">1 of 7 days at 10k · Dec 1-7</div></div>
+  </div>
+
+  <div class="cg-eq">
+    <div class="card">
+      <div class="card-lbl">HRV -- Dec 1-7</div>
+      <div class="legend"><div class="li"><div class="ld" style="background:#a066f0"></div>HRV (ms)</div><div class="li"><div class="ld" style="background:#3a3a5a;height:2px;border-radius:0;width:14px"></div>Average (50.2ms)</div></div>
+      <div style="position:relative;height:200px"><canvas id="hrvChart" role="img" aria-label="HRV trend December 1 to December 7"></canvas></div>
+      <div style="font-size:12px;color:var(--text3);line-height:1.55;margin-top:12px">Dec 7 HRV was 47.9 ms and resting heart rate was 52 bpm. Dec 8 readings had not synced at refresh.</div>
+    </div>
+    <div class="card">
+      <div class="card-lbl">Sleep -- Nov 30-Dec 6</div>
+      <div style="position:relative;height:180px;margin-bottom:16px"><canvas id="sleepChart" role="img" aria-label="Apple Health sleep duration November 30 to December 6"></canvas></div>
+      <div style="padding:10px 0;border-top:1px solid var(--border)">
+        <div style="font-size:13px;font-weight:600;margin-bottom:4px">7 of 7 nights recorded</div>
+        <div style="font-size:13px;color:var(--text2);line-height:1.6">Apple Health averaged about 6h46, with three of seven records at seven hours or more. The latest full night in the source, Dec 6, was about 6h48; no Dec 7 sleep record was available.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="cg-eq">
+    <div class="card">
+      <div class="card-lbl">VO2 max -- recent readings</div>
+      <div style="position:relative;height:160px"><canvas id="vo2Chart" role="img" aria-label="VO2 max readings November 6 to December 7"></canvas></div>
+    </div>
+    <div class="card">
+      <div class="card-lbl">Daily steps -- Dec 1-7</div>
+      <div class="legend"><div class="li"><div class="ld" style="background:#66f0c8"></div>10k+</div><div class="li"><div class="ld" style="background:#f06666"></div>Below 10k</div><div class="li"><div class="ld" style="background:#f0b866;height:2px;border-radius:0;width:14px"></div>10k target</div></div>
+      <div style="position:relative;height:180px;margin-bottom:16px"><canvas id="stepsChart" role="img" aria-label="Daily steps December 1 to December 7"></canvas></div>
+      <div style="padding:10px 0;border-top:1px solid var(--border)">
+        <div style="font-size:13px;font-weight:600;margin-bottom:4px">8,056 steps per day</div>
+        <div style="font-size:13px;color:var(--text2);line-height:1.6">Dec 5 was the only day at or above 10,000 steps (18,748). Dec 7 recorded 6,603 steps. Dec 8 had not synced and is excluded.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+</main>
+
+<footer>
+  <p>John Lam -- Fitness Dashboard -- <span id="footer-range">Dec 2-Dec 8, 2026 rolling 7-day pulse</span></p>
+  <p>Nutrition: <span id="footer-nutrition">Dec 2-7 logged in pulse; Dec 8 pending</span> -- <span id="footer-updated">Updated Dec 8, 2026</span></p>
+</footer>
+
+<script>
+function showTab(id,el){
+  document.querySelectorAll('.nav-btn').forEach(b=>b.classList.remove('active'));
+  document.querySelectorAll('.section').forEach(s=>s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  el.classList.add('active');
+}
+
+const snapshots={
+  dec08:{
+    range:'Dec 2 - Dec 8, 2026',
+    source:'Cronometer food logged through Dec 7 - Apple Health steps and heart metrics through Dec 7; sleep through Dec 6; latest walk Dec 7 via Cronometer; latest dedicated session Dec 2; VO2 max Dec 7 - coach targets verified Dec 8 - DEXA x2',
+    badge:'Latest snapshot -- Dec 8, 2026',
+    footerRange:'Dec 2-Dec 8, 2026 rolling 7-day pulse',
+    footerNutrition:'Dec 2-7 logged in pulse; Dec 8 pending',
+    updated:'Updated Dec 8, 2026'
+  },
+  nov23:{
+    range:'Nov 17 - Nov 23, 2026',
+    source:'Rolling pulse Nov 17-23 - Cronometer through Nov 23 (Nov 17-18 logged; Nov 19-23 unlogged) - Apple Health steps through Nov 22, training through Nov 20, recovery through Nov 21 - coach targets verified Nov 23 - DEXA x2',
+    badge:'Latest snapshot -- Nov 23, 2026',
+    footerRange:'Nov 17-23, 2026 rolling 7-day pulse',
+    footerNutrition:'Nov 17-18 logged; Nov 19-23 unlogged',
+    updated:'Updated Nov 23, 2026'
+  },
+  aug8:{
+    range:'Aug 1 - Aug 7, 2026',
+    source:'Cronometer Aug 1-7 report - DEXA x2 - Apple Health imports',
+    badge:'Aug 8 snapshot',
+    footerRange:'Aug 1-7, 2026 snapshot selected',
+    footerNutrition:'Aug 1-7 average report',
+    updated:'Updated Aug 8, 2026'
+  },
+  jun:{
+    range:'Jan 7 - Jun 14, 2026',
+    source:'DEXA x2 - Cronometer 48 logged days - Apple Health 91 days',
+    badge:'Latest DEXA -- Jun 6, 2026',
+    footerRange:'Jan-Jun 2026 snapshot selected',
+    footerNutrition:'48 logged days (unlogged days excluded)',
+    updated:'Updated Jun 14, 2026'
+  },
+  july:{
+    range:'July 4 - July 31, 2026',
+    source:'Cronometer July average - DEXA x2 - Apple Health 91 days',
+    badge:'Aug 1 snapshot',
+    footerRange:'July 2026 snapshot selected',
+    footerNutrition:'July 4-31 average report',
+    updated:'Updated Aug 1, 2026'
+  }
+};
+const snapshotPages={
+  latest:'index.html',
+  dec07:'snapshots/dec-07-2026.html',
+  dec06:'snapshots/dec-06-2026.html',
+  dec04:'snapshots/dec-04-2026.html',
+  dec03:'snapshots/dec-03-2026.html',
+  dec02:'snapshots/dec-02-2026.html',
+  dec01:'snapshots/dec-01-2026.html',
+  nov30:'snapshots/nov-30-2026.html',
+  nov29:'snapshots/nov-29-2026.html',
+  nov28:'snapshots/nov-28-2026.html',
+  nov27:'snapshots/nov-27-2026.html',
+  nov25:'snapshots/nov-25-2026.html',
+  nov24:'snapshots/nov-24-2026.html',
+  nov23:'snapshots/nov-23-2026.html',
+  nov10:'snapshots/nov-10-2026.html',
+  nov5:'snapshots/nov-05-2026.html',
+  nov3:'snapshots/nov-03-2026.html',
+  nov2:'snapshots/nov-02-2026.html',
+  nov1:'snapshots/nov-01-2026.html',
+  oct31:'snapshots/oct-31-2026.html',
+  oct30:'snapshots/oct-30-2026.html',
+  oct29:'snapshots/oct-29-2026.html',
+  oct28:'snapshots/oct-28-2026.html',
+  oct27:'snapshots/oct-27-2026.html',
+  oct26:'snapshots/oct-26-2026.html',
+  oct25:'snapshots/oct-25-2026.html',
+  oct24:'snapshots/oct-24-2026.html',
+  oct19:'snapshots/oct-19-2026.html',
+  oct11:'snapshots/oct-11-2026.html',
+  oct10:'snapshots/oct-10-2026.html',
+  aug29:'snapshots/aug-29-2026.html',
+  aug8:'snapshots/aug-08-2026.html',
+  july:'snapshots/aug-01-2026.html',
+  jun:'snapshots/jun-14-2026.html'
+};
+function setSnapshot(id){
+  if(id!=='dec08'){
+    window.location.href=snapshotPages[id];
+    return;
+  }
+  const s=snapshots[id];
+  document.getElementById('snapshot-range').textContent=s.range;
+  document.getElementById('snapshot-source').textContent=s.source;
+  document.getElementById('footer-range').textContent=s.footerRange;
+  document.getElementById('footer-nutrition').textContent=s.footerNutrition;
+  document.getElementById('footer-updated').textContent=s.updated;
+  document.getElementById('snapshot-select').value=id;
+}
+setSnapshot('dec08');
+
+// -- CHARTS --
+const gc='rgba(255,255,255,0.05)',tc='#7a7672';
+const tt={backgroundColor:'#1a1a1a',borderColor:'rgba(255,255,255,0.1)',borderWidth:1,titleColor:'#f0ede8',bodyColor:'#a8a4a0',titleFont:{family:'Geist, sans-serif',size:12},bodyFont:{family:'IBM Plex Mono, monospace',size:11}};
+const base=(extra={})=>({responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:tt},scales:{x:{grid:{color:gc},ticks:{color:tc,font:{family:'IBM Plex Mono, monospace',size:10}}},y:{grid:{color:gc},ticks:{color:tc,font:{family:'IBM Plex Mono, monospace',size:10}}}}, ...extra});
+
+// Training chart
+new Chart(document.getElementById('trainChart'),{type:'bar',data:{
+  labels:['Dec 1','Dec 2','Dec 3','Dec 4','Dec 5','Dec 6','Dec 7'],
+  datasets:[
+    {label:'Strength',data:[63.58,62.18,0,0,0,0,0],backgroundColor:'#a066f0'},
+    {label:'Dedicated cardio',data:[0,0,0,0,0,0,0],backgroundColor:'#66f0c8'}
+  ]},options:base()});
+
+// DEXA chart
+new Chart(document.getElementById('dexaChart'),{type:'bar',data:{
+  labels:['Arms','Legs','Trunk','Android','Gynoid','Total'],
+  datasets:[
+    {label:'Fat Jan',data:[3.4,8.7,18.5,2.8,4.9,32.5],backgroundColor:'#2a4a6b'},
+    {label:'Fat Jun',data:[2.7,7.6,16.1,2.4,4.2,28.3],backgroundColor:'#f06666'},
+    {label:'Lean Jan',data:[14.1,38.0,46.0,7.2,17.5,105.2],backgroundColor:'#1a4a3a'},
+    {label:'Lean Jun',data:[14.2,38.5,49.1,7.2,18.1,108.7],backgroundColor:'#66f0c8'}
+  ]},options:{...base(),plugins:{legend:{display:false},tooltip:{...tt,mode:'index',intersect:false}}}});
+
+// Latest complete nutrition window.
+const w2days=['Dec 1','Dec 2','Dec 3','Dec 4','Dec 5','Dec 6','Dec 7'];
+const w2cals=[2279.9,1700,1388,1899.6,1735.6,830,2289.6];
+const w2carbs=[204.9,239.0,224.4,252.9,193.0,73.0,232.3];
+new Chart(document.getElementById('calW2'),{type:'bar',data:{labels:w2days,datasets:[
+  {label:'Calories',data:w2cals,backgroundColor:w2cals.map(v=>v===null?'transparent':v>=2440?'#c8f066':'#708646')},
+  {label:'Target',data:Array(w2days.length).fill(2440),type:'line',borderColor:'rgba(200,240,102,0.3)',pointRadius:0,borderWidth:1,borderDash:[4,3],backgroundColor:'transparent'}
+]},options:{...base(),scales:{y:{min:0,max:2800,grid:{color:gc},ticks:{color:tc,font:{family:'IBM Plex Mono, monospace',size:10}}},x:{grid:{color:gc},ticks:{color:tc,font:{family:'IBM Plex Mono, monospace',size:10},maxRotation:45}}}}});
+
+new Chart(document.getElementById('carbW2'),{type:'bar',data:{labels:w2days,datasets:[
+  {label:'Carbs',data:w2carbs,backgroundColor:w2carbs.map(v=>v===null?'transparent':v>=275?'#a066f0':'#654295')},
+  {label:'Target',data:Array(w2days.length).fill(275),type:'line',borderColor:'rgba(160,102,240,0.3)',pointRadius:0,borderWidth:1,borderDash:[4,3],backgroundColor:'transparent'}
+  ]},options:{...base(),scales:{y:{min:0,max:300,grid:{color:gc},ticks:{color:tc,font:{family:'IBM Plex Mono, monospace',size:10},callback:v=>v+'g'}},x:{grid:{color:gc},ticks:{color:tc,font:{family:'IBM Plex Mono, monospace',size:10}}}}}});
+
+// Dec 1-7 HRV from Apple Health.
+const hrvDates=['Dec 1','Dec 2','Dec 3','Dec 4','Dec 5','Dec 6','Dec 7'];
+const hrvVals=[60.6,53.2,41.7,49.6,54.5,43.9,47.9];
+new Chart(document.getElementById('hrvChart'),{type:'line',data:{labels:hrvDates,datasets:[
+  {label:'HRV',data:hrvVals,borderColor:'#a066f0',backgroundColor:'rgba(160,102,240,0.06)',fill:true,pointRadius:2,pointBackgroundColor:'#a066f0',borderWidth:1.5,tension:0.3},
+  {label:'Avg',data:Array(hrvDates.length).fill(50.2),borderColor:'#3a3a5a',backgroundColor:'transparent',pointRadius:0,borderWidth:1,borderDash:[6,4]}
+  ]},options:{...base(),scales:{y:{min:0,max:90,grid:{color:gc},ticks:{color:tc,font:{family:'IBM Plex Mono, monospace',size:10},callback:v=>v+'ms'}},x:{grid:{color:gc},ticks:{color:tc,font:{family:'IBM Plex Mono, monospace',size:9},maxRotation:45,autoSkip:true,maxTicksLimit:10}}}}});
+
+const sleepDates=['Nov 30','Dec 1','Dec 2','Dec 3','Dec 4','Dec 5','Dec 6'];
+const toHours=value=>{
+  if(value===null)return null;
+  const parts=value.split(':').map(Number);
+  return parts[0]+parts[1]/60;
+};
+const formatHours=value=>{
+  const totalMinutes=Math.round(value*60);
+  return Math.floor(totalMinutes/60)+'h '+String(totalMinutes%60).padStart(2,'0')+'m';
+};
+const sleepText=['6:12','6:24','7:36','7:06','7:12','6:06','6:48'];
+const sleepVals=sleepText.map(toHours);
+new Chart(document.getElementById('sleepChart'),{type:'bar',data:{labels:sleepDates,datasets:[
+  {label:'Sleep',data:sleepVals,backgroundColor:sleepVals.map(v=>v===null?'transparent':v>=7?'#a066f0':v>=6?'#a066f088':'#f06666')}
+  ]},options:{...base(),plugins:{legend:{display:false},tooltip:{...tt,callbacks:{label:context=>'Sleep: '+formatHours(context.parsed.y)}}},scales:{y:{min:0,max:18,grid:{color:gc},ticks:{color:tc,font:{family:'IBM Plex Mono, monospace',size:10},callback:v=>v+'h'}},x:{grid:{color:gc},ticks:{color:tc,font:{family:'IBM Plex Mono, monospace',size:9},maxRotation:45,autoSkip:true,maxTicksLimit:10}}}}});
+
+new Chart(document.getElementById('vo2Chart'),{type:'line',data:{labels:['Nov 6','Nov 7','Nov 8','Nov 11','Nov 12','Nov 16','Nov 26 (1)','Nov 26 (2)','Nov 27','Dec 7'],datasets:[
+  {label:'VO2 max',data:[53.7,52.8,51.3,50.9,50.7,50.4,49.2,48.6,47.6,44.7],borderColor:'#c8f066',backgroundColor:'rgba(200,240,102,0.06)',fill:true,pointRadius:3,pointBackgroundColor:'#c8f066',borderWidth:2,tension:0.3}
+  ]},options:{...base(),scales:{y:{min:42,max:56,grid:{color:gc},ticks:{color:tc,font:{family:'IBM Plex Mono, monospace',size:10}}},x:{grid:{color:gc},ticks:{color:tc,font:{family:'IBM Plex Mono, monospace',size:9},maxRotation:45}}}}});
+
+const stepDates=['Dec 1','Dec 2','Dec 3','Dec 4','Dec 5','Dec 6','Dec 7'];
+const stepVals=[7131,6622,4378,4352,18748,8555,6603];
+new Chart(document.getElementById('stepsChart'),{type:'bar',data:{labels:stepDates,datasets:[
+  {label:'Steps',data:stepVals,backgroundColor:stepVals.map(v=>v===null?'transparent':v>=10000?'#66f0c8':'#f06666')},
+  {label:'Target',data:Array(stepDates.length).fill(10000),type:'line',borderColor:'rgba(240,184,102,0.45)',pointRadius:0,borderWidth:1,borderDash:[4,3],backgroundColor:'transparent'}
+  ]},options:{...base(),plugins:{legend:{display:false},tooltip:{...tt,callbacks:{label:context=>context.dataset.label==='Steps'?'Steps: '+context.parsed.y.toLocaleString():'Target: 10,000'}}},scales:{y:{min:0,max:20000,grid:{color:gc},ticks:{color:tc,font:{family:'IBM Plex Mono, monospace',size:9},callback:v=>(v/1000)+'k'}},x:{grid:{color:gc},ticks:{color:tc,font:{family:'IBM Plex Mono, monospace',size:9},maxRotation:45,autoSkip:true,maxTicksLimit:10}}}}});
+</script>
+
+
+</body></html>
