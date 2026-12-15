@@ -152,32 +152,66 @@ footer span{color:var(--text2)}
 .scan-note{padding-bottom:12px}
 
 /* STRENGTH PROGRESS */
-#areas{display:grid;grid-template-columns:repeat(6,1fr);gap:1px;background:var(--border);border:1px solid var(--border)}
+#areas{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:1px;background:var(--border);border:1px solid var(--border)}
 #areas button{background:var(--bg2);border:none;font:500 13px var(--sans);padding:13px 5px;color:var(--text2);cursor:pointer}
 #areas button:hover{color:var(--text);background:var(--bg3)}
 #areas button[aria-pressed="true"]{background:var(--accent);color:var(--bg)}
-.lift-filters{display:grid;grid-template-columns:1fr 1.5fr;gap:16px;margin:20px 0}
+.lift-filters{display:grid;grid-template-columns:1fr 1.5fr;gap:16px;margin:18px 0 10px;scroll-margin-top:60px}
+.lift-ranks{margin-bottom:16px}
+.lift-ranks summary{cursor:pointer;font-size:13px;color:var(--accent);padding:8px 0}
+.rank-scroll{max-height:335px;overflow:auto;overscroll-behavior:contain;border:1px solid var(--border);background:var(--bg)}
+#lift-ranking th{position:sticky;top:0;background:var(--bg2);color:var(--text2)}
+#lift-ranking td,#lift-ranking th{padding:8px;text-align:right;font:12px var(--mono)}
+#lift-ranking tr>:nth-child(2){width:54%;text-align:left;font-family:var(--sans)}
+#lift-ranking button{border:0;background:none;color:var(--text);padding:3px 0;font:500 13px var(--sans);text-align:left;cursor:pointer}
+#lift-ranking button:hover,#lift-ranking button[aria-current]{color:var(--accent);text-decoration:underline}
+#lift-ranking button small{display:block;color:var(--text2);font-size:11px;margin-top:2px}
+#lift-ranking td:nth-child(3){color:var(--accent2)}
+#lift-ranking td:nth-child(3)::after{content:'';display:block;height:3px;background:var(--accent2);width:var(--share);margin:4px 0 0 auto}
 #training label{display:grid;gap:6px;min-width:0;color:var(--text2);font-size:12px}
 #training select{width:100%;min-width:0;min-height:42px;border:1px solid var(--border2);border-radius:3px;background:var(--bg2);color:var(--text);font:500 14px var(--sans);padding:8px 10px;text-overflow:ellipsis;color-scheme:dark;cursor:pointer}
 #training :focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 .lift-view{display:grid;grid-template-columns:minmax(0,2fr) minmax(320px,1fr);gap:1px;background:var(--border);border:1px solid var(--border);margin-bottom:8px}
 .lift-trend,.lift-detail{background:var(--bg);padding:22px;min-width:0}
 .lift-view h3{font-size:18px;line-height:1.35;margin-bottom:16px}
-.lift-plot{height:215px;position:relative;margin:20px 0 12px}
-#lift-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.lift-plot{height:215px;position:relative;margin:10px 0}
+#lift-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;border:1px solid var(--border);background:var(--border)}
+#lift-stats.load-only{grid-template-columns:repeat(2,minmax(0,1fr))}
+#lift-stats>div{background:var(--bg2);padding:11px 10px}
 #lift-stats dt{font-size:12px;color:var(--text2)}
-#lift-stats dd{font:500 21px/1.3 var(--mono);color:var(--accent);margin:5px 0 0}
+#lift-stats dd{font:500 19px/1.3 var(--mono);color:var(--accent);margin:5px 0 0}
+#lift-stats em{font:400 12px var(--mono)}
 #lift-stats small{display:block;font:12px var(--sans);margin-top:3px;color:var(--text2)}
-#lift-stats .prior{color:var(--text)}
-#lift-stats .best{color:var(--accent2)}
+#lift-stats .volume{color:#bb91ff}
+#lift-stats .sets{color:var(--accent2)}
+#lift-stats .peak{color:var(--amber)}
+.lift-key{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:12px;color:var(--text2);margin-top:16px}
+.lift-key span{display:flex;align-items:center;gap:7px}
+.lift-key span::before{content:'';width:11px;height:11px;background:var(--purple)}
+.lift-key span:nth-child(2)::before{background:var(--accent);width:17px;height:3px}
+.lift-key span:nth-child(3)::before{background:var(--amber);height:8px;width:8px;border-radius:50%}
+#lift-period{font-size:12px;color:var(--text2);margin:-8px 0 14px;line-height:1.5}
+.compare-label{margin:18px 0 4px;color:var(--text2);font-size:12px}
+.lift-log{display:grid;grid-template-columns:minmax(110px,auto) 1fr auto;gap:5px 14px;align-items:center;padding:10px 0;border-top:1px solid var(--border);font-size:13px}
+.lift-log strong{font-weight:500}
+.lift-log small{display:block;font-size:11px;color:var(--text2)}
+.lift-log span{color:var(--text2);font:12px/1.7 var(--mono);display:flex;gap:2px 10px;flex-wrap:wrap}
+.lift-log b{font-weight:400;white-space:nowrap}
+.lift-log em{font:500 13px var(--mono);color:#bb91ff}
+.lift-log:last-child strong{color:var(--accent)}
+.lift-log b.heavy{color:var(--amber)}
+#lift-caption{font-size:12px}
 #lift-sets h4{font-size:13px;line-height:1.5;color:var(--accent2);margin:18px 0 6px}
 #lift-sets td:not(:first-child){font:13px var(--mono);color:var(--text)}
 #lift-sets td,#lift-sets th{text-align:right;padding:8px 4px}
 #lift-sets tr>:first-child{text-align:left}
-#lift-sets tr.peak td{color:var(--accent)}
+#lift-sets tr.peak td{color:var(--amber)}
 .training-volume{margin-top:32px}
 #week-sessions .dt td,#week-sessions .dt th{padding:10px 4px}
 
+@media(min-width:901px) and (max-width:1140px){
+  #lift-stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
 @media(max-width:900px){
   header{padding:28px 20px 22px}
   h1{font-size:2.25rem}
@@ -214,26 +248,34 @@ footer span{color:var(--text2)}
   .checkpoint-table thead th{font-size:11px}
   .checkpoint-table tbody th,.checkpoint-table td{font-size:12px}
   .history .dt td{padding:9px 4px;font-size:12px}
-  #areas{grid-template-columns:repeat(3,minmax(0,1fr))}
+  #areas{grid-template-columns:repeat(12,minmax(0,1fr))}
+  #areas button{grid-column:span 3}
+  #areas button:nth-child(n+5){grid-column:span 4}
   #areas button{font-size:12px}
   .lift-filters{grid-template-columns:minmax(0,1fr);gap:12px;margin:16px 0}
   #training select{font-size:16px}
   .lift-trend,.lift-detail{padding:16px 12px}
-  #lift-stats{gap:6px}
-  #lift-stats dt,#lift-stats small{font-size:11px}
-  #lift-stats dd{font-size:16px}
+  #lift-stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+  #lift-stats dd{font-size:18px}
+  .lift-log{grid-template-columns:1fr auto}
+  .lift-log span{grid-row:2;grid-column:1/-1}
+  .lift-log small{display:inline;margin-left:6px}
+  #lift-ranking td,#lift-ranking th{padding:6px 4px;font-size:11px}
+  #lift-ranking button{font-size:12px;min-height:44px}
+  #lift-ranking tr>:nth-child(2){width:auto}
   .lift-plot{height:175px;margin-top:14px}
   #training .card{padding:16px 12px}
   #body .dt th,#body .dt td{padding:9px 5px}
 }
 @media(max-width:405px){
+  .lift-filters{scroll-margin-top:90px}
   nav{display:grid;grid-template-columns:repeat(3,1fr);padding:0}
   .section{scroll-margin-top:88px}
   .nav-btn{padding:10px 0}
 }
 @media(max-width:359px){
-  #lift-stats dd{font-size:14px}
-  #lift-stats dt,#lift-stats small{font-size:10px}
+  #lift-stats dd{font-size:16px}
+  #lift-stats dt,#lift-stats small{font-size:11px}
   #areas button{font-size:11px}
   .daily-metric{padding:14px 8px}
   .checkpoint-table th,.checkpoint-table td{padding:11px 3px}
@@ -346,14 +388,26 @@ footer span{color:var(--text2)}
   <div id="areas" role="group" aria-label="Body area"></div>
   <div class="lift-filters">
     <label>Workout<select id="workout"></select></label>
-    <label>Exercise<select id="exercise"></select></label>
+    <label>Exercise by days logged<select id="exercise"></select></label>
   </div>
+  <details class="lift-ranks" id="lift-ranks">
+    <summary id="rank-summary">Exercise rankings</summary>
+    <div class="rank-scroll">
+      <table class="dt" id="lift-ranking" aria-label="Exercises ranked by distinct workout dates, then sets">
+        <thead><tr><th scope="col">#</th><th scope="col">Exercise</th><th scope="col">Days</th><th scope="col">Weeks</th><th scope="col">Sets</th></tr></thead>
+        <tbody id="rank-rows"></tbody>
+      </table>
+    </div>
+  </details>
   <div class="lift-view">
     <section class="lift-trend" aria-labelledby="lift-name">
       <h3 id="lift-name"></h3>
+      <p id="lift-period"></p>
       <dl id="lift-stats" aria-live="polite"></dl>
-      <div class="lift-plot"><canvas id="lift-chart" role="img" aria-label="Weekly top sets"></canvas></div>
+      <div class="lift-key" id="lift-key"></div>
+      <div class="lift-plot"><canvas id="lift-chart" role="img" aria-label="Weekly strength and training volume"></canvas></div>
       <p class="nutrition-sub" id="lift-caption"></p>
+      <div id="lift-comparison"></div>
     </section>
     <section class="lift-detail" aria-labelledby="sets-heading">
       <h3 id="sets-heading">Set history</h3>
@@ -361,7 +415,7 @@ footer span{color:var(--text2)}
       <div id="lift-sets" aria-live="polite"></div>
     </section>
   </div>
-  <p class="nutrition-sub">Grunter · Working, drop and failure sets. Warm-ups and duplicate imports excluded.</p>
+  <p class="nutrition-sub">Grunter · Working, drop and failure sets only. Warm-ups and duplicate imports excluded. Weights in lb as logged.</p>
 
   <div class="week-heading training-volume"><h2>Training volume · Apple Health</h2><span class="week-range">Mon, Dec 7 &ndash; Sun, Dec 13</span></div>
   <div class="cg2">
@@ -686,12 +740,12 @@ const base=(extra={})=>({responsive:true,maintainAspectRatio:false,plugins:{lege
 // Grunter: primary area per exercise, then dated workouts with [lb, reps, optional set type].
 // The export also included CSV copies of native sets; only the originals are stored.
 const areas={
-  'Chest':['Barbell Bench Press','Incline Dumbbell Press','Negative Pushup','Incline Dumbbell Fly','Chest Press Underhand Dumbbell','Decline Chest Press Machine','Machine Chest Press','Pec Deck Chest Fly','Cable Chest Fly','Decline Cable Chest Press','Cable Chest Fly Single Arm','Decline Cable Fly','Dumbbell Bench Press','Incline Machine Chest Press - single arm side saddle','Incline Bench Press','Super Incline Press','Dumbbell Chest Press','Wolverine Dumbell','Decline Cable Chest Press - Underhand','Incline cable fly','Incline Machine Chest Press','Chest fly machine','Chest dips','Wolverine cable chest press - alternating','Wolverine cable chest press','Single arm cable chest press (side)','Super incoming dumbbell chest press','decline cable press flies'],
-  'Back':['Lat Pulldown','One-Arm Dumbbell Row','Pull-Up','Wide-Grip Seated Cable Row','Single-Arm Machine Row','Chest-Supported Dumbbell Wide Row','Dumbbell Pullover','Seated Row Machine','Lat Pull Neutral Grip','Wide Neutral-Grip Seated Cable Row','Barbell Row','Chest-Supported Dumbbell Row','Wide-Grip Lat Pulldown','Single arm row machine - overhand','Incline row','Straight arm lat pulldown','Close-Grip Lat Pulldown','Seated row overhand wide grip'],
-  'Legs & glutes':['Hip Thrust Machine','45 Degree Glute Drive Machine','Hack Squat (45-Degree Lean Forward)','Reverse Lunge To Glute Drive','Hip Abduction Machine','Glute Kickback Machine','Hack Squat','Dumbbell Walking Lunge','Cable Glute Kickback','Leg Press','Dumbbell Romanian Deadlift','45 Degree Back Extension (Glute Focus)','Bulgarian Split Squat - machine','Banded Lateral Walk','Elevated Heel Cable Goblet squat','Split lunge with elevated foot','Kettlebell deadlift','Dual 45 hip extension','Goblet squat','Kickback - leg extension machine','Bulgarian lunge - hack squat','Rear kick machine'],
-  'Shoulders':['Face Pull','Lateral Raise Side Leaning Dumbbell','Dumbbell Reverse Fly','Seated Dumbbell Shoulder Press','Dumbbell shoulder press','Reverse Pec Deck','Dumbbell Lateral Raise','Machine Shoulder Press'],
-  'Arms':['Dumbbell Curl','Rope Triceps Pressdown','Parallel Bar Dips','Preacher Curl','Overhead Cable Triceps Extension','Seated Dip Machine','Seated Dip','Incline Dumbbell Curl','Cable Triceps Pushdown','Bench Dip','Assisted Dip','Barbell Curl - arm blaster','Tricep pushdown','Close-Grip Push-Up to Failure','Tricep rope pull','Tricep Dip Machine Single Arm'],
-  'Core':['Cable Crunch','Lying Leg Raise','Side bend']
+  'Chest':['Barbell Bench Press','Cable Chest Fly','Cable Chest Fly Single Arm','Chest Dips','Chest Press Underhand Dumbbell','Decline Cable Chest Press','Decline Cable Chest Press - Underhand','Decline Cable Fly','Decline Cable Press Flies','Decline Chest Press Machine','Dumbbell Bench Press','Incline Bench Press','Incline Cable Fly','Incline Dumbbell Fly','Incline Dumbbell Press','Incline Machine Chest Press','Incline Machine Chest Press - Single Arm Side Saddle','Machine Chest Press','Negative Push-Up','Pec Deck Chest Fly','Single Arm Cable Chest Press (Side)','Super Incline Press','Super Incoming Dumbbell Chest Press','Wolverine Cable Chest Press','Wolverine Cable Chest Press - Alternating','Wolverine Dumbbell'],
+  'Back':['Barbell Row','Chest-Supported Dumbbell Row','Chest-Supported Dumbbell Wide Row','Close-Grip Lat Pulldown','Dumbbell Pullover','Incline Row','Lat Pull Neutral Grip','Lat Pulldown','One-Arm Dumbbell Row','Pull-Up','Seated Row Machine','Seated Row Overhand Wide Grip','Single Arm Row Machine - Overhand','Single-Arm Machine Row','Straight Arm Lat Pulldown','Wide Neutral-Grip Seated Cable Row','Wide-Grip Lat Pulldown','Wide-Grip Seated Cable Row'],
+  'Legs & glutes':['45 Degree Back Extension (Glute Focus)','45 Degree Glute Drive Machine','Banded Lateral Walk','Bulgarian Lunge - Hack Squat','Bulgarian Split Squat - Machine','Cable Glute Kickback','Dual 45 Hip Extension','Dumbbell Romanian Deadlift','Dumbbell Walking Lunge','Elevated Heel Cable Goblet Squat','Glute Kickback Machine','Goblet Squat','Hack Squat','Hack Squat (45-Degree Lean Forward)','Hip Abduction Machine','Hip Thrust Machine','Kettlebell Deadlift','Kickback - Leg Extension Machine','Leg Press','Rear Kick Machine','Reverse Lunge to Glute Drive','Split Lunge With Elevated Foot'],
+  'Shoulders':['Dumbbell Lateral Raise','Dumbbell Reverse Fly','Dumbbell Shoulder Press','Face Pull','Lateral Raise Side Leaning Dumbbell','Machine Shoulder Press','Reverse Pec Deck','Seated Dumbbell Shoulder Press'],
+  'Arms':['Assisted Dip','Barbell Curl - Arm Blaster','Bench Dip','Cable Triceps Pushdown','Close-Grip Push-Up to Failure','Dumbbell Curl','Incline Dumbbell Curl','Overhead Cable Triceps Extension','Parallel Bar Dips','Preacher Curl','Rope Triceps Pressdown','Seated Dip Machine','Triceps Dip Machine Single Arm','Triceps Pushdown','Triceps Rope Pull'],
+  'Core':['Cable Crunch','Lying Leg Raise','Side Bend']
 };
 const grunter=[
   ['2026-07-17','Custom Workout',{'Incline Dumbbell Press':[[40,8],[45,8],[50,8],[50,8]],'Dumbbell Bench Press':[[55,8],[55,8],[55,8],[55,8]],'decline cable press flies':[[40,12],[40,12],[50,10],[50,10]],'Decline Chest Press Machine':[[45,15],[65,8],[65,8]]}],
@@ -761,127 +815,282 @@ const workoutPicker=document.getElementById('workout');
 const exercisePicker=document.getElementById('exercise');
 const weekPicker=document.getElementById('lift-week');
 const liftCanvas=document.getElementById('lift-chart');
-let selectedArea, liftChart;
+let selectedArea, liftChart, ranking;
 
-function fillOptions(picker,items,preferred){
-  picker.replaceChildren(...items.map(name=>new Option(name,name)));
-  if(items.includes(preferred)) picker.value=preferred;
+// Match spelling and punctuation, not similar movements. Keep equipment and grip modifiers.
+function exerciseKey(name){
+  return name.toLowerCase().replace(/dumbell/g,'dumbbell').replace(/\btricep\b/g,'triceps').replace(/[^a-z0-9]/g,'');
+}
+const exerciseNames=new Map(Object.values(areas).flat().map(name=>[exerciseKey(name),name]));
+const exerciseAliases={
+  'Single-Arm Row Machine':'Single-Arm Machine Row',
+  'Seated Cable Row - wide neutral grip':'Wide Neutral-Grip Seated Cable Row',
+  // Confirmed by John.
+  'Seated Dip':'Seated Dip Machine',
+  'Dumbbell Chest Press':'Dumbbell Bench Press',
+  'Chest Fly Machine':'Pec Deck Chest Fly'
+};
+for(const [alias,name] of Object.entries(exerciseAliases)) exerciseNames.set(exerciseKey(alias),name);
+const canonicalLift=name=>exerciseNames.get(exerciseKey(name))??name;
+const areaByLift=new Map(Object.entries(areas).flatMap(([area,names])=>names.map(name=>[name,area])));
+const liftLog=new Map();
+for(const [date,name,lifts] of grunter){
+  const grouped=new Map();
+  for(const [raw,sets] of Object.entries(lifts)){
+    const lift=canonicalLift(raw);
+    if(!grouped.has(lift)) grouped.set(lift,[]);
+    grouped.get(lift).push(...sets);
+  }
+  for(const [lift,sets] of grouped){
+    if(!liftLog.has(lift)) liftLog.set(lift,[]);
+    liftLog.get(lift).push({date,name,sets,start:mondayOf(date)});
+  }
 }
 
+const liftNumber=n=>n.toLocaleString('en-US',{maximumFractionDigits:1});
+const signed=n=>(n>0?'+':'')+liftNumber(n);
+const escapeLabel=s=>s.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;');
+const allAreas='All areas';
+function rankExercises(area,workout){
+  const result=[];
+  for(const [lift,logs] of liftLog){
+    const group=areaByLift.get(lift)??'Other';
+    if(area!==allAreas && area!==group) continue;
+    const rows=workout?logs.filter(row=>row.name===workout):logs;
+    if(!rows.length) continue;
+    const days=new Set(rows.map(r=>r.date)).size;
+    const weeks=new Set(rows.map(r=>r.start)).size;
+    const sets=rows.reduce((sum,r)=>sum+r.sets.length,0);
+    result.push({lift,group,days,weeks,sets,rows});
+  }
+  return result.sort((a,b)=>b.days-a.days || b.sets-a.sets || a.lift.localeCompare(b.lift));
+}
+
+const ranksPanel=document.getElementById('lift-ranks');
+const rankRows=document.getElementById('rank-rows');
 function chooseArea(area){
   selectedArea=area;
   for(const button of areaPicker.children){
     button.setAttribute('aria-pressed',String(button.textContent===area));
   }
   const workouts=new Set();
-  for(const [,name,lifts] of grunter){
-    if(areas[area].some(lift=>lifts[lift])) workouts.add(name);
+  for(const [lift,logs] of liftLog){
+    if(area===allAreas || areaByLift.get(lift)===area) logs.forEach(row=>workouts.add(row.name));
   }
-  fillOptions(workoutPicker,['All workouts',...Array.from(workouts).sort()]);
+  workoutPicker.replaceChildren(new Option('All workouts',''),...Array.from(workouts).sort().map(name=>new Option(name,name)));
   chooseWorkout();
 }
 
-function matchesWorkout(name){
-  return workoutPicker.selectedIndex===0 || name===workoutPicker.value;
+function chooseWorkout(){
+  ranking=rankExercises(selectedArea,workoutPicker.value);
+  exercisePicker.replaceChildren(...ranking.map(({lift,days},i)=>
+    new Option((i+1)+'. '+lift+' ('+days+(days===1?' day)':' days)'),lift)));
+  document.getElementById('rank-summary').textContent='Exercise rankings ('+ranking.length+')';
+  rankRows.innerHTML=ranking.map(({lift,group,days,weeks,sets},i)=>
+    '<tr><td>'+(i+1)+'</td><td><button type="button" data-rank="'+i+'">'+escapeLabel(lift)+
+    '<small>'+escapeLabel(group)+'</small></button></td><td style="--share:'+100*days/ranking[0].days+'%">'+
+    days+'</td><td>'+weeks+'</td><td>'+sets+'</td></tr>').join('');
+  document.querySelector('.rank-scroll').scrollTop=0;
+  renderLift();
+}
+rankRows.onclick=event=>{
+  const button=event.target.closest('button[data-rank]');
+  if(!button) return;
+  exercisePicker.value=ranking[Number(button.dataset.rank)].lift;
+  ranksPanel.open=false;
+  renderLift();
+  exercisePicker.focus({preventScroll:true});
+  document.querySelector('.lift-filters').scrollIntoView({block:'start'});
+};
+
+// One observation per calendar week. Keep the heaviest set separate from the
+// highest Epley estimate: a lighter, longer set may produce the larger estimate.
+function summarizeLift(logs,mode){
+  const sets=logs.flatMap(r=>r.sets);
+  const known=sets.filter(([,reps])=>reps!==null);
+  const complete=known.length===sets.length;
+  const reps=complete?known.reduce((sum,[,n])=>sum+n,0):null;
+  const volume=complete && mode==='weight'?known.reduce((sum,[lb,n])=>sum+lb*n,0):null;
+  const score=([lb,n])=>mode==='body'?n:mode==='assist'?-lb:lb;
+  const top=sets.reduce((a,b)=>score(b)>score(a) || (score(b)===score(a) && b[1]>a[1])?b:a);
+  let strength=null;
+  if(mode==='weight'){
+    for(const [lb,n] of known){
+      if(lb>0 && n>0) strength=Math.max(strength??0,n===1?lb:lb*(1+n/30));
+    }
+  }else{
+    strength=mode==='body'?top[1]:top[0];
+  }
+  const total=mode==='weight'?volume:mode==='load'?sets.length:reps;
+  return {start:logs[0].start,logs,count:sets.length,reps,top,strength,total,complete};
 }
 
-function chooseWorkout(){
-  const names=areas[selectedArea].filter(lift=>grunter.some(([,name,lifts])=>matchesWorkout(name) && lifts[lift]));
-  const preferred=names.includes(exercisePicker.value)?exercisePicker.value:names[0];
-  fillOptions(exercisePicker,names.sort(),preferred);
-  renderLift();
+function liftSeries(lift,rows){
+  const byWeek=new Map();
+  for(const row of rows){
+    if(!byWeek.has(row.start)) byWeek.set(row.start,[]);
+    byWeek.get(row.start).push(row);
+  }
+  const sets=rows.flatMap(r=>r.sets);
+  let mode='weight';
+  if(lift==='Assisted Dip') mode='assist';
+  else if(sets.every(([lb])=>lb===0)) mode='body';
+  else if(sets.every(([,reps])=>reps===null)) mode='load';
+  const [lineLabel,barLabel,unit,barUnit]={
+    weight:['Est. 1RM','Volume','lb','lb'],
+    body:['Best set','Total reps','reps','reps'],
+    assist:['Least assistance','Total reps','lb','reps'],
+    load:['Top weight','Sets','lb','sets']
+  }[mode];
+  const weeks=[...byWeek.keys()].sort().map(start=>summarizeLift(byWeek.get(start),mode));
+  const best=weeks.reduce((a,b)=>{
+    const key=week=>mode==='body'?week.top[1]:mode==='assist'?-week.top[0]:week.top[0];
+    return key(b)>key(a) || (key(b)===key(a) && b.top[1]>=a.top[1])?b:a;
+  });
+  const points=[];
+  for(let start=weeks[0].start;start<=weeks.at(-1).start;start=addDays(start,7)){
+    points.push({start,week:weeks.find(w=>w.start===start)});
+  }
+  return {mode,weeks,points,lineLabel,barLabel,unit,barUnit,best};
+}
+
+const liftStat=(label,value,note,style='')=>'<div><dt>'+label+'</dt><dd class="'+style+'">'+value+
+  '<small>'+note+'</small></dd></div>';
+const measure=(n,unit)=>n===null?'N/A':liftNumber(n)+' <em>'+(n===1 && unit==='reps'?'rep':unit)+'</em>';
+const setText=([lb,n])=>lb+' lb'+(n===null?'':' &times; '+n);
+function renderStats(series,week,prior){
+  const {mode,lineLabel,barLabel,unit,barUnit,best}=series;
+  const {strength,total,top,count,reps}=week;
+  const initial=prior?'No prior value':'First log';
+  const lineChange=strength===null?'Missing reps':prior?.strength!=null?
+    signed(strength-prior.strength)+' '+unit+' vs prior':initial;
+  const barChange=total===null?'Missing reps':prior?.total>0?
+    signed(100*(total/prior.total-1))+'% vs prior':initial;
+  const stats=document.getElementById('lift-stats');
+  stats.className=mode==='load'?'load-only':'';
+  let tiles=liftStat(lineLabel,measure(strength,unit),lineChange)+
+    liftStat(barLabel,mode==='load'?count:measure(total,barUnit),barChange,'volume');
+  if(mode==='weight'){
+    const priorSets=prior?'Prior: '+prior.count+' / '+(prior.reps??'N/A'):'First log';
+    const atBest=top[0]===best.top[0] && top[1]===best.top[1];
+    tiles+=liftStat('Sets / reps',count+' / '+(reps??'N/A'),priorSets,'sets')+
+      liftStat('Top set',setText(top),atBest?'Best logged':'Best: '+setText(best.top),'peak');
+  }else if(mode==='body' || mode==='assist'){
+    const average=w=>w.reps===null?'N/A':liftNumber(w.reps/w.count);
+    tiles+=liftStat('Sets',count,prior?'Prior: '+prior.count:initial,'sets')+
+      liftStat('Reps per set',average(week),prior?'Prior: '+average(prior):initial,'peak');
+  }
+  stats.innerHTML=tiles;
+}
+
+function renderSetHistory(series,week,prior){
+  const {mode}=series;
+  const weightLabel=mode==='assist'?'Assistance':'Weight';
+  document.getElementById('lift-sets').innerHTML=week.logs.map(({date,name,sets})=>{
+    const rows=sets.map(([lb,reps,kind],i)=>{
+      const top=lb===week.top[0] && reps===week.top[1];
+      return '<tr'+(top?' class="peak"':'')+'><td>'+(i+1)+(kind?' / '+escapeLabel(kind):'')+
+        '</td><td>'+(mode==='body'?'Bodyweight':lb+' lb')+'</td><td>'+(reps??'N/A')+'</td></tr>';
+    }).join('');
+    return '<h4>'+shortDate(date)+' &middot; '+escapeLabel(name)+'</h4><table class="dt"><thead><tr><th>Set</th><th>'+
+      weightLabel+'</th><th>Reps</th></tr></thead><tbody>'+rows+'</tbody></table>';
+  }).join('');
+
+  const comparison=document.getElementById('lift-comparison');
+  comparison.innerHTML='';
+  if(!prior) return;
+  comparison.innerHTML='<h4 class="compare-label">Session comparison &middot; '+(mode==='body'?'reps':weightLabel.toLowerCase()+' &times; reps')+'</h4>'+
+    [prior,week].map(item=>item.logs.map(log=>{
+      const session=summarizeLift([log],mode);
+      const sets=log.sets.map(([lb,n,kind])=>{
+        const heavy=lb===session.top[0] && n===session.top[1];
+        return '<b'+(heavy?' class="heavy"':'')+'>'+(mode==='body'?'':lb+' &times; ')+(n??'N/A')+(kind?' '+escapeLabel(kind):'')+'</b>';
+      }).join('');
+      return '<div class="lift-log"><strong>'+shortDate(log.date)+'<small>'+session.count+(session.count===1?' set / ':' sets / ')+
+        (session.reps??'N/A')+' reps</small></strong><span>'+sets+'</span><em>'+
+        (session.total===null?'N/A':liftNumber(session.total)+' '+series.barUnit)+'</em></div>';
+    }).join('')).join('');
+}
+
+function createLiftChart(series,missing,onSelect){
+  const {points,barLabel,lineLabel,unit,barUnit}=series;
+  const datasets=[
+    {label:lineLabel,type:'line',yAxisID:'strength',data:points.map(p=>p.week?.strength??null),
+      borderColor:'#c8f066',borderWidth:2,pointBackgroundColor:'#c8f066',pointBorderColor:'#0a0a0a',
+      pointHoverRadius:6,spanGaps:true,segment:{borderDash:c=>c.p0.skip||c.p1.skip||c.p1DataIndex-c.p0DataIndex>1?[3,5]:[]}},
+    {label:barLabel,yAxisID:'volume',data:points.map(p=>p.week?.total??null),maxBarThickness:48}
+  ];
+  if(missing){
+    datasets.push({label:'Top weight (incomplete reps)',type:'line',yAxisID:'strength',showLine:false,
+      data:points.map(p=>p.week && !p.week.complete?p.week.top[0]:null),
+      pointRadius:5,pointBackgroundColor:'#f0b866',pointBorderColor:'#0a0a0a'});
+  }
+  const options=base();
+  options.animation=false;
+  options.interaction={mode:'index',intersect:false};
+  const ticks=options.scales.y.ticks;
+  options.scales={
+    x:{grid:{display:false},ticks:{...ticks,maxTicksLimit:8,maxRotation:40}},
+    volume:{position:'left',beginAtZero:true,grid:{color:gc},
+      ticks:{...ticks,color:'#bb91ff',maxTicksLimit:6,callback:v=>v>=1000?liftNumber(v/1000)+'k':v}},
+    strength:{position:'right',beginAtZero:true,grace:'10%',grid:{display:false},
+      ticks:{...ticks,color:'#c8f066',maxTicksLimit:6,precision:0}}
+  };
+  options.plugins.tooltip={...tt,callbacks:{
+    title:items=>weekLabel(points[items[0].dataIndex].start),
+    label:ctx=>ctx.dataset.label+': '+liftNumber(ctx.raw)+' '+(ctx.dataset.yAxisID==='volume'?barUnit:unit)
+  }};
+  options.onClick=(_,items)=>{
+    if(items.length) onSelect(points[items[0].index].start);
+  };
+  options.onHover=(_,items)=>{liftCanvas.style.cursor=items.length?'pointer':'default';};
+  return new Chart(liftCanvas,{type:'bar',options,data:{labels:points.map(p=>shortDate(p.start)),datasets}});
 }
 
 function renderLift(){
-  const lift=exercisePicker.value;
-  const logged=grunter.filter(([,name,lifts])=>matchesWorkout(name) && lifts[lift]);
-  const byWeek=new Map();
-  for(const [date,name,lifts] of logged){
-    const start=mondayOf(date);
-    if(!byWeek.has(start)) byWeek.set(start,[]);
-    byWeek.get(start).push({date,name,sets:lifts[lift]});
-  }
-
-  // Reps describe bodyweight-only movements; less assistance is the stronger assisted set.
-  const repsOnly=logged.every(([, ,lifts])=>lifts[lift].every(([lb])=>lb===0));
-  const assisted=lift==='Assisted Dip';
-  const unit=repsOnly?' reps':' lb';
-  const topLabel=repsOnly?'Most reps':assisted?'Least assistance':'Top weight';
-  function better(a,b){
-    if(!a) return b;
-    if(a.value===b.value) return b.reps>=a.reps?b:a;
-    const stronger=assisted?b.value<a.value:b.value>a.value;
-    return stronger?b:a;
-  }
-  const trained=[...byWeek.keys()].sort();
-  const peaks=trained.map(start=>{
-    const sets=byWeek.get(start).flatMap(({date,sets})=>sets.map(([lb,reps])=>({date,reps,value:repsOnly?reps:lb})));
-    return sets.reduce(better,null);
+  const selected=ranking[exercisePicker.selectedIndex];
+  const {lift,rows}=selected;
+  const series=liftSeries(lift,rows);
+  const {weeks,points,mode,lineLabel,barLabel,unit,barUnit}=series;
+  const missing=mode==='weight' && weeks.some(w=>!w.complete);
+  rankRows.querySelectorAll('button').forEach((button,i)=>{
+    if(i===exercisePicker.selectedIndex) button.setAttribute('aria-current','true');
+    else button.removeAttribute('aria-current');
   });
-  const best=peaks.reduce(better,null);
-  const detail=point=>shortDate(point.date)+(repsOnly || point.reps===null?'':' / '+point.reps+' reps');
-  const stat=(label,value,context,style)=>'<div><dt>'+label+'</dt><dd class="'+style+'">'+value+'<small>'+context+'</small></dd></div>';
   document.getElementById('lift-name').textContent=lift;
-  document.getElementById('lift-caption').textContent=topLabel+' per week starting Monday. '+
-    (trained.includes(currentMonday)?'Current week in progress. ':'')+
-    (repsOnly?'No added weight logged.':assisted?'Lower assistance means less support.':'');
-
-  // Keep untrained calendar weeks in the scale without plotting zero-weight lifts.
-  const starts=[];
-  for(let start=trained[0];start<=trained.at(-1);start=addDays(start,7)) starts.push(start);
-  const points=starts.map(start=>peaks[trained.indexOf(start)]??null);
-  weekPicker.replaceChildren(...trained.slice().reverse().map(start=>
+  weekPicker.replaceChildren(...weeks.slice().reverse().map(({start})=>
     new Option(shortDate(start)+' - '+shortDate(addDays(start,6))+(start===currentMonday?' (in progress)':''),start)));
-  const colors=()=>starts.map(start=>start===weekPicker.value?'#c8f066':'#a066f0');
-
+  document.getElementById('lift-key').innerHTML='<span>'+barLabel+(barUnit==='lb'?' (lb)':'')+'</span><span>'+lineLabel+
+    ' ('+unit+')</span>'+(missing?'<span>Top weight (incomplete reps)</span>':'');
+  const note={weight:'Volume sums weight x reps across sets. Estimated 1RM uses the highest Epley estimate.',body:'No added weight logged.',
+    assist:'Less assistance means less support.',load:'Reps missing. Weight and set count only.'}[mode];
+  document.getElementById('lift-caption').textContent='Weeks start Monday. '+note+
+    (missing?' No volume for weeks with missing reps.':'');
   function showSets(){
-    const current=weekPicker.value;
-    const index=trained.indexOf(current);
-    const peak=peaks[index],prior=peaks[index-1];
-    const change=prior?peak.value-prior.value:null;
-    liftCanvas.setAttribute('aria-label',lift+': '+topLabel+' by week, '+weekLabel(current)+': '+peak.value+unit);
-    document.getElementById('lift-stats').innerHTML=
-      stat(index===trained.length-1?'Latest logged':'Selected week',peak.value+unit,detail(peak),'')+
-      stat('Change',prior?(change>0?'+':'')+change+unit:'N/A',prior?'vs '+shortDate(prior.date):'First week','prior')+
-      stat(assisted?'Least assist':'Best logged',best.value+unit,detail(best),'best');
-    document.getElementById('lift-sets').innerHTML=byWeek.get(current).map(({date,name,sets})=>{
-      const rows=sets.map(([lb,reps,kind],i)=>{
-        const highlight=(repsOnly?reps:lb)===peak.value && reps===peak.reps;
-        return '<tr'+(highlight?' class="peak"':'')+'><td>'+(i+1)+(kind?' / '+kind:'')+
-          '</td><td>'+(repsOnly?'Bodyweight':lb+' lb')+'</td><td>'+(reps??'N/A')+'</td></tr>';
-      }).join('');
-      return '<h4>'+shortDate(date)+' &middot; '+name+'</h4><table class="dt"><thead><tr><th>Set</th><th>'+
-        (assisted?'Assistance':'Weight')+'</th><th>Reps</th></tr></thead><tbody>'+rows+'</tbody></table>';
-    }).join('');
-    liftChart.data.datasets[0].backgroundColor=colors();
+    const i=weeks.findIndex(w=>w.start===weekPicker.value);
+    const week=weeks[i],prior=weeks[i-1];
+    document.getElementById('lift-period').textContent=weekLabel(week.start)+
+      (week.start===currentMonday?' (in progress)':'')+(prior?' vs '+shortDate(prior.start)+' - '+shortDate(addDays(prior.start,6)):' / First log');
+    renderStats(series,week,prior);
+    renderSetHistory(series,week,prior);
+    liftCanvas.setAttribute('aria-label',lift+' by calendar week. '+weekLabel(week.start)+': '+
+      lineLabel+' '+(week.strength===null?'unknown':liftNumber(week.strength)+' '+unit)+', '+
+      barLabel+' '+(week.total===null?'unknown':liftNumber(week.total)+' '+barUnit));
+    const [line,bars]=liftChart.data.datasets;
+    line.pointRadius=points.map(p=>p.week===week?5:3);
+    bars.backgroundColor=points.map(p=>p.week===week?'#b78af9':p.week===prior?'#a066f0':'#69489e');
     liftChart.update('none');
   }
-
   if(liftChart) liftChart.destroy();
-  const options=base();
-  options.animation=false;
-  options.scales.y.beginAtZero=true;
-  options.scales.y.ticks.precision=repsOnly?0:1;
-  options.scales.x.ticks.maxTicksLimit=8;
-  options.plugins.tooltip={...tt,callbacks:{
-    title:items=>weekLabel(starts[items[0].dataIndex]),
-    label:ctx=>ctx.raw+unit+' / '+detail(points[ctx.dataIndex])
-  }};
-  options.onClick=(_,bars)=>{
-    if(!bars.length) return;
-    weekPicker.value=starts[bars[0].index];
+  liftChart=createLiftChart(series,missing,start=>{
+    weekPicker.value=start;
     showSets();
-  };
-  options.onHover=(event,bars)=>{liftCanvas.style.cursor=bars.length?'pointer':'default';};
-  liftChart=new Chart(liftCanvas,{type:'bar',options,data:{
-    labels:starts.map(shortDate),
-    datasets:[{label:topLabel,data:points.map(point=>point?.value??null),backgroundColor:colors(),maxBarThickness:44}]
-  }});
+  });
   weekPicker.onchange=showSets;
   showSets();
 }
 
-for(const area of Object.keys(areas)){
+for(const area of [allAreas,'Chest','Back','Arms','Legs & glutes','Shoulders','Core']){
   const button=document.createElement('button');
   button.textContent=area;
   button.onclick=()=>chooseArea(area);
@@ -889,7 +1098,7 @@ for(const area of Object.keys(areas)){
 }
 workoutPicker.onchange=chooseWorkout;
 exercisePicker.onchange=renderLift;
-chooseArea('Chest');
+chooseArea(allAreas);
 
 // Training chart
 new Chart(document.getElementById('trainChart'),{type:'bar',data:{
