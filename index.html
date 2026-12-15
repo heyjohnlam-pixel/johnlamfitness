@@ -19,8 +19,8 @@
 *{box-sizing:border-box;margin:0;padding:0}
 body{background:var(--bg);color:var(--text);font-family:var(--sans);min-height:100vh;overflow-x:hidden}
 body::before{content:'';position:fixed;inset:0;background-image:linear-gradient(rgba(200,240,102,0.02) 1px,transparent 1px),linear-gradient(90deg,rgba(200,240,102,0.02) 1px,transparent 1px);background-size:40px 40px;pointer-events:none;z-index:0}
-header{position:relative;z-index:1;padding:48px 48px 36px;border-bottom:1px solid var(--border);display:flex;align-items:flex-end;justify-content:space-between;flex-wrap:wrap;gap:20px}
-h1{font-size:clamp(2rem,4vw,3.6rem);font-weight:800;letter-spacing:-0.03em;line-height:1}
+header{position:relative;z-index:1;padding:36px 48px 28px;border-bottom:1px solid var(--border);display:flex;align-items:flex-end;justify-content:space-between;flex-wrap:wrap;gap:20px}
+h1{font-size:3rem;font-weight:800;line-height:1}
 h1 span{color:var(--accent);display:block}
 .header-meta{font-family:var(--sans);font-size:13px;color:var(--text3);margin-top:10px;display:flex;gap:14px;flex-wrap:wrap}
 .header-meta span{color:var(--text2)}
@@ -30,11 +30,11 @@ h1 span{color:var(--accent);display:block}
 .sources{font-family:var(--sans);font-size:12px;color:var(--text3)}
 nav{position:sticky;top:0;z-index:10;background:rgba(10,10,10,0.92);backdrop-filter:blur(12px);border-bottom:1px solid var(--border);display:flex;padding:0 48px;overflow-x:auto;scrollbar-width:none}
 nav::-webkit-scrollbar{display:none}
-.nav-btn{font-family:var(--sans);font-size:12px;letter-spacing:0.04em;text-transform:uppercase;padding:14px 18px;background:none;border:none;border-bottom:2px solid transparent;color:var(--text3);cursor:pointer;transition:color .2s,border-color .2s;white-space:nowrap}
+.nav-btn{font-family:var(--sans);font-size:12px;font-weight:500;text-transform:uppercase;padding:14px 18px;background:none;border:none;border-bottom:2px solid transparent;color:var(--text2);cursor:pointer;transition:color .2s,border-color .2s;white-space:nowrap}
 .nav-btn:hover{color:var(--text2)}
 .nav-btn.active{color:var(--accent);border-bottom-color:var(--accent)}
 main{position:relative;z-index:1}
-.section{display:none;padding:40px 48px;animation:fadeUp .4s ease both}
+.section{display:none;padding:40px 48px;scroll-margin-top:48px;animation:fadeUp .4s ease both}
 .section.active{display:flex;flex-direction:column;gap:1px}
 @keyframes fadeUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
 /* GRIDS */
@@ -60,10 +60,18 @@ canvas{max-width:100%}
 .ta{background:rgba(240,184,102,.12);color:var(--amber)}
 .tc{background:rgba(200,240,102,.12);color:var(--accent)}
 .card-lbl{font-family:var(--sans);font-size:11px;letter-spacing:0.07em;text-transform:uppercase;color:var(--text3);margin-bottom:14px}
-.snapshot-menu{padding:0;margin-bottom:8px;position:relative}
+.snapshot-menu{padding:0 0 0 10px;gap:0;margin-bottom:8px;position:relative}
 .snapshot-menu::after{content:'▾';font-family:var(--mono);font-size:10px;color:var(--accent);position:absolute;right:12px;top:50%;transform:translateY(-50%);pointer-events:none}
 .snapshot-select{appearance:none;-webkit-appearance:none;background:transparent;border:0;color:var(--accent);font-family:var(--sans);font-size:13px;padding:8px 30px 8px 14px;cursor:pointer;outline:none}
 .snapshot-select option{background:#111;color:var(--text)}
+.snapshot-menu:focus-within{outline:2px solid var(--accent);outline-offset:3px}
+.week-heading{display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:6px 12px;margin-bottom:16px}
+.week-heading h2{font-weight:600;font-size:18px}
+.week-heading span,.week-label{font:500 12px var(--mono);color:var(--accent)}
+.week-label{padding:16px 0 6px}
+.history{margin-top:12px;border-top:1px solid var(--border)}
+.history summary{cursor:pointer;font-size:13px;color:var(--accent);padding:16px 0}
+.history .dt{font-variant-numeric:tabular-nums}
 /* PROGRESS BARS */
 .pr{display:flex;align-items:center;gap:10px;margin-bottom:9px}
 .pl{font-family:var(--sans);font-size:12px;color:var(--text2);width:62px;flex-shrink:0;text-transform:uppercase;letter-spacing:.04em}
@@ -116,42 +124,117 @@ footer span{color:var(--text2)}
 .macro-flag-action{font-size:12px;color:var(--text2);line-height:1.6}
 .macro-flag-action strong{color:var(--text);font-weight:600}
 
-/* DAILY NUTRITION */
+/* Keep each metric's color consistent from the daily target to the meal rows. */
+.daily-grid .calories,.checkpoint-table tr>:nth-child(2){--metric:var(--accent)}
+.daily-grid .protein,.checkpoint-table tr>:nth-child(3){--metric:var(--accent2)}
+.daily-grid .carbs,.checkpoint-table tr>:nth-child(4){--metric:var(--purple)}
+.daily-grid .fat,.checkpoint-table tr>:nth-child(5){--metric:var(--amber)}
 .nutrition-heading{font-size:24px;line-height:1.25;letter-spacing:0}
-.nutrition-sub{font-size:12px;color:var(--text2);line-height:1.5;margin-top:5px}
-.daily-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;margin-top:16px;background:var(--border);border:1px solid var(--border)}
-.daily-metric{background:var(--bg);padding:14px 12px;min-width:0}
-.daily-metric dt{font-size:12px;color:var(--text2);margin-bottom:5px}
-.daily-target{font:500 1.25rem/1.2 var(--mono)}
-.daily-target small{font-size:11px;color:var(--text2)}
-.daily-log{font-size:11px;color:var(--text2);line-height:1.5;margin-top:7px}
-.daily-log span{font-family:var(--mono)}
-.checkpoints{margin-top:22px;padding-top:18px;border-top:1px solid var(--border)}
-.checkpoints h3{font-size:16px;line-height:1.25}
-.checkpoint-table{width:100%;margin-top:8px;border-collapse:collapse;table-layout:fixed}
-.checkpoint-table th,.checkpoint-table td{padding:9px 3px;border-bottom:1px solid var(--border);text-align:right}
-.checkpoint-table thead th{color:var(--text2);font-size:11px;font-weight:500}
-.checkpoint-table th:first-child{width:30%;text-align:left}
-.checkpoint-table tbody th{font-size:12px;font-weight:500}
-.checkpoint-table td{font:12px var(--mono);color:var(--text)}
-.checkpoint-table tfoot td,.checkpoint-table tfoot th{border-bottom:0;color:var(--text2)}
-.checkpoint-table tfoot th{font-size:12px;font-weight:500}
+.nutrition-sub{font-size:13px;color:var(--text2);line-height:1.5;margin-top:5px}
+.daily-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;margin-top:18px;background:var(--border2);border:1px solid var(--border)}
+.daily-metric{background:var(--bg2);padding:18px 20px;min-width:0}
+.daily-metric dt{font-size:12px;font-weight:500;color:var(--text2);text-transform:uppercase;margin-bottom:7px}
+.daily-target{font:500 2rem/1.2 var(--mono);color:var(--metric)}
+.daily-target small{font-size:14px}
+.daily-log{display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:2px 6px;font:12px/1.5 var(--mono);color:var(--text2);margin-top:10px}
+.daily-log span{color:var(--metric)}
+.daily-metric::after{content:'';display:block;height:4px;margin-top:9px;background:linear-gradient(to right,var(--metric) var(--progress,0%),var(--border2) 0)}
+.checkpoints{margin-top:30px}
+.checkpoints h3{font-size:19px;line-height:1.25}
+.checkpoint-table{width:100%;margin-top:14px;border-collapse:collapse;table-layout:fixed;background:var(--bg);border:1px solid var(--border)}
+.checkpoint-table th,.checkpoint-table td{padding:13px 20px;border-bottom:1px solid var(--border);text-align:right}
+.checkpoint-table thead th{font-size:12px;font-weight:500;background:var(--bg2);color:var(--metric,var(--text2))}
+.checkpoint-table th:first-child{width:25%;text-align:left}
+.checkpoint-table tbody th,.checkpoint-table tfoot th{font-size:14px;font-weight:500}
+.checkpoint-table td{font:500 14px var(--mono);color:var(--metric)}
+.checkpoint-table tfoot{background:var(--bg2)}
+.checkpoint-table tfoot td{color:var(--text2)}
 .scan-note{padding-bottom:12px}
+
+/* STRENGTH PROGRESS */
+#areas{display:grid;grid-template-columns:repeat(6,1fr);gap:1px;background:var(--border);border:1px solid var(--border)}
+#areas button{background:var(--bg2);border:none;font:500 13px var(--sans);padding:13px 5px;color:var(--text2);cursor:pointer}
+#areas button:hover{color:var(--text);background:var(--bg3)}
+#areas button[aria-pressed="true"]{background:var(--accent);color:var(--bg)}
+.lift-filters{display:grid;grid-template-columns:1fr 1.5fr;gap:16px;margin:20px 0}
+#training label{display:grid;gap:6px;min-width:0;color:var(--text2);font-size:12px}
+#training select{width:100%;min-width:0;min-height:42px;border:1px solid var(--border2);border-radius:3px;background:var(--bg2);color:var(--text);font:500 14px var(--sans);padding:8px 10px;text-overflow:ellipsis;color-scheme:dark;cursor:pointer}
+#training :focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.lift-view{display:grid;grid-template-columns:minmax(0,2fr) minmax(320px,1fr);gap:1px;background:var(--border);border:1px solid var(--border);margin-bottom:8px}
+.lift-trend,.lift-detail{background:var(--bg);padding:22px;min-width:0}
+.lift-view h3{font-size:18px;line-height:1.35;margin-bottom:16px}
+.lift-plot{height:215px;position:relative;margin:20px 0 12px}
+#lift-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+#lift-stats dt{font-size:12px;color:var(--text2)}
+#lift-stats dd{font:500 21px/1.3 var(--mono);color:var(--accent);margin:5px 0 0}
+#lift-stats small{display:block;font:12px var(--sans);margin-top:3px;color:var(--text2)}
+#lift-stats .prior{color:var(--text)}
+#lift-stats .best{color:var(--accent2)}
+#lift-sets h4{font-size:13px;line-height:1.5;color:var(--accent2);margin:18px 0 6px}
+#lift-sets td:not(:first-child){font:13px var(--mono);color:var(--text)}
+#lift-sets td,#lift-sets th{text-align:right;padding:8px 4px}
+#lift-sets tr>:first-child{text-align:left}
+#lift-sets tr.peak td{color:var(--accent)}
+.training-volume{margin-top:32px}
+#week-sessions .dt td,#week-sessions .dt th{padding:10px 4px}
 
 @media(max-width:900px){
   header{padding:28px 20px 22px}
+  h1{font-size:2.25rem}
   nav{padding:0 16px}
   .nav-btn{font-size:11px;padding:12px 12px}
   .section{padding:22px 16px}
   .sg{grid-template-columns:1fr 1fr}
   .cg2,.cg-eq,.cg3,.scores-grid{grid-template-columns:1fr}
   .daily-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .lift-view{grid-template-columns:minmax(0,1fr)}
+  .lift-plot{height:190px}
   .macro-flag{grid-template-columns:1fr;gap:13px;padding:16px 14px}
   footer{padding:16px 20px;flex-direction:column;gap:4px}
 }
-@media(max-width:480px){
-  #strategy .card{padding:18px 12px}
-  .nav-btn{font-size:10px;padding:11px 10px;letter-spacing:.01em}
+@media(max-width:620px){
+  header{padding:22px 16px 16px;gap:14px}
+  h1{font-size:2rem}
+  .header-meta{font-size:12px;gap:8px;margin-top:7px}
+  .snapshot-menu{margin:0}
+  .sources{display:none}
+  nav{justify-content:space-between;padding:0 10px}
+  .nav-btn{font-size:12px;padding:14px 3px;text-transform:none}
+  .nutrition-heading{font-size:21px}
+  .daily-metric{padding:14px 12px}
+  .daily-target{font-size:1.65rem}
+  .daily-log{font-size:11px}
+  .checkpoints{margin-top:24px}
+  .checkpoint-table th,.checkpoint-table td{padding:12px 5px}
+  .checkpoint-table th:first-child{padding-left:9px}
+  .checkpoint-table tr>:last-child{padding-right:9px}
+  .checkpoint-table thead th{font-size:11px}
+  .checkpoint-table tbody th,.checkpoint-table tfoot th,.checkpoint-table td{font-size:12px}
+  .history .dt td{padding:9px 4px;font-size:12px}
+  #areas{grid-template-columns:repeat(3,minmax(0,1fr))}
+  #areas button{font-size:12px}
+  .lift-filters{grid-template-columns:minmax(0,1fr);gap:12px;margin:16px 0}
+  #training select{font-size:16px}
+  .lift-trend,.lift-detail{padding:16px 12px}
+  #lift-stats{gap:6px}
+  #lift-stats dt,#lift-stats small{font-size:11px}
+  #lift-stats dd{font-size:16px}
+  .lift-plot{height:175px;margin-top:14px}
+  #training .card{padding:16px 12px}
+  #body .dt th,#body .dt td{padding:9px 5px}
+}
+@media(max-width:405px){
+  nav{display:grid;grid-template-columns:repeat(3,1fr);padding:0}
+  .section{scroll-margin-top:88px}
+  .nav-btn{padding:10px 0}
+}
+@media(max-width:359px){
+  #lift-stats dd{font-size:14px}
+  #lift-stats dt,#lift-stats small{font-size:10px}
+  #areas button{font-size:11px}
+  .daily-metric{padding:14px 8px}
+  .checkpoint-table th,.checkpoint-table td{padding:11px 3px}
+  .checkpoint-table tbody th,.checkpoint-table tfoot th,.checkpoint-table td{font-size:11px}
 }
 </style>
 </head>
@@ -160,8 +243,8 @@ footer span{color:var(--text2)}
   <div>
     <h1>John Lam <span>Fitness Report</span></h1>
     <div class="header-meta">
-      <span id="snapshot-range">Dec 14, 2026</span><span>·</span>
-      <span id="snapshot-source">Cronometer through Dec 14 (in progress) · Apple Health through Dec 13 plus Dec 14 lift, partial steps and heart readings · Eight Sleep through Dec 14 · VO2 max through Dec 7 · coach targets verified Dec 14</span>
+      <time id="snapshot-range" datetime="2026-12-14">Dec 14, 2026</time><span>·</span>
+      <span>San Francisco</span>
     </div>
   </div>
   <div style="text-align:right">
@@ -182,17 +265,17 @@ footer span{color:var(--text2)}
         <option value="jun">Week ending Jun 14</option>
       </select>
     </label>
-    <div class="sources">Cronometer · Apple Health · Eight Sleep</div>
+    <div class="sources">Cronometer · Apple Health · Eight Sleep · Check-ins</div>
   </div>
 </header>
 
-<nav>
-  <button class="nav-btn active" onclick="showTab('strategy',this)">Strategy</button>
-  <button class="nav-btn" onclick="showTab('insights',this)">Insights</button>
-  <button class="nav-btn" onclick="showTab('training',this)">Training</button>
-  <button class="nav-btn" onclick="showTab('body',this)">Body Comp</button>
-  <button class="nav-btn" onclick="showTab('nutrition',this)">Nutrition</button>
-  <button class="nav-btn" onclick="showTab('recovery',this)">Recovery</button>
+<nav aria-label="Fitness report">
+  <button class="nav-btn active" aria-current="page" aria-controls="strategy">Strategy</button>
+  <button class="nav-btn" aria-controls="nutrition">Nutrition</button>
+  <button class="nav-btn" aria-controls="insights">Insights</button>
+  <button class="nav-btn" aria-controls="training">Training</button>
+  <button class="nav-btn" aria-controls="recovery">Recovery</button>
+  <button class="nav-btn" aria-controls="body">Body Comp</button>
 </nav>
 
 <main>
@@ -200,18 +283,18 @@ footer span{color:var(--text2)}
 <!-- ── STRATEGY ──────────────────────────────────────────── -->
 <div id="strategy" class="section active">
 
-  <section class="cg-full card" aria-labelledby="daily-nutrition-title">
-    <h2 class="nutrition-heading" id="daily-nutrition-title">Daily nutrition</h2>
-    <p class="nutrition-sub">Daily targets and Dec 14 Cronometer totals at refresh.</p>
+  <section aria-labelledby="daily-nutrition-title">
+    <h2 class="nutrition-heading" id="daily-nutrition-title">Daily nutrition targets</h2>
+    <p class="nutrition-sub">Logged in Cronometer · Dec 14 in progress</p>
     <dl class="daily-grid">
-      <div class="daily-metric"><dt>Calories</dt><dd class="daily-target">2,440 <small>kcal</small></dd><dd class="daily-log"><span>2,443 kcal</span> logged <span>(100.1%)</span></dd></div>
-      <div class="daily-metric"><dt>Protein</dt><dd class="daily-target">155 <small>g</small></dd><dd class="daily-log"><span>154.2 g</span> logged <span>(99.5%)</span></dd></div>
-      <div class="daily-metric"><dt>Carbs</dt><dd class="daily-target">275 <small>g</small></dd><dd class="daily-log"><span>263.6 g</span> logged <span>(95.9%)</span></dd></div>
-      <div class="daily-metric"><dt>Fat</dt><dd class="daily-target">80 <small>g</small></dd><dd class="daily-log"><span>82.1 g</span> logged <span>(102.6%)</span></dd></div>
+      <div class="daily-metric calories"><dt>Calories</dt><dd class="daily-target">2,440 <small>kcal</small></dd><dd class="daily-log">2,443 kcal <span>100.1%</span></dd></div>
+      <div class="daily-metric protein"><dt>Protein</dt><dd class="daily-target">155 <small>g</small></dd><dd class="daily-log">154.2 g <span>99.5%</span></dd></div>
+      <div class="daily-metric carbs"><dt>Carbs</dt><dd class="daily-target">275 <small>g</small></dd><dd class="daily-log">263.6 g <span>95.9%</span></dd></div>
+      <div class="daily-metric fat"><dt>Fat</dt><dd class="daily-target">80 <small>g</small></dd><dd class="daily-log">82.1 g <span>102.6%</span></dd></div>
     </dl>
     <section class="checkpoints" aria-labelledby="checkpoints-title">
       <h3 id="checkpoints-title">Meal checkpoints</h3>
-      <p class="nutrition-sub" id="checkpoint-note">Cumulative meal targets. Snacks are a separate daily allowance.</p>
+      <p class="nutrition-sub" id="checkpoint-note">Running totals after each meal. Snacks are a separate allowance for the day.</p>
       <table class="checkpoint-table" aria-labelledby="checkpoints-title" aria-describedby="checkpoint-note">
         <thead>
           <tr><th scope="col">After</th><th scope="col">kcal</th><th scope="col">Protein</th><th scope="col">Carbs</th><th scope="col">Fat</th></tr>
@@ -232,9 +315,10 @@ footer span{color:var(--text2)}
 
 <!-- ── INSIGHTS ──────────────────────────────────────────── -->
 <div id="insights" class="section">
+  <div class="week-heading"><h2>Weekly insights</h2><span class="week-range">Mon, Dec 7 &ndash; Sun, Dec 13</span></div>
   <div class="st" style="padding-top:0">What's working</div>
   <div class="ins-list">
-    <div class="ins"><div class="ins-ic ig">S</div><div><h4>Consistent strength sessions</h4><p>Four lifts totaled 218.8 min on Dec 7-13. A separate 86-minute session was logged on Dec 14.</p></div></div>
+    <div class="ins"><div class="ins-ic ig">S</div><div><h4>Consistent strength sessions</h4><p>Four strength sessions from Tuesday to Friday totaled 218.8 minutes. Tuesday was the longest at 72 minutes.</p></div></div>
     <div class="ins"><div class="ins-ic ic">L</div><div><h4>Two days within 5% of the calorie goal</h4><p>Dec 8 logged 2,424 kcal and Dec 10 logged 2,386 kcal against the 2,440 kcal target. Protein met its target on Dec 7, 8 and 13.</p></div></div>
     <div class="ins"><div class="ins-ic ic">P</div><div><h4>Average steps topped 10,000</h4><p>Dec 7-13 averaged 10,641 steps per day. Three days reached 10,000.</p></div></div>
   </div>
@@ -243,61 +327,62 @@ footer span{color:var(--text2)}
   <div class="ins-list">
     <div class="ins"><div class="ins-ic ia">C</div><div><h4>Fat was above target on five of seven days</h4><p>Dec 7-13 averaged 92.5g fat (116% of target) alongside 234.1g carbs (85%) and 136.5g protein (88%).</p></div></div>
     <div class="ins"><div class="ins-ic ir">T</div><div><h4>No dedicated cardio logged</h4><p>No dedicated cardio was synced for Dec 7-13. Walks count toward steps, not cardio.</p></div></div>
-    <div class="ins"><div class="ins-ic ia">R</div><div><h4>Sleep varied across the completed week</h4><p>Eight Sleep averaged 7h09 asleep over the seven nights ending Dec 14, ranging from about 5h26 to 8h56.</p></div></div>
+    <div class="ins"><div class="ins-ic ia">R</div><div><h4>Sleep varied across the completed week</h4><p>Sleep averaged 7h 03m by wake-up date. Thursday was the shortest night at 5h 26m and Saturday was the longest at 8h 56m.</p></div></div>
   </div>
 
-  <div class="st">Top 3 actions this week</div>
+  <div class="st">Top 3 actions for the week ahead</div>
   <div class="ins-list">
     <div class="ins"><div class="ins-ic ic">1</div><div><h4>Plan dinner against your targets</h4><p>Use your existing per-meal targets when pre-logging breakfast and lunch. Estimate restaurant meals early to see how they fit the 80g daily fat target.</p></div></div>
     <div class="ins"><div class="ins-ic ic">2</div><div><h4>Book the next dedicated cardio session</h4><p>Put a dedicated cardio session on the calendar and keep your next strength session at its usual time.</p></div></div>
     <div class="ins"><div class="ins-ic ic">3</div><div><h4>Keep the daily step goal</h4><p>Keep walks in your routine as a way to reach your daily step goal.</p></div></div>
   </div>
+
 </div>
 
-<!-- ── TRAINING ──────────────────────────────────────────── -->
+<!-- TRAINING -->
 <div id="training" class="section">
-  <div class="sg">
-    <div class="sc"><div class="lbl">Dedicated workouts</div><div class="val">4</div><div class="sub">Dec 7-13 · 4 workout days</div></div>
-    <div class="sc"><div class="lbl">Strength sessions</div><div class="val">4</div><div class="sub">218.8 min · Dec 7-13</div></div>
-    <div class="sc"><div class="lbl">Cardio sessions</div><div class="val">0</div><div class="sub">Dec 7, 11 and 12 walks excluded</div></div>
-    <div class="sc"><div class="lbl">Workout volume</div><div class="val">219<sup>min</sup></div><div class="sub">Strength + dedicated cardio</div></div>
-    <div class="sc"><div class="lbl">Cardio volume</div><div class="val">0<sup>min</sup></div><div class="sub">Walking excluded</div></div>
-    <div class="sc"><div class="lbl">Longest session</div><div class="val">72<sup>min</sup></div><div class="sub">Strength · Dec 8</div></div>
+  <div class="week-heading"><h2>Strength progress</h2><span>Grunter · Jul 17 &ndash; Dec 14, 2026</span></div>
+  <div id="areas" role="group" aria-label="Body area"></div>
+  <div class="lift-filters">
+    <label>Workout<select id="workout"></select></label>
+    <label>Exercise<select id="exercise"></select></label>
   </div>
+  <div class="lift-view">
+    <section class="lift-trend" aria-labelledby="lift-name">
+      <h3 id="lift-name"></h3>
+      <dl id="lift-stats" aria-live="polite"></dl>
+      <div class="lift-plot"><canvas id="lift-chart" role="img" aria-label="Weekly top sets"></canvas></div>
+      <p class="nutrition-sub" id="lift-caption"></p>
+    </section>
+    <section class="lift-detail" aria-labelledby="sets-heading">
+      <h3 id="sets-heading">Set history</h3>
+      <label>Calendar week<select id="lift-week"></select></label>
+      <div id="lift-sets" aria-live="polite"></div>
+    </section>
+  </div>
+  <p class="nutrition-sub">Grunter · Working, drop and failure sets. Warm-ups and duplicate imports excluded.</p>
 
+  <div class="week-heading training-volume"><h2>Training volume · Apple Health</h2><span class="week-range">Mon, Dec 7 &ndash; Sun, Dec 13</span></div>
   <div class="cg2">
     <div class="card">
-      <div class="card-lbl">Training volume -- Dec 7-13</div>
+      <div class="card-lbl">Training volume (minutes)</div>
       <div class="legend">
-        <div class="li"><div class="ld" style="background:#a066f0"></div>Strength</div>
-        <div class="li"><div class="ld" style="background:#66f0c8"></div>Dedicated cardio</div>
+        <div class="li"><div class="ld" style="background:var(--purple)"></div>Strength · 4 sessions</div>
+        <div class="li"><div class="ld" style="background:var(--accent2)"></div>Dedicated cardio · 0 sessions</div>
       </div>
-      <div style="position:relative;height:220px"><canvas id="trainChart" role="img" aria-label="Dedicated training volume by type from December 7 to December 13"></canvas></div>
-      <div style="font-size:12px;color:var(--text3);line-height:1.55;margin-top:12px">The chart covers completed days through Dec 13. The Dec 14 lift appears in recent sessions. The Dec 7, 11 and 12 walks are excluded from cardio and dedicated workout totals.</div>
+      <div style="position:relative;height:200px"><canvas id="trainChart" role="img" aria-label="Training minutes by type for the completed week"></canvas></div>
+      <p class="nutrition-sub">Walking counts toward steps only.</p>
     </div>
     <div class="card">
-      <div class="card-lbl">Recent sessions</div>
-      <div style="display:flex;flex-direction:column">
-        <div style="padding:9px 0;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;align-items:center"><div><div style="font-size:13px;font-weight:600">Strength · Dec 14</div><div style="font-size:12px;color:var(--text3);margin-top:1px">86.0 min · Apple Health</div></div><div style="font-family:var(--mono);font-size:12px;color:var(--accent2)">310 active kcal</div></div>
-        <div style="padding:9px 0;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;align-items:center"><div><div style="font-size:13px;font-weight:600">Strength · Dec 11</div><div style="font-size:12px;color:var(--text3);margin-top:1px">50.2 min · Apple Health</div></div><div style="font-family:var(--mono);font-size:12px;color:var(--accent2)">174 active kcal</div></div>
-        <div style="padding:9px 0;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;align-items:center"><div><div style="font-size:13px;font-weight:600">Strength · Dec 10</div><div style="font-size:12px;color:var(--text3);margin-top:1px">29.7 min · Apple Health</div></div><div style="font-family:var(--mono);font-size:12px;color:var(--accent2)">108 active kcal</div></div>
-        <div style="padding:9px 0;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;align-items:center"><div><div style="font-size:13px;font-weight:600">Strength · Dec 9</div><div style="font-size:12px;color:var(--text3);margin-top:1px">66.5 min · Apple Health</div></div><div style="font-family:var(--mono);font-size:12px;color:var(--accent2)">254 active kcal</div></div>
-        <div style="padding:9px 0;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;align-items:center"><div><div style="font-size:13px;font-weight:600">Strength · Dec 8</div><div style="font-size:12px;color:var(--text3);margin-top:1px">72.4 min · Apple Health</div></div><div style="font-family:var(--mono);font-size:12px;color:var(--accent2)">263 active kcal</div></div>
-        <div style="padding:9px 0;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;align-items:center"><div><div style="font-size:13px;font-weight:600">Strength · Dec 2</div><div style="font-size:12px;color:var(--text3);margin-top:1px">62.2 min · Apple Health</div></div><div style="font-family:var(--mono);font-size:12px;color:var(--accent2)">213 active kcal</div></div>
-        <div style="padding:9px 0;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;align-items:center"><div><div style="font-size:13px;font-weight:600">Strength · Dec 1</div><div style="font-size:12px;color:var(--text3);margin-top:1px">63.6 min · Apple Health</div></div><div style="font-family:var(--mono);font-size:12px;color:var(--accent2)">222 active kcal</div></div>
-        <div style="padding:9px 0;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;align-items:center"><div><div style="font-size:13px;font-weight:600">Elliptical · Nov 27</div><div style="font-size:12px;color:var(--text3);margin-top:1px">18.8 min · Apple Health</div></div><div style="font-family:var(--mono);font-size:12px;color:var(--accent2)">161 active kcal</div></div>
-        <div style="padding:9px 0;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;align-items:center"><div><div style="font-size:13px;font-weight:600">Strength · Nov 27</div><div style="font-size:12px;color:var(--text3);margin-top:1px">60.6 min · Apple Health</div></div><div style="font-family:var(--mono);font-size:12px;color:var(--accent2)">232 active kcal</div></div>
-        <div style="padding:9px 0;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;align-items:center"><div><div style="font-size:13px;font-weight:600">Run · Nov 26</div><div style="font-size:12px;color:var(--text3);margin-top:1px">36.7 min · 2.87 mi</div></div><div style="font-family:var(--mono);font-size:12px;color:var(--accent2)">266 active kcal</div></div>
-        <div style="padding:9px 0;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;align-items:center"><div><div style="font-size:13px;font-weight:600">Strength · Nov 24</div><div style="font-size:12px;color:var(--text3);margin-top:1px">79.1 min · Apple Health</div></div><div style="font-family:var(--mono);font-size:12px;color:var(--accent2)">294 active kcal</div></div>
-        <div style="padding:9px 0;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;align-items:center"><div><div style="font-size:13px;font-weight:600">Strength · Nov 20</div><div style="font-size:12px;color:var(--text3);margin-top:1px">63.4 min · Apple Health</div></div><div style="font-family:var(--mono);font-size:12px;color:var(--accent2)">236 active kcal</div></div>
-        <div style="padding:9px 0;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;align-items:center"><div><div style="font-size:13px;font-weight:600">Strength · Nov 19</div><div style="font-size:12px;color:var(--text3);margin-top:1px">58.4 min · Apple Health</div></div><div style="font-family:var(--mono);font-size:12px;color:var(--accent2)">226 active kcal</div></div>
-        <div style="padding:9px 0;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;align-items:center"><div><div style="font-size:13px;font-weight:600">Strength · Nov 18</div><div style="font-size:12px;color:var(--text3);margin-top:1px">52.8 min · Apple Health</div></div><div style="font-family:var(--mono);font-size:12px;color:var(--accent2)">197 active kcal</div></div>
-        <div style="padding:9px 0;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;align-items:center"><div><div style="font-size:13px;font-weight:600">Run · Nov 17</div><div style="font-size:12px;color:var(--text3);margin-top:1px">19.8 min · 1.64 mi</div></div><div style="font-family:var(--mono);font-size:12px;color:var(--accent2)">150 active kcal</div></div>
-        <div style="padding:9px 0;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;align-items:center"><div><div style="font-size:13px;font-weight:600">Strength · Nov 17</div><div style="font-size:12px;color:var(--text3);margin-top:1px">75.9 min · Apple Health</div></div><div style="font-family:var(--mono);font-size:12px;color:var(--accent2)">316 active kcal</div></div>
-        <div style="padding:9px 0;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;align-items:center"><div><div style="font-size:13px;font-weight:600">Run · Nov 16</div><div style="font-size:12px;color:var(--text3);margin-top:1px">21.8 min · 1.79 mi</div></div><div style="font-family:var(--mono);font-size:12px;color:var(--accent2)">180 active kcal</div></div>
-      </div>
+      <div class="card-lbl">Sessions · Dec 7-13</div>
+      <div id="week-sessions"></div>
+      <p class="nutrition-sub">Calories are active calories.</p>
     </div>
   </div>
+  <details class="history">
+    <summary>Training sessions from other weeks</summary>
+    <div id="other-sessions"></div>
+  </details>
 </div>
 
 <!-- ── BODY COMP ──────────────────────────────────────────── -->
@@ -352,6 +437,7 @@ footer span{color:var(--text2)}
 
 <!-- ── NUTRITION ──────────────────────────────────────────── -->
 <div id="nutrition" class="section">
+  <div class="week-heading"><h2>Weekly nutrition</h2><span class="week-range">Mon, Dec 7 &ndash; Sun, Dec 13</span></div>
 
   <div class="macro-flag" role="note" aria-label="Macro watchout from the latest complete week">
     <div class="macro-flag-head">
@@ -399,28 +485,29 @@ footer span{color:var(--text2)}
   </div>
 
   <div class="card">
-    <div class="card-lbl">Last available nutrition scores -- Nov 3-9</div>
+    <div class="card-lbl">Cronometer nutrition scores · Dec 7-13</div>
     <div class="scores-grid">
-      <div class="pr" style="margin-bottom:0"><div class="pl">All targets</div><div class="pb"><div class="pf" style="width:66%;background:#f0b866"></div></div><div class="pp" style="color:#f0b866">66%</div></div>
-      <div class="pr" style="margin-bottom:0"><div class="pl">Vitamins</div><div class="pb"><div class="pf" style="width:44%;background:#f0b866"></div></div><div class="pp">44%</div></div>
-      <div class="pr" style="margin-bottom:0"><div class="pl">Minerals</div><div class="pb"><div class="pf" style="width:67%;background:#66f0c8"></div></div><div class="pp">67%</div></div>
-      <div class="pr" style="margin-bottom:0"><div class="pl">Electrolytes</div><div class="pb"><div class="pf" style="width:70%;background:#66f0c8"></div></div><div class="pp">70%</div></div>
-      <div class="pr" style="margin-bottom:0"><div class="pl">Antioxidants</div><div class="pb"><div class="pf" style="width:35%;background:#f06666"></div></div><div class="pp" style="color:#f06666">35%</div></div>
-      <div class="pr" style="margin-bottom:0"><div class="pl">Fiber</div><div class="pb"><div class="pf" style="width:51%;background:#66f0c8"></div></div><div class="pp" style="color:#66f0c8">51%</div></div>
-      <div class="pr" style="margin-bottom:0"><div class="pl">Bone health</div><div class="pb"><div class="pf" style="width:57%;background:#66f0c8"></div></div><div class="pp" style="color:#66f0c8">57%</div></div>
-      <div class="pr" style="margin-bottom:0"><div class="pl">Latest log coverage</div><div class="pb"><div class="pf" style="width:100%;background:#66f0c8"></div></div><div class="pp">100%</div></div>
+      <div class="pr"><div class="pl">All targets</div><div class="pb"><div class="pf" style="width:24%;background:var(--red)"></div></div><div class="pp">24%</div></div>
+      <div class="pr"><div class="pl">Vitamins</div><div class="pb"><div class="pf" style="width:13%;background:var(--red)"></div></div><div class="pp">13%</div></div>
+      <div class="pr"><div class="pl">Minerals</div><div class="pb"><div class="pf" style="width:28%;background:var(--red)"></div></div><div class="pp">28%</div></div>
+      <div class="pr"><div class="pl">Electrolytes</div><div class="pb"><div class="pf" style="width:48%;background:var(--amber)"></div></div><div class="pp">48%</div></div>
+      <div class="pr"><div class="pl">Antioxidants</div><div class="pb"><div class="pf" style="width:5%;background:var(--red)"></div></div><div class="pp">5%</div></div>
+      <div class="pr"><div class="pl">Fiber</div><div class="pb"><div class="pf" style="width:26%;background:var(--red)"></div></div><div class="pp">26%</div></div>
+      <div class="pr"><div class="pl">Bone health</div><div class="pb"><div class="pf" style="width:26%;background:var(--red)"></div></div><div class="pp">26%</div></div>
+      <div class="pr"><div class="pl">Log coverage</div><div class="pb"><div class="pf" style="width:100%;background:var(--accent2)"></div></div><div class="pp">100%</div></div>
     </div>
   </div>
 </div>
 
 <!-- ── RECOVERY ──────────────────────────────────────────── -->
 <div id="recovery" class="section">
+  <div class="week-heading"><h2>Weekly recovery</h2><span class="week-range">Mon, Dec 7 &ndash; Sun, Dec 13</span></div>
   <div class="sg">
     <div class="sc"><div class="lbl">HRV average</div><div class="val">53.0<sup>ms</sup></div><div class="sub">Range 43.8-66.0 · Dec 7-13</div></div>
     <div class="sc"><div class="lbl">RHR average</div><div class="val">56.2<sup>bpm</sup></div><div class="sub">Range 52-61 · 6 of 7 days Dec 7-13</div></div>
-    <div class="sc"><div class="lbl">VO2 max</div><div class="val">44.5</div><div class="sub">Latest Dec 7 · 47.6 on Nov 27</div></div>
-    <div class="sc"><div class="lbl">Sleep average</div><div class="val">7.2<sup>h</sup></div><div class="sub">About 7h09 · Eight Sleep Dec 8-14</div></div>
-    <div class="sc"><div class="lbl">Weight average</div><div class="val">136.5<sup>lb</sup></div><div class="sub">7 coach check-ins Nov 29-Dec 5 · range 133.6-140.8</div></div>
+    <div class="sc"><div class="lbl">VO2 max</div><div class="val">44.5</div><div class="sub">Last reading of the week · Dec 7</div></div>
+    <div class="sc"><div class="lbl">Sleep average</div><div class="val">7<sup>h</sup> 03<sup>m</sup></div><div class="sub">7 wake-ups · Dec 7-13</div></div>
+    <div class="sc"><div class="lbl">Weight average</div><div class="val">135.5<sup>lb</sup></div><div class="sub">6 of 7 check-ins · 134.8-137.0 lb</div></div>
     <div class="sc"><div class="lbl">Steps average</div><div class="val">10,641</div><div class="sub">3 of 7 days at 10k · Dec 7-13</div></div>
   </div>
 
@@ -429,22 +516,23 @@ footer span{color:var(--text2)}
       <div class="card-lbl">HRV -- Dec 7-13</div>
       <div class="legend"><div class="li"><div class="ld" style="background:#a066f0"></div>HRV (ms)</div><div class="li"><div class="ld" style="background:#3a3a5a;height:2px;border-radius:0;width:14px"></div>Average (53.0ms)</div></div>
       <div style="position:relative;height:200px"><canvas id="hrvChart" role="img" aria-label="HRV trend December 7 to December 13"></canvas></div>
-      <div style="font-size:12px;color:var(--text3);line-height:1.55;margin-top:12px">Dec 14 HRV was 55.1 ms and resting heart rate was 59 bpm at refresh; both are outside the completed-day averages. Dec 13 had no resting heart rate entry.</div>
+      <p class="nutrition-sub">Apple Health recorded HRV on all seven days. Sunday had no resting heart rate reading or weight check-in.</p>
     </div>
     <div class="card">
-      <div class="card-lbl">Time asleep -- Dec 8-14</div>
-      <div style="position:relative;height:180px;margin-bottom:16px"><canvas id="sleepChart" role="img" aria-label="Eight Sleep nightly time asleep December 8 to December 14"></canvas></div>
+      <div class="card-lbl">Time asleep by wake-up date · Dec 7-13</div>
+      <div style="position:relative;height:180px;margin-bottom:16px"><canvas id="sleepChart" role="img" aria-label="Eight Sleep duration by wake-up date for the completed week"></canvas></div>
       <div style="padding:10px 0;border-top:1px solid var(--border)">
         <div style="font-size:13px;font-weight:600;margin-bottom:4px">7 of 7 nights recorded</div>
-        <div style="font-size:13px;color:var(--text2);line-height:1.6">Eight Sleep averaged about 7h09 asleep. The completed night ending Dec 14 was 6h57.</div>
+        <p class="nutrition-sub">Eight Sleep recorded an average of 7h 03m asleep, ranging from 5h 26m to 8h 56m.</p>
       </div>
     </div>
   </div>
 
   <div class="cg-eq">
     <div class="card">
-      <div class="card-lbl">VO2 max -- recent readings</div>
-      <div style="position:relative;height:160px"><canvas id="vo2Chart" role="img" aria-label="VO2 max readings November 6 to December 7"></canvas></div>
+      <div class="card-lbl">VO2 max · last reading per calendar week</div>
+      <div style="position:relative;height:160px"><canvas id="vo2Chart" role="img" aria-label="Last VO2 max reading by week ending Sunday"></canvas></div>
+      <p class="nutrition-sub">Dates mark the Sunday ending each week. No reading was recorded for Nov 30 to Dec 6.</p>
     </div>
     <div class="card">
       <div class="card-lbl">Daily steps -- Dec 7-13</div>
@@ -452,7 +540,7 @@ footer span{color:var(--text2)}
       <div style="position:relative;height:180px;margin-bottom:16px"><canvas id="stepsChart" role="img" aria-label="Daily steps December 7 to December 13"></canvas></div>
       <div style="padding:10px 0;border-top:1px solid var(--border)">
         <div style="font-size:13px;font-weight:600;margin-bottom:4px">10,641 steps per day</div>
-        <div style="font-size:13px;color:var(--text2);line-height:1.6">Dec 9, 11 and 12 reached 10,000 steps. The completed week totaled 74,486 steps. Dec 14 is excluded from the chart while the day is in progress.</div>
+        <p class="nutrition-sub">Dec 9, 11 and 12 reached 10,000 steps. The week totaled 74,486 steps.</p>
       </div>
     </div>
   </div>
@@ -461,27 +549,36 @@ footer span{color:var(--text2)}
 </main>
 
 <footer>
-  <p>John Lam -- Fitness Dashboard -- <span id="footer-range">Dec 7-13, 2026 trend window</span></p>
-  <p>Nutrition: <span id="footer-nutrition">Dec 7-13 completed logs; Dec 14 logged so far</span> -- <span id="footer-updated">Updated Dec 14, 2026</span></p>
+  <p>Weekly reports · <span id="footer-range">Mon, Dec 7 &ndash; Sun, Dec 13</span> · Pacific time</p>
+  <p>Coach targets verified · <span id="footer-updated">Dec 14, 2026</span></p>
 </footer>
 
 <script>
-function showTab(id,el){
-  document.querySelectorAll('.nav-btn').forEach(b=>b.classList.remove('active'));
-  document.querySelectorAll('.section').forEach(s=>s.classList.remove('active'));
+function showTab(el){
+  const id=el.getAttribute('aria-controls');
+  const active=document.querySelector('.nav-btn.active');
+  active.classList.remove('active');
+  active.removeAttribute('aria-current');
+  document.querySelector('.section.active').classList.remove('active');
   document.getElementById(id).classList.add('active');
   el.classList.add('active');
+  el.setAttribute('aria-current','page');
+  if(location.hash!=='#'+id) history.replaceState(null,'','#'+id);
+  if(document.querySelector('nav').getBoundingClientRect().top<=0){
+    window.scrollTo(0,document.querySelector('header').offsetHeight);
+  }
 }
 
-const snapshots={
-  dec14:{
-    range:'Dec 14, 2026',
-    source:'Cronometer through Dec 14 (in progress) - Apple Health through Dec 13 plus Dec 14 lift, partial steps and heart readings - Eight Sleep through Dec 14 - VO2 max through Dec 7 - coach targets verified Dec 14',
-    footerRange:'Dec 7-13, 2026 trend window',
-    footerNutrition:'Dec 7-13 completed logs; Dec 14 logged so far',
-    updated:'Updated Dec 14, 2026'
-  }
-};
+const tabs=Array.from(document.querySelectorAll('.nav-btn'));
+tabs.forEach(tab=>tab.addEventListener('click',()=>showTab(tab)));
+function openLinkedTab(){
+  const id=location.hash.slice(1)||'strategy';
+  const tab=tabs.find(button=>button.getAttribute('aria-controls')===id);
+  if(tab && !tab.classList.contains('active')) showTab(tab);
+}
+window.addEventListener('hashchange',openLinkedTab);
+openLinkedTab();
+
 const snapshotPages={
   dec13:'snapshots/dec-13-2026.html',
   dec06:'snapshots/dec-06-2026.html',
@@ -497,31 +594,308 @@ const snapshotPages={
   jun:'snapshots/jun-14-2026.html'
 };
 function setSnapshot(id){
-  if(id!=='dec14'){
-    window.location.href=snapshotPages[id];
-    return;
-  }
-  const s=snapshots[id];
-  document.getElementById('snapshot-range').textContent=s.range;
-  document.getElementById('snapshot-source').textContent=s.source;
-  document.getElementById('footer-range').textContent=s.footerRange;
-  document.getElementById('footer-nutrition').textContent=s.footerNutrition;
-  document.getElementById('footer-updated').textContent=s.updated;
-  document.getElementById('snapshot-select').value=id;
+  if(snapshotPages[id]) window.location.href=snapshotPages[id];
 }
-setSnapshot('dec14');
+window.addEventListener('pageshow',()=>{
+  document.getElementById('snapshot-select').selectedIndex=0;
+});
+document.querySelectorAll('.daily-log span').forEach(value=>{
+  if(value.textContent.endsWith('%')){
+    value.closest('.daily-metric').style.setProperty('--progress',value.textContent);
+  }
+});
+
+// Dates are Pacific calendar dates. UTC arithmetic avoids DST and viewer time-zone shifts.
+const reportDate=document.getElementById('snapshot-range').dateTime;
+function addDays(iso,days){
+  const date=new Date(iso);
+  date.setUTCDate(date.getUTCDate()+days);
+  return date.toISOString().slice(0,10);
+}
+const mondayOf=iso=>addDays(iso,-((new Date(iso).getUTCDay()+6)%7));
+const shortDate=iso=>new Date(iso).toLocaleDateString('en-US',{month:'short',day:'numeric',timeZone:'UTC'});
+const weekLabel=start=>'Mon, '+shortDate(start)+' \u2013 Sun, '+shortDate(addDays(start,6));
+const currentMonday=mondayOf(reportDate);
+const weekStart=addDays(currentMonday,-7);
+const weekDays=Array.from({length:7},(_,i)=>addDays(weekStart,i));
+const weekLabels=weekDays.map(shortDate);
+document.querySelectorAll('.week-range, #footer-range').forEach(el=>el.textContent=weekLabel(weekStart));
+
+// Daily source values by local date. Missing values stay null; sleep uses wake-up date.
+const records={
+  '2026-12-07':{kcal:2289.6,carbs:232.3,hrv:47,sleepMin:375,steps:9560},
+  '2026-12-08':{kcal:2424.2,carbs:259.2,hrv:46.9,sleepMin:402.5,steps:8881},
+  '2026-12-09':{kcal:2600.6,carbs:208.6,hrv:49.6,sleepMin:362,steps:10392},
+  '2026-12-10':{kcal:2385.7,carbs:232.8,hrv:57.1,sleepMin:325.5,steps:7304},
+  '2026-12-11':{kcal:2617.5,carbs:249.8,hrv:60.9,sleepMin:520.5,steps:17946},
+  '2026-12-12':{kcal:3056.5,carbs:276,hrv:66,sleepMin:536,steps:13512},
+  '2026-12-13':{kcal:2275.6,carbs:179.9,hrv:43.8,sleepMin:442.5,steps:6891}
+};
+const series=key=>weekDays.map(day=>records[day]?.[key]??null);
+
+// Dedicated sessions only: date, activity, minutes, active kcal, optional distance.
+const sessions=[
+  ['2026-12-14','Strength',86.0,310],
+  ['2026-12-11','Strength',50.21,174],
+  ['2026-12-10','Strength',29.7,108],
+  ['2026-12-09','Strength',66.48,254],
+  ['2026-12-08','Strength',72.42,263],
+  ['2026-12-02','Strength',62.2,213],
+  ['2026-12-01','Strength',63.6,222],
+  ['2026-11-27','Elliptical',18.8,161],
+  ['2026-11-27','Strength',60.6,232],
+  ['2026-11-26','Run',36.7,266,'2.87 mi'],
+  ['2026-11-24','Strength',79.1,294],
+  ['2026-11-20','Strength',63.4,236],
+  ['2026-11-19','Strength',58.4,226],
+  ['2026-11-18','Strength',52.8,197],
+  ['2026-11-17','Run',19.8,150,'1.64 mi'],
+  ['2026-11-17','Strength',75.9,316],
+  ['2026-11-16','Run',21.8,180,'1.79 mi']
+];
+const dedicatedCardio=new Set(['Run','Running','Treadmill','Cycling','Rowing','Stair machine','Elliptical','HIIT']);
+const sessionsByWeek=new Map();
+for(const session of sessions){
+  if(session[1]!=='Strength' && !dedicatedCardio.has(session[1])) continue;
+  const monday=mondayOf(session[0]);
+  if(!sessionsByWeek.has(monday)) sessionsByWeek.set(monday,[]);
+  sessionsByWeek.get(monday).push(session);
+}
+function sessionTable(rows){
+  if(!rows.length) return '<p class="nutrition-sub">No dedicated workouts logged.</p>';
+  const body=rows.map(([day,type,minutes,kcal,distance])=>
+    '<tr><td>'+shortDate(day)+'</td><td>'+type+(distance?' ('+distance+')':'')+
+    '</td><td>'+minutes.toFixed(1)+'</td><td>'+kcal+'</td></tr>').join('');
+  return '<table class="dt"><thead><tr><th>Date</th><th>Activity</th><th>Min</th><th>kcal</th></tr></thead><tbody>'+body+'</tbody></table>';
+}
+const weekSessions=sessionsByWeek.get(weekStart)??[];
+document.getElementById('week-sessions').innerHTML=sessionTable(weekSessions);
+const otherWeeks=[...sessionsByWeek.keys()].filter(start=>start!==weekStart).sort().reverse();
+document.getElementById('other-sessions').innerHTML=otherWeeks.map(start=>
+  '<h4 class="week-label">'+weekLabel(start)+(start===currentMonday?' (in progress)':'')+'</h4>'+
+  sessionTable(sessionsByWeek.get(start))).join('');
+const minutesFor=type=>weekDays.map(day=>weekSessions.reduce((sum,[date,activity,minutes])=>
+  date===day && (activity==='Strength'?'strength':'cardio')===type ? sum+minutes : sum,0));
 
 // -- CHARTS --
 const gc='rgba(255,255,255,0.05)',tc='#7a7672';
 const tt={backgroundColor:'#1a1a1a',borderColor:'rgba(255,255,255,0.1)',borderWidth:1,titleColor:'#f0ede8',bodyColor:'#a8a4a0',titleFont:{family:'Geist, sans-serif',size:12},bodyFont:{family:'IBM Plex Mono, monospace',size:11}};
 const base=(extra={})=>({responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:tt},scales:{x:{grid:{color:gc},ticks:{color:tc,font:{family:'IBM Plex Mono, monospace',size:10}}},y:{grid:{color:gc},ticks:{color:tc,font:{family:'IBM Plex Mono, monospace',size:10}}}}, ...extra});
 
+// Grunter: primary area per exercise, then dated workouts with [lb, reps, optional set type].
+// The export also included CSV copies of native sets; only the originals are stored.
+const areas={
+  'Chest':['Barbell Bench Press','Incline Dumbbell Press','Negative Pushup','Incline Dumbbell Fly','Chest Press Underhand Dumbbell','Decline Chest Press Machine','Machine Chest Press','Pec Deck Chest Fly','Cable Chest Fly','Decline Cable Chest Press','Cable Chest Fly Single Arm','Decline Cable Fly','Dumbbell Bench Press','Incline Machine Chest Press - single arm side saddle','Incline Bench Press','Super Incline Press','Dumbbell Chest Press','Wolverine Dumbell','Decline Cable Chest Press - Underhand','Incline cable fly','Incline Machine Chest Press','Chest fly machine','Chest dips','Wolverine cable chest press - alternating','Wolverine cable chest press','Single arm cable chest press (side)','Super incoming dumbbell chest press','decline cable press flies'],
+  'Back':['Lat Pulldown','One-Arm Dumbbell Row','Pull-Up','Wide-Grip Seated Cable Row','Single-Arm Machine Row','Chest-Supported Dumbbell Wide Row','Dumbbell Pullover','Seated Row Machine','Lat Pull Neutral Grip','Wide Neutral-Grip Seated Cable Row','Barbell Row','Chest-Supported Dumbbell Row','Wide-Grip Lat Pulldown','Single arm row machine - overhand','Incline row','Straight arm lat pulldown','Close-Grip Lat Pulldown','Seated row overhand wide grip'],
+  'Legs & glutes':['Hip Thrust Machine','45 Degree Glute Drive Machine','Hack Squat (45-Degree Lean Forward)','Reverse Lunge To Glute Drive','Hip Abduction Machine','Glute Kickback Machine','Hack Squat','Dumbbell Walking Lunge','Cable Glute Kickback','Leg Press','Dumbbell Romanian Deadlift','45 Degree Back Extension (Glute Focus)','Bulgarian Split Squat - machine','Banded Lateral Walk','Elevated Heel Cable Goblet squat','Split lunge with elevated foot','Kettlebell deadlift','Dual 45 hip extension','Goblet squat','Kickback - leg extension machine','Bulgarian lunge - hack squat','Rear kick machine'],
+  'Shoulders':['Face Pull','Lateral Raise Side Leaning Dumbbell','Dumbbell Reverse Fly','Seated Dumbbell Shoulder Press','Dumbbell shoulder press','Reverse Pec Deck','Dumbbell Lateral Raise','Machine Shoulder Press'],
+  'Arms':['Dumbbell Curl','Rope Triceps Pressdown','Parallel Bar Dips','Preacher Curl','Overhead Cable Triceps Extension','Seated Dip Machine','Seated Dip','Incline Dumbbell Curl','Cable Triceps Pushdown','Bench Dip','Assisted Dip','Barbell Curl - arm blaster','Tricep pushdown','Close-Grip Push-Up to Failure','Tricep rope pull','Tricep Dip Machine Single Arm'],
+  'Core':['Cable Crunch','Lying Leg Raise','Side bend']
+};
+const grunter=[
+  ['2026-07-17','Custom Workout',{'Incline Dumbbell Press':[[40,8],[45,8],[50,8],[50,8]],'Dumbbell Bench Press':[[55,8],[55,8],[55,8],[55,8]],'decline cable press flies':[[40,12],[40,12],[50,10],[50,10]],'Decline Chest Press Machine':[[45,15],[65,8],[65,8]]}],
+  ['2026-07-30','Custom Workout',{'Hip Thrust Machine':[[25,8],[25,8],[25,8],[25,8]],'Rear kick machine':[[80,10],[80,10],[80,10]]}],
+  ['2026-07-31','Custom Workout',{'Incline Bench Press':[[25,12],[30,10],[32.5,8],[35,6]],'Super incoming dumbbell chest press':[[30,12],[35,10],[40,8]],'Chest fly machine':[[8,15],[8,15],[8,15]]}],
+  ['2026-08-04','Custom Workout',{'Incline Dumbbell Press':[[35,15],[40,12],[45,8],[50,6]],'Decline Chest Press Machine':[[55,12],[60,10],[65,8],[70,6]],'Single arm cable chest press (side)':[[25,12],[25,12],[25,12]],'Cable Chest Fly':[[20,15],[20,15],[20,15]]}],
+  ['2026-08-07','Custom Workout',{'Dumbbell Bench Press':[[45,10],[50,8],[55,6],[55,6]],'Decline Chest Press Machine':[[70,8],[70,8],[70,8],[70,8]],'Tricep Dip Machine Single Arm':[[55,15],[55,15],[55,15]]}],
+  ['2026-08-11','Custom Workout',{'Barbell Bench Press':[[95,12],[105,10],[115,8],[120,6]],'Incline Dumbbell Press':[[50,6],[50,6],[50,6],[50,6]],'Cable Chest Fly':[[20,15],[20,15],[20,null]]}],
+  ['2026-08-12','Custom Workout',{'One-Arm Dumbbell Row':[[30,12],[30,10],[35,8]],'Seated row overhand wide grip':[[50,12],[70,10],[80,8],[95,8]],'Close-Grip Lat Pulldown':[[90,12],[100,10],[105,8],[105,8]],'Dumbbell Reverse Fly':[[12.5,15],[12.5,15],[12.5,15]],'Dumbbell Curl':[[15,15],[15,15]],'Dumbbell shoulder press':[[25,15],[30,12]],'Tricep rope pull':[[70,15],[70,15]]}],
+  ['2026-08-13','Custom Workout',{'Hip Thrust Machine':[[25,12],[35,10],[45,8]],'Cable Glute Kickback':[[40,12],[50,10],[50,10]]}],
+  ['2026-08-14','Custom Workout',{'Barbell Bench Press':[[95,12],[115,8],[120,6],[125,5]],'Incline Dumbbell Press':[[45,10],[45,10],[45,10],[45,10]],'Wolverine cable chest press':[[30,12],[30,12],[30,12]],'Decline Cable Chest Press':[[35,15],[35,15],[35,15]],'Close-Grip Push-Up to Failure':[[140,12]]}],
+  ['2026-08-18','Custom Workout',{'Decline Chest Press Machine':[[70,10],[70,10],[70,10],[70,10]],'Incline Dumbbell Press':[[45,10],[45,10],[45,10],[45,10]],'Incline cable fly':[[22.5,15],[22.5,15],[25,15]],'Incline Machine Chest Press - single arm side saddle':[[25,15],[25,15],[25,15]]}],
+  ['2026-08-20','Custom Workout',{'Bulgarian lunge - hack squat':[[10,8],[10,8],[10,8],[10,8]],'Kickback - leg extension machine':[[30,12],[40,12],[40,12]],'Hip Thrust Machine':[[25,12],[25,12],[25,12]],'Hip Abduction Machine':[[200,20],[200,20],[200,20]],'Goblet squat':[[45,12],[45,12],[45,12]]}],
+  ['2026-08-21','Custom Workout',{'Incline Dumbbell Press':[[45,8],[45,8],[50,8],[50,8]],'Chest dips':[[60,12],[60,12],[60,12]],'Wolverine cable chest press':[[30,12],[30,12],[30,12]],'Decline Cable Fly':[[25,15],[25,15],[30,15]]}],
+  ['2026-08-25','Custom Workout',{'Barbell Bench Press':[[35,10],[40,8],[42.5,5],[45,4]],'Incline Dumbbell Press':[[40,12],[50,8],[50,8]],'Decline Cable Chest Press':[[20,15],[20,15],[20,15]]}],
+  ['2026-08-26','Custom Workout',{'Lat Pulldown':[[95,12],[100,12],[100,12],[100,12]],'Single-Arm Machine Row':[[55,12],[70,12],[70,12]],'Machine Shoulder Press':[[25,15],[35,12],[35,12]]}],
+  ['2026-08-27','Custom Workout',{'Dumbbell Walking Lunge':[[25,8],[30,8]],'Hip Thrust Machine':[[25,12],[45,10],[45,10],[50,10]],'Leg Press':[[90,12],[90,12],[90,12]],'Dual 45 hip extension':[[20,10],[20,10],[20,10]]}],
+  ['2026-08-28','Custom Workout',{'Incline Bench Press':[[45,10],[45,10],[50,8],[55,4]],'Decline Cable Fly':[[25,15],[25,15],[25,15]],'Wolverine cable chest press - alternating':[[25,null]],'Incline Machine Chest Press':[[40,12],[45,10],[45,10]]}],
+  ['2026-09-01','Custom Workout',{'Incline Dumbbell Press':[[40,12],[50,10],[55,5],[55,5]],'Decline Chest Press Machine':[[45,15],[70,10],[70,10],[70,10]],'Incline cable fly':[[25,15],[30,15],[30,15]],'Chest dips':[[90,12],[90,12]]}],
+  ['2026-09-02','Custom Workout',{'One-Arm Dumbbell Row':[[35,10],[40,8]],'Side bend':[[45,10]],'Close-Grip Lat Pulldown':[[100,10],[100,10],[100,10]],'Cable Crunch':[[110,15],[130,15],[130,15]],'Wide Neutral-Grip Seated Cable Row':[[80,12],[90,10],[100,8]],'Lying Leg Raise':[[15,20],[15,20],[15,20]]}],
+  ['2026-09-03','Custom Workout',{'Hip Abduction Machine':[[205,15],[205,15]],'Hip Thrust Machine':[[70,15],[120,12],[120,12],[120,12]],'Split lunge with elevated foot':[[10,10],[10,10],[10,10]],'Kettlebell deadlift':[[70,15],[80,15],[80,15],[80,15]]}],
+  ['2026-09-08','Custom Workout',{'Incline Dumbbell Press':[[40,12],[50,10],[55,5],[55,5],[40,12],[50,8],[55,8],[55,8],[55,8]],'Decline Chest Press Machine':[[70,10],[70,10],[75,8]],'Cable Chest Fly':[[20,15],[20,15],[20,15]],'Incline Machine Chest Press - single arm side saddle':[[35,10],[35,10],[35,10]]}],
+  ['2026-09-09','Custom Workout',{'Single-Arm Machine Row':[[65,10],[65,10],[70,8],[70,8]],'Reverse Pec Deck':[[40,15],[40,15]],'Dumbbell shoulder press':[[30,null],[30,null]],'Dumbbell Lateral Raise':[[10,12],[10,12]],'Dumbbell Curl':[[15,15],[15,15],[15,15]],'Tricep pushdown':[[70,15],[85,15]],'Straight arm lat pulldown':[[50,15],[60,15]]}],
+  ['2026-09-10','Custom Workout',{'Bulgarian Split Squat - machine':[[10,15],[20,10],[25,10]],'Cable Glute Kickback':[[30,15],[50,10],[60,10]],'Banded Lateral Walk':[[0,15],[0,15]],'Elevated Heel Cable Goblet squat':[[80,10],[100,10],[115,10]]}],
+  ['2026-09-11','Custom Workout',{'Incline Dumbbell Press':[[45,12],[45,10],[55,6],[55,6]],'Decline Cable Chest Press - Underhand':[[25,12],[25,12],[25,12]],'Seated Dip Machine':[[55,15],[55,15],[55,15]],'Chest fly machine':[[70,15],[70,15],[80,15]]}],
+  ['2026-09-15','Custom Workout',{'Barbell Bench Press':[[135,5],[135,5]],'Incline Dumbbell Press':[[45,10],[45,10],[45,10]],'Decline Cable Chest Press':[[90,15],[100,15],[110,15]],'Cable Chest Fly':[[20,15],[20,15]],'Cable Crunch':[[30,12]]}],
+  ['2026-09-16','Custom Workout',{'Incline row':[[30,12],[35,8],[35,8]],'Single arm row machine - overhand':[[45,12],[55,10],[55,10],[55,10]],'Lat Pulldown':[[80,12],[90,10],[100,8]],'Machine Shoulder Press':[[25,15],[35,15],[45,8]],'Barbell Curl - arm blaster':[[30,12],[30,12],[30,10]],'Overhead Cable Triceps Extension':[[60,15],[80,15]]}],
+  ['2026-09-17','Custom Workout',{'Hip Thrust Machine':[[90,10],[120,10],[130,12]],'Hack Squat':[[50,12],[90,12],[120,10],[140,10]],'Dumbbell Romanian Deadlift':[[35,10],[35,10],[35,10]]}],
+  ['2026-09-18','Custom Workout',{'Dumbbell Bench Press':[[50,10],[50,10],[55,8]],'Incline Machine Chest Press':[[45,10],[50,8],[52.5,8]],'Cable Chest Fly':[[35,null],[40,null],[40,null]],'Assisted Dip':[[130,15],[130,15],[130,15]]}],
+  ['2026-09-22','Custom Workout',{'Barbell Bench Press':[[115,8],[135,4],[135,5]],'Incline Dumbbell Press':[[40,12],[45,8],[50,8]],'Cable Chest Fly':[[20,15],[17.5,15],[17.5,15]],'Seated Dip Machine':[[55,15],[55,15]]}],
+  ['2026-09-23','Custom Workout',{'Chest-Supported Dumbbell Row':[[25,12],[30,13],[30,13]],'Single-Arm Machine Row':[[70,12],[80,10],[85,10]],'Reverse Pec Deck':[[50,10],[50,10],[50,10]],'Wide-Grip Lat Pulldown':[[100,12],[100,12],[100,12]],'Dumbbell Curl':[[17.5,15],[17.5,15]],'Bench Dip':[[0,15],[0,15]],'Dumbbell shoulder press':[[30,12],[30,12]],'Dumbbell Lateral Raise':[[10,12],[10,12]]}],
+  ['2026-09-25','Custom Workout',{'Incline Dumbbell Press':[[50,8],[55,8],[55,5],[50,8],[50,8],[55,7],[55,5]],'Incline cable fly':[[20,15]],'Decline Chest Press Machine':[[70,8],[70,8]],'Decline Cable Fly':[[80,18],[80,18]]}],
+  ['2026-10-06','Custom Workout',{'Machine Chest Press':[[45,12],[45,12],[45,12]],'Incline Dumbbell Press':[[35,12],[45,10],[45,10]],'Decline Cable Chest Press - Underhand':[[20,15],[20,15],[25,15]],'Pec Deck Chest Fly':[[60,15],[70,15],[80,15],[80,15]]}],
+  ['2026-10-07','Custom Workout',{'Lat Pulldown':[[85,12],[85,12],[85,12]],'Chest-Supported Dumbbell Wide Row':[[20,12],[30,15],[30,15]],'Single-Arm Machine Row':[[70,10],[70,10],[70,10]],'Seated Dumbbell Shoulder Press':[[30,12],[30,12],[30,12]],'Face Pull':[[60,15],[70,15],[70,15]],'Incline Dumbbell Curl':[[15,15],[15,15],[15,15]],'Cable Triceps Pushdown':[[60,15],[70,15],[70,15]]}],
+  ['2026-10-08','Custom Workout',{'Hip Abduction Machine':[[180,15],[205,15],[205,15]],'Hip Thrust Machine':[[70,10],[90,10],[140,10],[140,10]],'45 Degree Back Extension (Glute Focus)':[[25,10],[25,10],[25,10]],'Dumbbell Walking Lunge':[[20,10],[25,10],[25,10]],'Dumbbell Romanian Deadlift':[[35,10],[35,10],[35,10]]}],
+  ['2026-10-09','Custom Workout',{'Dumbbell Chest Press':[[55,10],[55,10],[55,10]],'Decline Chest Press Machine':[[55,10],[55,10],[65,10]],'Incline Dumbbell Press':[[30,15],[30,15],[30,15]],'Wolverine Dumbell':[[15,20],[17.5,20],[17.5,20]]}],
+  ['2026-10-12','Workout 1 - Chest',{'Incline Dumbbell Press':[[40,12],[40,12],[40,12]],'Decline Chest Press Machine':[[70,12],[90,12],[110,12],[110,12]]}],
+  ['2026-10-13','Workout 2 - Back',{'Lat Pulldown':[[85,15],[90,12],[90,12]],'Single-Arm Machine Row':[[70,12],[90,12],[90,12],[90,12]],'Chest-Supported Dumbbell Row':[[25,12],[30,12],[30,12]],'Face Pull':[[60,15],[60,15],[60,15]]}],
+  ['2026-10-14','Workout 5 - Legs B',{'Hack Squat':[[50,12],[50,12],[60,12]],'Hip Thrust Machine':[[50,12],[85,12],[85,12]],'Leg Press':[[45,12],[90,12],[90,12]],'Cable Glute Kickback':[[45,12],[60,10],[70,10]]}],
+  ['2026-10-16','Workout 1 - Chest',{'Incline Dumbbell Press':[[30,12],[40,12],[40,12],[40,12]],'Decline Chest Press Machine':[[70,12],[70,12],[70,12]],'Cable Chest Fly':[[20,15],[20,15],[20,15],[20,15]]}],
+  ['2026-10-17','Workout 2 - Back',{'Lat Pulldown':[[90,12],[90,12],[90,12]],'Single-Arm Machine Row':[[90,12],[90,12],[90,12]],'Chest-Supported Dumbbell Row':[[30,12],[30,12],[30,12]],'Face Pull':[[60,15],[60,15],[60,15]],'Incline Dumbbell Curl':[[15,15],[15,15]]}],
+  ['2026-10-20','Workout 1 - Chest',{'Incline Dumbbell Press':[[40,12],[45,10],[45,10],[45,10]],'Decline Chest Press Machine':[[70,12],[70,12],[70,12]],'Cable Chest Fly':[[20,15],[20,15],[20,15]],'Seated Dip':[[60,12],[60,12]]}],
+  ['2026-10-22','Workout 2 - Back',{'Lat Pulldown':[[90,12],[90,12],[90,12]],'Single-Arm Machine Row':[[80,12],[80,12],[80,12]],'Face Pull':[[50,15],[50,15],[50,15]]}],
+  ['2026-10-24','Workout 1 - Chest',{'Incline Dumbbell Press':[[40,12],[40,12],[45,10],[45,10]],'Decline Chest Press Machine':[[70,12],[70,12],[70,12]],'Cable Chest Fly':[[20,15],[20,15],[20,15]],'Seated Dip':[[60,12],[60,12]]}],
+  ['2026-10-27','Custom Workout',{'Barbell Bench Press':[[135,5],[135,5],[135,5]],'Super Incline Press':[[40,10],[40,10],[40,10]],'Seated Dip Machine':[[55,15],[55,15],[55,15]]}],
+  ['2026-10-28','Custom Workout',{'Hip Thrust Machine':[[115,12],[115,12],[115,12]],'Hip Abduction Machine':[[200,15],[200,15],[200,15]],'Glute Kickback Machine':[[70,10],[70,10],[70,10]],'One-Arm Dumbbell Row':[[35,8],[35,8],[35,8]]}],
+  ['2026-10-30','Custom Workout',{'Dumbbell Bench Press':[[45,12],[45,12],[45,12]],'Incline Bench Press':[[95,10],[95,10],[95,10]],'Incline Machine Chest Press - single arm side saddle':[[25,12],[35,10],[35,10]],'Cable Chest Fly':[[25,10],[25,10],[25,10]],'Seated Dip Machine':[[45,15],[45,15],[45,15]]}],
+  ['2026-11-10','Chest Workout',{'Barbell Bench Press':[[125,8],[135,4],[140,3]],'Incline Dumbbell Press':[[40,12],[50,8],[50,8],[50,8]],'Decline Cable Fly':[[20,15],[25,15],[30,15],[30,15]]}],
+  ['2026-11-11','Back & Shoulders & Arms Workout',{'Chest-Supported Dumbbell Row':[[25,12],[30,12],[35,12],[35,12]],'Lat Pulldown':[[90,10],[105,8],[105,8]],'Wide Neutral-Grip Seated Cable Row':[[90,8],[90,8],[90,8]],'Dumbbell Reverse Fly':[[12.5,15],[12.5,15],[12.5,15]],'Dumbbell Curl':[[15,15],[17.5,12],[17.5,12]]}],
+  ['2026-11-17','Chest & Arms Workout',{'Barbell Bench Press':[[135,5],[135,4],[135,4]],'Incline Dumbbell Press':[[40,12],[50,8],[50,8]],'Cable Chest Fly':[[25,10],[25,10],[25,10]],'Seated Dip Machine':[[55,15],[55,15],[55,15]]}],
+  ['2026-11-18','Back Workout',{'Lat Pulldown':[[90,10],[105,8],[105,8]],'Wide Neutral-Grip Seated Cable Row':[[90,8],[90,8],[90,8]],'Barbell Row':[[65,10],[95,10],[115,8]]}],
+  ['2026-11-19','Legs & Glutes Workout',{'Hack Squat':[[50,12],[90,10],[90,10]],'45 Degree Glute Drive Machine':[[0,15],[25,10],[25,10],[25,10]],'Glute Kickback Machine':[[70,10],[70,10],[80,10]],'Dumbbell Walking Lunge':[[25,10],[25,10],[25,10]],'Hip Abduction Machine':[[200,20],[205,20]]}],
+  ['2026-11-20','Chest & Back Workout',{'Machine Chest Press':[[60,15],[70,10],[70,10]],'Lat Pull Neutral Grip':[[100,12],[120,10],[120,10]],'Cable Chest Fly Single Arm':[[30,15],[30,15],[30,15]],'Face Pull':[[60,15],[70,15],[70,15]]}],
+  ['2026-11-24','Chest Workout',{'Incline Dumbbell Press':[[45,10],[50,10],[50,10]],'Machine Chest Press':[[70,8],[70,10],[70,10]],'Cable Chest Fly':[[30,15],[35,10],[35,10]],'Decline Cable Chest Press':[[40,15],[50,12],[50,12]]}],
+  ['2026-11-27','Chest & Back Workout',{'Incline Dumbbell Press':[[45,10],[50,10],[55,5]],'Machine Chest Press':[[80,8],[80,8],[80,8]],'Seated Row Machine':[[45,15],[90,10],[100,8],[90,10]],'Lat Pulldown':[[55,10],[55,10],[55,10]],'Pec Deck Chest Fly':[[70,15],[70,15],[80,15],[80,15]]}],
+  ['2026-12-01','Chest & Arms Workout',{'Barbell Bench Press':[[125,6],[130,6],[140,3]],'Incline Dumbbell Press':[[50,6],[50,6],[50,6],[50,6]],'Decline Chest Press Machine':[[70,12],[70,12],[70,12]],'Overhead Cable Triceps Extension':[[20,10],[20,10]]}],
+  ['2026-12-02','Back & Arms Workout',{'Chest-Supported Dumbbell Wide Row':[[30,10],[30,10]],'Lat Pulldown':[[100,8],[100,8]],'Dumbbell Pullover':[[25,12],[30,12],[35,12],[35,12]],'Face Pull':[[90,12],[90,15],[90,15]],'Dumbbell Curl':[[17.5,15],[20,10],[17.5,15]]}],
+  ['2026-12-08','Chest Workout',{'Chest Press Underhand Dumbbell':[[35,8],[35,8],[45,8]],'Machine Chest Press':[[70,8],[70,8],[70,8]],'Decline Chest Press Machine':[[70,12],[75,8],[75,8]],'Pec Deck Chest Fly':[[80,15],[80,15],[80,15]]}],
+  ['2026-12-09','Back & Arms Workout',{'Pull-Up':[[0,10],[0,8],[0,8]],'Wide-Grip Seated Cable Row':[[80,10],[90,10],[90,10]],'Single-Arm Machine Row':[[65,10],[65,10],[65,10]],'Face Pull':[[70,12],[90,15]],'Preacher Curl':[[45,15],[45,15]]}],
+  ['2026-12-10','Legs & Glutes Workout',{'Hack Squat (45-Degree Lean Forward)':[[90,8],[90,8],[90,8]],'45 Degree Glute Drive Machine':[[0,12],[10,10],[35,10],[35,10]],'Reverse Lunge To Glute Drive':[[20,8],[25,8],[30,8],[35,8]],'Hip Abduction Machine':[[205,15],[205,15],[205,15]]}],
+  ['2026-12-11','Chest & Back Workout',{'Incline Dumbbell Fly':[[15,15],[20,15],[25,15],[28,15]],'One-Arm Dumbbell Row':[[40,8],[40,8],[40,8]],'Barbell Bench Press':[[135,5],[135,5],[135,4],[95,6],[45,10,'drop']]}],
+  ['2026-12-14','Chest & Arms Workout',{'Barbell Bench Press':[[135,5],[145,3],[145,3]],'Parallel Bar Dips':[[0,8],[0,8],[0,8]],'Incline Dumbbell Press':[[40,10],[35,10],[35,10]],'Lateral Raise Side Leaning Dumbbell':[[12,10],[12,10]],'Rope Triceps Pressdown':[[70,12],[80,12]],'Negative Pushup':[[0,15,'failure']]}]
+];
+
+const areaPicker=document.getElementById('areas');
+const workoutPicker=document.getElementById('workout');
+const exercisePicker=document.getElementById('exercise');
+const weekPicker=document.getElementById('lift-week');
+const liftCanvas=document.getElementById('lift-chart');
+let selectedArea, liftChart;
+
+function fillOptions(picker,items,preferred){
+  picker.replaceChildren(...items.map(name=>new Option(name,name)));
+  if(items.includes(preferred)) picker.value=preferred;
+}
+
+function chooseArea(area){
+  selectedArea=area;
+  for(const button of areaPicker.children){
+    button.setAttribute('aria-pressed',String(button.textContent===area));
+  }
+  const workouts=new Set();
+  for(const [,name,lifts] of grunter){
+    if(areas[area].some(lift=>lifts[lift])) workouts.add(name);
+  }
+  fillOptions(workoutPicker,['All workouts',...Array.from(workouts).sort()]);
+  chooseWorkout();
+}
+
+function matchesWorkout(name){
+  return workoutPicker.selectedIndex===0 || name===workoutPicker.value;
+}
+
+function chooseWorkout(){
+  const names=areas[selectedArea].filter(lift=>grunter.some(([,name,lifts])=>matchesWorkout(name) && lifts[lift]));
+  const preferred=names.includes(exercisePicker.value)?exercisePicker.value:names[0];
+  fillOptions(exercisePicker,names.sort(),preferred);
+  renderLift();
+}
+
+function renderLift(){
+  const lift=exercisePicker.value;
+  const logged=grunter.filter(([,name,lifts])=>matchesWorkout(name) && lifts[lift]);
+  const byWeek=new Map();
+  for(const [date,name,lifts] of logged){
+    const start=mondayOf(date);
+    if(!byWeek.has(start)) byWeek.set(start,[]);
+    byWeek.get(start).push({date,name,sets:lifts[lift]});
+  }
+
+  // Reps describe bodyweight-only movements; less assistance is the stronger assisted set.
+  const repsOnly=logged.every(([, ,lifts])=>lifts[lift].every(([lb])=>lb===0));
+  const assisted=lift==='Assisted Dip';
+  const unit=repsOnly?' reps':' lb';
+  const topLabel=repsOnly?'Most reps':assisted?'Least assistance':'Top weight';
+  function better(a,b){
+    if(!a) return b;
+    if(a.value===b.value) return b.reps>=a.reps?b:a;
+    const stronger=assisted?b.value<a.value:b.value>a.value;
+    return stronger?b:a;
+  }
+  const trained=[...byWeek.keys()].sort();
+  const peaks=trained.map(start=>{
+    const sets=byWeek.get(start).flatMap(({date,sets})=>sets.map(([lb,reps])=>({date,reps,value:repsOnly?reps:lb})));
+    return sets.reduce(better,null);
+  });
+  const best=peaks.reduce(better,null);
+  const detail=point=>shortDate(point.date)+(repsOnly || point.reps===null?'':' / '+point.reps+' reps');
+  const stat=(label,value,context,style)=>'<div><dt>'+label+'</dt><dd class="'+style+'">'+value+'<small>'+context+'</small></dd></div>';
+  document.getElementById('lift-name').textContent=lift;
+  document.getElementById('lift-caption').textContent=topLabel+' per week starting Monday. '+
+    (trained.includes(currentMonday)?'Current week in progress. ':'')+
+    (repsOnly?'No added weight logged.':assisted?'Lower assistance means less support.':'');
+
+  // Keep untrained calendar weeks in the scale without plotting zero-weight lifts.
+  const starts=[];
+  for(let start=trained[0];start<=trained.at(-1);start=addDays(start,7)) starts.push(start);
+  const points=starts.map(start=>peaks[trained.indexOf(start)]??null);
+  weekPicker.replaceChildren(...trained.slice().reverse().map(start=>
+    new Option(shortDate(start)+' - '+shortDate(addDays(start,6))+(start===currentMonday?' (in progress)':''),start)));
+  const colors=()=>starts.map(start=>start===weekPicker.value?'#c8f066':'#a066f0');
+
+  function showSets(){
+    const current=weekPicker.value;
+    const index=trained.indexOf(current);
+    const peak=peaks[index],prior=peaks[index-1];
+    const change=prior?peak.value-prior.value:null;
+    liftCanvas.setAttribute('aria-label',lift+': '+topLabel+' by week, '+weekLabel(current)+': '+peak.value+unit);
+    document.getElementById('lift-stats').innerHTML=
+      stat(index===trained.length-1?'Latest logged':'Selected week',peak.value+unit,detail(peak),'')+
+      stat('Change',prior?(change>0?'+':'')+change+unit:'N/A',prior?'vs '+shortDate(prior.date):'First week','prior')+
+      stat(assisted?'Least assist':'Best logged',best.value+unit,detail(best),'best');
+    document.getElementById('lift-sets').innerHTML=byWeek.get(current).map(({date,name,sets})=>{
+      const rows=sets.map(([lb,reps,kind],i)=>{
+        const highlight=(repsOnly?reps:lb)===peak.value && reps===peak.reps;
+        return '<tr'+(highlight?' class="peak"':'')+'><td>'+(i+1)+(kind?' / '+kind:'')+
+          '</td><td>'+(repsOnly?'Bodyweight':lb+' lb')+'</td><td>'+(reps??'N/A')+'</td></tr>';
+      }).join('');
+      return '<h4>'+shortDate(date)+' &middot; '+name+'</h4><table class="dt"><thead><tr><th>Set</th><th>'+
+        (assisted?'Assistance':'Weight')+'</th><th>Reps</th></tr></thead><tbody>'+rows+'</tbody></table>';
+    }).join('');
+    liftChart.data.datasets[0].backgroundColor=colors();
+    liftChart.update('none');
+  }
+
+  if(liftChart) liftChart.destroy();
+  const options=base();
+  options.animation=false;
+  options.scales.y.beginAtZero=true;
+  options.scales.y.ticks.precision=repsOnly?0:1;
+  options.scales.x.ticks.maxTicksLimit=8;
+  options.plugins.tooltip={...tt,callbacks:{
+    title:items=>weekLabel(starts[items[0].dataIndex]),
+    label:ctx=>ctx.raw+unit+' / '+detail(points[ctx.dataIndex])
+  }};
+  options.onClick=(_,bars)=>{
+    if(!bars.length) return;
+    weekPicker.value=starts[bars[0].index];
+    showSets();
+  };
+  options.onHover=(event,bars)=>{liftCanvas.style.cursor=bars.length?'pointer':'default';};
+  liftChart=new Chart(liftCanvas,{type:'bar',options,data:{
+    labels:starts.map(shortDate),
+    datasets:[{label:topLabel,data:points.map(point=>point?.value??null),backgroundColor:colors(),maxBarThickness:44}]
+  }});
+  weekPicker.onchange=showSets;
+  showSets();
+}
+
+for(const area of Object.keys(areas)){
+  const button=document.createElement('button');
+  button.textContent=area;
+  button.onclick=()=>chooseArea(area);
+  areaPicker.append(button);
+}
+workoutPicker.onchange=chooseWorkout;
+exercisePicker.onchange=renderLift;
+chooseArea('Chest');
+
 // Training chart
 new Chart(document.getElementById('trainChart'),{type:'bar',data:{
-  labels:['Dec 7','Dec 8','Dec 9','Dec 10','Dec 11','Dec 12','Dec 13'],
+  labels:weekLabels,
   datasets:[
-    {label:'Strength',data:[0,72.42,66.48,29.70,50.21,0,0],backgroundColor:'#a066f0'},
-    {label:'Dedicated cardio',data:[0,0,0,0,0,0,0],backgroundColor:'#66f0c8'}
+    {label:'Strength',data:minutesFor('strength'),backgroundColor:'#a066f0'},
+    {label:'Dedicated cardio',data:minutesFor('cardio'),backgroundColor:'#66f0c8'}
   ]},options:base()});
 
 // DEXA chart
@@ -534,47 +908,51 @@ new Chart(document.getElementById('dexaChart'),{type:'bar',data:{
     {label:'Lean Jun',data:[14.2,38.5,49.1,7.2,18.1,108.7],backgroundColor:'#66f0c8'}
   ]},options:{...base(),plugins:{legend:{display:false},tooltip:{...tt,mode:'index',intersect:false}}}});
 
-// Latest complete nutrition window.
-const w2days=['Dec 7','Dec 8','Dec 9','Dec 10','Dec 11','Dec 12','Dec 13'];
-const w2cals=[2289.6,2424.2,2600.6,2385.7,2617.5,3056.5,2275.6];
-const w2carbs=[232.3,259.2,208.6,232.8,249.8,276.0,179.9];
-new Chart(document.getElementById('calW2'),{type:'bar',data:{labels:w2days,datasets:[
+const w2cals=series('kcal');
+const w2carbs=series('carbs');
+new Chart(document.getElementById('calW2'),{type:'bar',data:{labels:weekLabels,datasets:[
   {label:'Calories',data:w2cals,backgroundColor:w2cals.map(v=>v===null?'transparent':v>=2440?'#c8f066':'#708646')},
-  {label:'Target',data:Array(w2days.length).fill(2440),type:'line',borderColor:'rgba(200,240,102,0.3)',pointRadius:0,borderWidth:1,borderDash:[4,3],backgroundColor:'transparent'}
+  {label:'Target',data:Array(weekLabels.length).fill(2440),type:'line',borderColor:'rgba(200,240,102,0.3)',pointRadius:0,borderWidth:1,borderDash:[4,3],backgroundColor:'transparent'}
 ]},options:{...base(),scales:{y:{min:0,max:3400,grid:{color:gc},ticks:{color:tc,font:{family:'IBM Plex Mono, monospace',size:10}}},x:{grid:{color:gc},ticks:{color:tc,font:{family:'IBM Plex Mono, monospace',size:10},maxRotation:45}}}}});
 
-new Chart(document.getElementById('carbW2'),{type:'bar',data:{labels:w2days,datasets:[
+new Chart(document.getElementById('carbW2'),{type:'bar',data:{labels:weekLabels,datasets:[
   {label:'Carbs',data:w2carbs,backgroundColor:w2carbs.map(v=>v===null?'transparent':v>=275?'#a066f0':'#654295')},
-  {label:'Target',data:Array(w2days.length).fill(275),type:'line',borderColor:'rgba(160,102,240,0.3)',pointRadius:0,borderWidth:1,borderDash:[4,3],backgroundColor:'transparent'}
+  {label:'Target',data:Array(weekLabels.length).fill(275),type:'line',borderColor:'rgba(160,102,240,0.3)',pointRadius:0,borderWidth:1,borderDash:[4,3],backgroundColor:'transparent'}
   ]},options:{...base(),scales:{y:{min:0,max:300,grid:{color:gc},ticks:{color:tc,font:{family:'IBM Plex Mono, monospace',size:10},callback:v=>v+'g'}},x:{grid:{color:gc},ticks:{color:tc,font:{family:'IBM Plex Mono, monospace',size:10}}}}}});
 
-// Dec 7-13 HRV from Apple Health.
-const hrvDates=['Dec 7','Dec 8','Dec 9','Dec 10','Dec 11','Dec 12','Dec 13'];
-const hrvVals=[47,46.9,49.6,57.1,60.9,66,43.8];
-new Chart(document.getElementById('hrvChart'),{type:'line',data:{labels:hrvDates,datasets:[
+const hrvVals=series('hrv');
+new Chart(document.getElementById('hrvChart'),{type:'line',data:{labels:weekLabels,datasets:[
   {label:'HRV',data:hrvVals,borderColor:'#a066f0',backgroundColor:'rgba(160,102,240,0.06)',fill:true,pointRadius:2,pointBackgroundColor:'#a066f0',borderWidth:1.5,tension:0.3},
-  {label:'Avg',data:Array(hrvDates.length).fill(53.0),borderColor:'#3a3a5a',backgroundColor:'transparent',pointRadius:0,borderWidth:1,borderDash:[6,4]}
+  {label:'Avg',data:Array(weekLabels.length).fill(53.0),borderColor:'#3a3a5a',backgroundColor:'transparent',pointRadius:0,borderWidth:1,borderDash:[6,4]}
   ]},options:{...base(),scales:{y:{min:0,max:90,grid:{color:gc},ticks:{color:tc,font:{family:'IBM Plex Mono, monospace',size:10},callback:v=>v+'ms'}},x:{grid:{color:gc},ticks:{color:tc,font:{family:'IBM Plex Mono, monospace',size:9},maxRotation:45,autoSkip:true,maxTicksLimit:10}}}}});
 
-const sleepDates=['Dec 8','Dec 9','Dec 10','Dec 11','Dec 12','Dec 13','Dec 14'];
 const formatHours=value=>{
   const totalMinutes=Math.round(value*60);
   return Math.floor(totalMinutes/60)+'h '+String(totalMinutes%60).padStart(2,'0')+'m';
 };
-const sleepVals=[402.5,362,325.5,520.5,536,442.5,417].map(minutes=>minutes/60);
-new Chart(document.getElementById('sleepChart'),{type:'bar',data:{labels:sleepDates,datasets:[
+const sleepVals=series('sleepMin').map(minutes=>minutes===null?null:minutes/60);
+new Chart(document.getElementById('sleepChart'),{type:'bar',data:{labels:weekLabels,datasets:[
   {label:'Sleep',data:sleepVals,backgroundColor:sleepVals.map(v=>v===null?'transparent':v>=7?'#a066f0':v>=6?'#a066f088':'#f06666')}
   ]},options:{...base(),plugins:{legend:{display:false},tooltip:{...tt,callbacks:{label:context=>'Sleep: '+formatHours(context.parsed.y)}}},scales:{y:{min:0,max:10,grid:{color:gc},ticks:{color:tc,font:{family:'IBM Plex Mono, monospace',size:10},callback:v=>v+'h'}},x:{grid:{color:gc},ticks:{color:tc,font:{family:'IBM Plex Mono, monospace',size:9},maxRotation:45,autoSkip:true,maxTicksLimit:10}}}}});
 
-new Chart(document.getElementById('vo2Chart'),{type:'line',data:{labels:['Nov 6','Nov 7','Nov 8','Nov 11','Nov 12','Nov 16','Nov 26 (1)','Nov 26 (2)','Nov 27','Dec 7 (1)','Dec 7 (2)'],datasets:[
-  {label:'VO2 max',data:[53.7,52.8,51.3,50.9,50.7,50.4,49.2,48.6,47.6,44.7,44.5],borderColor:'#c8f066',backgroundColor:'rgba(200,240,102,0.06)',fill:true,pointRadius:3,pointBackgroundColor:'#c8f066',borderWidth:2,tension:0.3}
+// Last measured value per calendar week, with empty weeks left as gaps.
+const vo2Readings=[
+  ['2026-11-06',53.7],['2026-11-07',52.8],['2026-11-08',51.3],
+  ['2026-11-11',50.9],['2026-11-12',50.7],['2026-11-16',50.4],
+  ['2026-11-26',49.2],['2026-11-26',48.6],['2026-11-27',47.6],
+  ['2026-12-07',44.7],['2026-12-07',44.5]
+];
+const weeklyVO2=new Map(vo2Readings.map(([date,value])=>[mondayOf(date),value]));
+const vo2Weeks=Array.from({length:6},(_,i)=>addDays(weekStart,(i-5)*7));
+new Chart(document.getElementById('vo2Chart'),{type:'line',data:{
+  labels:vo2Weeks.map(start=>shortDate(addDays(start,6))),datasets:[
+  {label:'VO2 max',data:vo2Weeks.map(start=>weeklyVO2.get(start)??null),borderColor:'#c8f066',backgroundColor:'rgba(200,240,102,0.06)',fill:true,pointRadius:3,pointBackgroundColor:'#c8f066',borderWidth:2,tension:0.3}
   ]},options:{...base(),scales:{y:{min:42,max:56,grid:{color:gc},ticks:{color:tc,font:{family:'IBM Plex Mono, monospace',size:10}}},x:{grid:{color:gc},ticks:{color:tc,font:{family:'IBM Plex Mono, monospace',size:9},maxRotation:45}}}}});
 
-const stepDates=['Dec 7','Dec 8','Dec 9','Dec 10','Dec 11','Dec 12','Dec 13'];
-const stepVals=[9560,8881,10392,7304,17946,13512,6891];
-new Chart(document.getElementById('stepsChart'),{type:'bar',data:{labels:stepDates,datasets:[
+const stepVals=series('steps');
+new Chart(document.getElementById('stepsChart'),{type:'bar',data:{labels:weekLabels,datasets:[
   {label:'Steps',data:stepVals,backgroundColor:stepVals.map(v=>v===null?'transparent':v>=10000?'#66f0c8':'#f06666')},
-  {label:'Target',data:Array(stepDates.length).fill(10000),type:'line',borderColor:'rgba(240,184,102,0.45)',pointRadius:0,borderWidth:1,borderDash:[4,3],backgroundColor:'transparent'}
+  {label:'Target',data:Array(weekLabels.length).fill(10000),type:'line',borderColor:'rgba(240,184,102,0.45)',pointRadius:0,borderWidth:1,borderDash:[4,3],backgroundColor:'transparent'}
   ]},options:{...base(),plugins:{legend:{display:false},tooltip:{...tt,callbacks:{label:context=>context.dataset.label==='Steps'?'Steps: '+context.parsed.y.toLocaleString():'Target: 10,000'}}},scales:{y:{min:0,max:20000,grid:{color:gc},ticks:{color:tc,font:{family:'IBM Plex Mono, monospace',size:9},callback:v=>(v/1000)+'k'}},x:{grid:{color:gc},ticks:{color:tc,font:{family:'IBM Plex Mono, monospace',size:9},maxRotation:45,autoSkip:true,maxTicksLimit:10}}}}});
 </script>
 
