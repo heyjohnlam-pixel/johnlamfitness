@@ -67,11 +67,7 @@ canvas{max-width:100%}
 .snapshot-menu:focus-within{outline:2px solid var(--accent);outline-offset:3px}
 .week-heading{display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:6px 12px;margin-bottom:16px}
 .week-heading h2{font-weight:600;font-size:18px}
-.week-heading span,.week-label{font:500 12px var(--mono);color:var(--accent)}
-.week-label{padding:16px 0 6px}
-.history{margin-top:12px;border-top:1px solid var(--border)}
-.history summary{cursor:pointer;font-size:13px;color:var(--accent);padding:16px 0}
-.history .dt{font-variant-numeric:tabular-nums}
+.week-heading span{font:500 12px var(--mono);color:var(--accent)}
 /* PROGRESS BARS */
 .pr{display:flex;align-items:center;gap:10px;margin-bottom:9px}
 .pl{font-family:var(--sans);font-size:12px;color:var(--text2);width:62px;flex-shrink:0;text-transform:uppercase;letter-spacing:.04em}
@@ -136,19 +132,32 @@ footer span{color:var(--text2)}
 .daily-metric dt{font-size:12px;font-weight:500;color:var(--text2);text-transform:uppercase;margin-bottom:7px}
 .daily-target{font:500 2rem/1.2 var(--mono);color:var(--metric)}
 .daily-target small{font-size:14px}
-.daily-log{display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:2px 6px;font:12px/1.5 var(--mono);color:var(--text2);margin-top:10px}
+.meal-target{font-size:13px;color:var(--text2);margin-top:5px}
+.meal-target strong{font:500 14px var(--mono);color:var(--text)}
+.daily-log{display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:2px 6px;font:12px/1.5 var(--mono);color:var(--text2);margin-top:10px;border-top:1px solid var(--border);padding-top:9px}
 .daily-log span{color:var(--metric)}
 .daily-metric::after{content:'';display:block;height:4px;margin-top:9px;background:linear-gradient(to right,var(--metric) var(--progress,0%),var(--border2) 0)}
 .checkpoints{margin-top:30px}
 .checkpoints h3{font-size:19px;line-height:1.25}
 .checkpoint-table{width:100%;margin-top:14px;border-collapse:collapse;table-layout:fixed;background:var(--bg);border:1px solid var(--border)}
-.checkpoint-table th,.checkpoint-table td{padding:13px 20px;border-bottom:1px solid var(--border);text-align:right}
-.checkpoint-table thead th{font-size:12px;font-weight:500;background:var(--bg2);color:var(--text2)}
+.checkpoint-table th,.checkpoint-table td{padding:14px 12px;border-bottom:1px solid var(--border);text-align:right}
+.checkpoint-table thead th{font-size:13px;font-weight:500;background:var(--bg2);color:var(--text2);text-wrap:balance}
 .checkpoint-table th:first-child{text-align:left}
 .checkpoint-table tbody th{font-size:14px;font-weight:500;color:var(--metric)}
 .checkpoint-table td{font:500 14px var(--mono);color:var(--metric)}
-.checkpoint-table tr>:last-child{background:var(--bg2);border-left:1px solid var(--border2);color:var(--text)}
-.checkpoint-table thead th:last-child{font-weight:600}
+.checkpoint-table tr>:last-child{background:var(--bg3);border-left:1px solid var(--border2)}
+.checkpoint-table thead th:last-child{color:var(--text)}
+/* Transpose the six checkpoints on phones without duplicating the totals. */
+@media(max-width:740px){
+  .checkpoint-table{display:grid;grid-auto-flow:column;grid-template-rows:repeat(7,auto);grid-template-columns:1.9fr repeat(4,minmax(0,1fr))}
+  .checkpoint-table :is(thead,tbody,tr){display:contents}
+  .checkpoint-table th,.checkpoint-table td{display:flex;align-items:center;justify-content:flex-end;padding:11px 5px;white-space:nowrap}
+  .checkpoint-table thead th{justify-content:flex-start;text-align:left;white-space:normal;padding-left:10px;background:none;color:var(--text)}
+  .checkpoint-table tbody th,.checkpoint-table td{font-size:13px}
+  .checkpoint-table tr>:first-child{background:var(--bg2)}
+  .checkpoint-table tr>:last-child{border-left:0;border-bottom:0;background:var(--bg3)}
+  .checkpoint-table .fat>*{padding-right:10px}
+}
 .scan-note{padding-bottom:12px}
 
 /* STRENGTH PROGRESS */
@@ -206,8 +215,6 @@ footer span{color:var(--text2)}
 #lift-sets td,#lift-sets th{text-align:right;padding:8px 4px}
 #lift-sets tr>:first-child{text-align:left}
 #lift-sets tr.peak td{color:var(--amber)}
-.training-volume{margin-top:32px}
-#week-sessions .dt td,#week-sessions .dt th{padding:10px 4px}
 
 @media(min-width:901px) and (max-width:1140px){
   #lift-stats{grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -239,15 +246,8 @@ footer span{color:var(--text2)}
   .daily-target{font-size:1.65rem}
   .daily-log{font-size:11px}
   .checkpoints{margin-top:24px}
-  .checkpoint-table{table-layout:auto}
-  .checkpoint-table th,.checkpoint-table td{padding:12px 4px}
-  .checkpoint-table td{white-space:nowrap}
-  .checkpoint-table th:first-child{padding-left:7px}
-  .checkpoint-table tr>:last-child{padding-right:7px}
-  .checkpoint-table thead th:last-child span{display:block}
-  .checkpoint-table thead th{font-size:11px}
-  .checkpoint-table tbody th,.checkpoint-table td{font-size:12px}
-  .history .dt td{padding:9px 4px;font-size:12px}
+  .meal-target,.meal-target strong{font-size:12px}
+  .checkpoint-table th,.checkpoint-table td{font-size:12px}
   #areas{grid-template-columns:repeat(12,minmax(0,1fr))}
   #areas button{grid-column:span 3}
   #areas button:nth-child(n+5){grid-column:span 4}
@@ -264,7 +264,6 @@ footer span{color:var(--text2)}
   #lift-ranking button{font-size:12px;min-height:44px}
   #lift-ranking tr>:nth-child(2){width:auto}
   .lift-plot{height:175px;margin-top:14px}
-  #training .card{padding:16px 12px}
   #body .dt th,#body .dt td{padding:9px 5px}
 }
 @media(max-width:405px){
@@ -278,8 +277,13 @@ footer span{color:var(--text2)}
   #lift-stats dt,#lift-stats small{font-size:11px}
   #areas button{font-size:11px}
   .daily-metric{padding:14px 8px}
+  .daily-target{font-size:24px}
+  .daily-target small{font-size:12px}
+  .meal-target,.meal-target strong{font-size:11px}
   .checkpoint-table th,.checkpoint-table td{padding:11px 3px}
-  .checkpoint-table tbody th,.checkpoint-table td{font-size:11px}
+  .checkpoint-table thead th{padding-left:6px}
+  .checkpoint-table .fat>*{padding-right:6px}
+  .checkpoint-table th,.checkpoint-table tbody th,.checkpoint-table td{font-size:11px}
 }
 </style>
 </head>
@@ -332,23 +336,31 @@ footer span{color:var(--text2)}
     <h2 class="nutrition-heading" id="daily-nutrition-title">Daily nutrition targets</h2>
     <p class="nutrition-sub">Logged in Cronometer · Dec 14 in progress</p>
     <dl class="daily-grid">
-      <div class="daily-metric calories"><dt>Calories</dt><dd class="daily-target">2,440 <small>kcal</small></dd><dd class="daily-log">2,443 kcal <span>100.1%</span></dd></div>
-      <div class="daily-metric protein"><dt>Protein</dt><dd class="daily-target">155 <small>g</small></dd><dd class="daily-log">154.2 g <span>99.5%</span></dd></div>
-      <div class="daily-metric carbs"><dt>Carbs</dt><dd class="daily-target">275 <small>g</small></dd><dd class="daily-log">263.6 g <span>95.9%</span></dd></div>
-      <div class="daily-metric fat"><dt>Fat</dt><dd class="daily-target">80 <small>g</small></dd><dd class="daily-log">82.1 g <span>102.6%</span></dd></div>
+      <div class="daily-metric calories"><dt>Calories</dt><dd class="daily-target">2,440 <small>kcal</small></dd><dd class="meal-target"><strong>640 kcal</strong> per meal</dd><dd class="daily-log">2,443 kcal <span>100.1%</span></dd></div>
+      <div class="daily-metric protein"><dt>Protein</dt><dd class="daily-target">155 <small>g</small></dd><dd class="meal-target"><strong>35 g</strong> per meal</dd><dd class="daily-log">154.2 g <span>99.5%</span></dd></div>
+      <div class="daily-metric carbs"><dt>Carbs</dt><dd class="daily-target">275 <small>g</small></dd><dd class="meal-target"><strong>75 g</strong> per meal</dd><dd class="daily-log">263.6 g <span>95.9%</span></dd></div>
+      <div class="daily-metric fat"><dt>Fat</dt><dd class="daily-target">80 <small>g</small></dd><dd class="meal-target"><strong>22 g</strong> per meal</dd><dd class="daily-log">82.1 g <span>102.6%</span></dd></div>
     </dl>
     <section class="checkpoints" aria-labelledby="checkpoints-title">
-      <h3 id="checkpoints-title">Targets by meal</h3>
-      <p class="nutrition-sub" id="checkpoint-note">The snack allowance covers 2&ndash;3 snacks combined.</p>
+      <h3 id="checkpoints-title">Cumulative meal targets</h3>
+      <p class="nutrition-sub" id="checkpoint-note">Suggested snack split: 175 kcal before breakfast, 175 after lunch and 170 after dinner.</p>
       <table class="checkpoint-table" aria-labelledby="checkpoints-title" aria-describedby="checkpoint-note">
         <thead>
-          <tr><th scope="col">Target</th><th scope="col">Breakfast</th><th scope="col">Lunch</th><th scope="col">Dinner</th><th scope="col">Snacks</th><th scope="col">Daily <span>total</span></th></tr>
+          <tr>
+            <th scope="col">After</th>
+            <th scope="col">Morning snack</th>
+            <th scope="col">Breakfast</th>
+            <th scope="col">Lunch</th>
+            <th scope="col">Post-lunch snack</th>
+            <th scope="col">Dinner</th>
+            <th scope="col">Post-dinner snack</th>
+          </tr>
         </thead>
         <tbody>
-          <tr class="calories"><th scope="row">kcal</th><td>640</td><td>640</td><td>640</td><td>520</td><td>2,440</td></tr>
-          <tr class="protein"><th scope="row">Protein</th><td>35 g</td><td>35 g</td><td>35 g</td><td>50 g</td><td>155 g</td></tr>
-          <tr class="carbs"><th scope="row">Carbs</th><td>75 g</td><td>75 g</td><td>75 g</td><td>50 g</td><td>275 g</td></tr>
-          <tr class="fat"><th scope="row">Fat</th><td>22 g</td><td>22 g</td><td>22 g</td><td>14 g</td><td>80 g</td></tr>
+          <tr class="calories"><th scope="row">kcal</th><td>175</td><td>815</td><td>1,455</td><td>1,630</td><td>2,270</td><td>2,440</td></tr>
+          <tr class="protein"><th scope="row">Protein</th><td>17 g</td><td>52 g</td><td>87 g</td><td>104 g</td><td>139 g</td><td>155 g</td></tr>
+          <tr class="carbs"><th scope="row">Carbs</th><td>17 g</td><td>92 g</td><td>167 g</td><td>184 g</td><td>259 g</td><td>275 g</td></tr>
+          <tr class="fat"><th scope="row">Fat</th><td>5 g</td><td>27 g</td><td>49 g</td><td>54 g</td><td>76 g</td><td>80 g</td></tr>
         </tbody>
       </table>
     </section>
@@ -416,28 +428,6 @@ footer span{color:var(--text2)}
     </section>
   </div>
   <p class="nutrition-sub">Grunter · Working, drop and failure sets only. Warm-ups and duplicate imports excluded. Weights in lb as logged.</p>
-
-  <div class="week-heading training-volume"><h2>Training volume · Apple Health</h2><span class="week-range">Mon, Dec 7 &ndash; Sun, Dec 13</span></div>
-  <div class="cg2">
-    <div class="card">
-      <div class="card-lbl">Training volume (minutes)</div>
-      <div class="legend">
-        <div class="li"><div class="ld" style="background:var(--purple)"></div>Strength · 4 sessions</div>
-        <div class="li"><div class="ld" style="background:var(--accent2)"></div>Dedicated cardio · 0 sessions</div>
-      </div>
-      <div style="position:relative;height:200px"><canvas id="trainChart" role="img" aria-label="Training minutes by type for the completed week"></canvas></div>
-      <p class="nutrition-sub">Walking counts toward steps only.</p>
-    </div>
-    <div class="card">
-      <div class="card-lbl">Sessions · Dec 7-13</div>
-      <div id="week-sessions"></div>
-      <p class="nutrition-sub">Calories are active calories.</p>
-    </div>
-  </div>
-  <details class="history">
-    <summary>Training sessions from other weeks</summary>
-    <div id="other-sessions"></div>
-  </details>
 </div>
 
 <!-- ── BODY COMP ──────────────────────────────────────────── -->
@@ -687,50 +677,6 @@ const records={
   '2026-12-13':{kcal:2275.6,carbs:179.9,hrv:43.8,sleepMin:442.5,steps:6891}
 };
 const series=key=>weekDays.map(day=>records[day]?.[key]??null);
-
-// Dedicated sessions only: date, activity, minutes, active kcal, optional distance.
-const sessions=[
-  ['2026-12-14','Strength',86.0,310],
-  ['2026-12-11','Strength',50.21,174],
-  ['2026-12-10','Strength',29.7,108],
-  ['2026-12-09','Strength',66.48,254],
-  ['2026-12-08','Strength',72.42,263],
-  ['2026-12-02','Strength',62.2,213],
-  ['2026-12-01','Strength',63.6,222],
-  ['2026-11-27','Elliptical',18.8,161],
-  ['2026-11-27','Strength',60.6,232],
-  ['2026-11-26','Run',36.7,266,'2.87 mi'],
-  ['2026-11-24','Strength',79.1,294],
-  ['2026-11-20','Strength',63.4,236],
-  ['2026-11-19','Strength',58.4,226],
-  ['2026-11-18','Strength',52.8,197],
-  ['2026-11-17','Run',19.8,150,'1.64 mi'],
-  ['2026-11-17','Strength',75.9,316],
-  ['2026-11-16','Run',21.8,180,'1.79 mi']
-];
-const dedicatedCardio=new Set(['Run','Running','Treadmill','Cycling','Rowing','Stair machine','Elliptical','HIIT']);
-const sessionsByWeek=new Map();
-for(const session of sessions){
-  if(session[1]!=='Strength' && !dedicatedCardio.has(session[1])) continue;
-  const monday=mondayOf(session[0]);
-  if(!sessionsByWeek.has(monday)) sessionsByWeek.set(monday,[]);
-  sessionsByWeek.get(monday).push(session);
-}
-function sessionTable(rows){
-  if(!rows.length) return '<p class="nutrition-sub">No dedicated workouts logged.</p>';
-  const body=rows.map(([day,type,minutes,kcal,distance])=>
-    '<tr><td>'+shortDate(day)+'</td><td>'+type+(distance?' ('+distance+')':'')+
-    '</td><td>'+minutes.toFixed(1)+'</td><td>'+kcal+'</td></tr>').join('');
-  return '<table class="dt"><thead><tr><th>Date</th><th>Activity</th><th>Min</th><th>kcal</th></tr></thead><tbody>'+body+'</tbody></table>';
-}
-const weekSessions=sessionsByWeek.get(weekStart)??[];
-document.getElementById('week-sessions').innerHTML=sessionTable(weekSessions);
-const otherWeeks=[...sessionsByWeek.keys()].filter(start=>start!==weekStart).sort().reverse();
-document.getElementById('other-sessions').innerHTML=otherWeeks.map(start=>
-  '<h4 class="week-label">'+weekLabel(start)+(start===currentMonday?' (in progress)':'')+'</h4>'+
-  sessionTable(sessionsByWeek.get(start))).join('');
-const minutesFor=type=>weekDays.map(day=>weekSessions.reduce((sum,[date,activity,minutes])=>
-  date===day && (activity==='Strength'?'strength':'cardio')===type ? sum+minutes : sum,0));
 
 // -- CHARTS --
 const gc='rgba(255,255,255,0.05)',tc='#7a7672';
@@ -1036,14 +982,16 @@ function createLiftChart(series,missing,onSelect){
     strength:{position:'right',beginAtZero:true,grace:'10%',grid:{display:false},
       ticks:{...ticks,color:'#c8f066',maxTicksLimit:6,precision:0}}
   };
-  options.plugins.tooltip={...tt,callbacks:{
-    title:items=>weekLabel(points[items[0].dataIndex].start),
+  options.plugins.tooltip={...tt,filter:item=>item.raw!=null,callbacks:{
+    title:items=>items.length?weekLabel(points[items[0].dataIndex].start):'',
     label:ctx=>ctx.dataset.label+': '+liftNumber(ctx.raw)+' '+(ctx.dataset.yAxisID==='volume'?barUnit:unit)
   }};
+  const hitWeek=items=>points[items[0]?.index]?.week;
   options.onClick=(_,items)=>{
-    if(items.length) onSelect(points[items[0].index].start);
+    const week=hitWeek(items);
+    if(week) onSelect(week.start);
   };
-  options.onHover=(_,items)=>{liftCanvas.style.cursor=items.length?'pointer':'default';};
+  options.onHover=(_,items)=>{liftCanvas.style.cursor=hitWeek(items)?'pointer':'default';};
   return new Chart(liftCanvas,{type:'bar',options,data:{labels:points.map(p=>shortDate(p.start)),datasets}});
 }
 
@@ -1099,14 +1047,6 @@ for(const area of [allAreas,'Chest','Back','Arms','Legs & glutes','Shoulders','C
 workoutPicker.onchange=chooseWorkout;
 exercisePicker.onchange=renderLift;
 chooseArea(allAreas);
-
-// Training chart
-new Chart(document.getElementById('trainChart'),{type:'bar',data:{
-  labels:weekLabels,
-  datasets:[
-    {label:'Strength',data:minutesFor('strength'),backgroundColor:'#a066f0'},
-    {label:'Dedicated cardio',data:minutesFor('cardio'),backgroundColor:'#66f0c8'}
-  ]},options:base()});
 
 // DEXA chart
 new Chart(document.getElementById('dexaChart'),{type:'bar',data:{
