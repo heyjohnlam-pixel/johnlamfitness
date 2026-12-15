@@ -125,10 +125,10 @@ footer span{color:var(--text2)}
 .macro-flag-action strong{color:var(--text);font-weight:600}
 
 /* Keep each metric's color consistent from the daily target to the meal rows. */
-.daily-grid .calories,.checkpoint-table tr>:nth-child(2){--metric:var(--accent)}
-.daily-grid .protein,.checkpoint-table tr>:nth-child(3){--metric:var(--accent2)}
-.daily-grid .carbs,.checkpoint-table tr>:nth-child(4){--metric:var(--purple)}
-.daily-grid .fat,.checkpoint-table tr>:nth-child(5){--metric:var(--amber)}
+#strategy .calories{--metric:var(--accent)}
+#strategy .protein{--metric:var(--accent2)}
+#strategy .carbs{--metric:var(--purple)}
+#strategy .fat{--metric:var(--amber)}
 .nutrition-heading{font-size:24px;line-height:1.25;letter-spacing:0}
 .nutrition-sub{font-size:13px;color:var(--text2);line-height:1.5;margin-top:5px}
 .daily-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;margin-top:18px;background:var(--border2);border:1px solid var(--border)}
@@ -143,12 +143,11 @@ footer span{color:var(--text2)}
 .checkpoints h3{font-size:19px;line-height:1.25}
 .checkpoint-table{width:100%;margin-top:14px;border-collapse:collapse;table-layout:fixed;background:var(--bg);border:1px solid var(--border)}
 .checkpoint-table th,.checkpoint-table td{padding:13px 20px;border-bottom:1px solid var(--border);text-align:right}
-.checkpoint-table thead th{font-size:12px;font-weight:500;background:var(--bg2);color:var(--metric,var(--text2))}
-.checkpoint-table th:first-child{width:25%;text-align:left}
-.checkpoint-table tbody th,.checkpoint-table tfoot th{font-size:14px;font-weight:500}
+.checkpoint-table thead th{font-size:12px;font-weight:500;background:var(--bg2);color:var(--text2)}
+.checkpoint-table th:first-child{text-align:left}
+.checkpoint-table tbody th{font-size:14px;font-weight:500;color:var(--metric)}
 .checkpoint-table td{font:500 14px var(--mono);color:var(--metric)}
-.checkpoint-table tfoot{background:var(--bg2)}
-.checkpoint-table tfoot td{color:var(--text2)}
+.checkpoint-table tr>:last-child{background:var(--bg2);border-left:1px solid var(--border);color:var(--text2)}
 .scan-note{padding-bottom:12px}
 
 /* STRENGTH PROGRESS */
@@ -207,9 +206,10 @@ footer span{color:var(--text2)}
   .checkpoints{margin-top:24px}
   .checkpoint-table th,.checkpoint-table td{padding:12px 5px}
   .checkpoint-table th:first-child{padding-left:9px}
+  .checkpoint-table thead th:nth-child(2){width:24%}
   .checkpoint-table tr>:last-child{padding-right:9px}
   .checkpoint-table thead th{font-size:11px}
-  .checkpoint-table tbody th,.checkpoint-table tfoot th,.checkpoint-table td{font-size:12px}
+  .checkpoint-table tbody th,.checkpoint-table td{font-size:12px}
   .history .dt td{padding:9px 4px;font-size:12px}
   #areas{grid-template-columns:repeat(3,minmax(0,1fr))}
   #areas button{font-size:12px}
@@ -234,7 +234,7 @@ footer span{color:var(--text2)}
   #areas button{font-size:11px}
   .daily-metric{padding:14px 8px}
   .checkpoint-table th,.checkpoint-table td{padding:11px 3px}
-  .checkpoint-table tbody th,.checkpoint-table tfoot th,.checkpoint-table td{font-size:11px}
+  .checkpoint-table tbody th,.checkpoint-table td{font-size:11px}
 }
 </style>
 </head>
@@ -297,16 +297,14 @@ footer span{color:var(--text2)}
       <p class="nutrition-sub" id="checkpoint-note">Running totals after each meal. Snacks are a separate allowance for the day.</p>
       <table class="checkpoint-table" aria-labelledby="checkpoints-title" aria-describedby="checkpoint-note">
         <thead>
-          <tr><th scope="col">After</th><th scope="col">kcal</th><th scope="col">Protein</th><th scope="col">Carbs</th><th scope="col">Fat</th></tr>
+          <tr><th scope="col">Target</th><th scope="col">Breakfast</th><th scope="col">Lunch</th><th scope="col">Dinner</th><th scope="col">Snacks</th></tr>
         </thead>
         <tbody>
-          <tr><th scope="row">Breakfast</th><td>640</td><td>35 g</td><td>75 g</td><td>22 g</td></tr>
-          <tr><th scope="row">Lunch</th><td>1,280</td><td>70 g</td><td>150 g</td><td>44 g</td></tr>
-          <tr><th scope="row">Dinner</th><td>1,920</td><td>105 g</td><td>225 g</td><td>66 g</td></tr>
+          <tr class="calories"><th scope="row">kcal</th><td>640</td><td>1,280</td><td>1,920</td><td>520</td></tr>
+          <tr class="protein"><th scope="row">Protein</th><td>35 g</td><td>70 g</td><td>105 g</td><td>50 g</td></tr>
+          <tr class="carbs"><th scope="row">Carbs</th><td>75 g</td><td>150 g</td><td>225 g</td><td>50 g</td></tr>
+          <tr class="fat"><th scope="row">Fat</th><td>22 g</td><td>44 g</td><td>66 g</td><td>14 g</td></tr>
         </tbody>
-        <tfoot>
-          <tr><th scope="row">Snacks</th><td>520</td><td>50 g</td><td>50 g</td><td>14 g</td></tr>
-        </tfoot>
       </table>
     </section>
   </section>
