@@ -200,6 +200,11 @@ footer span{color:var(--text2)}
 .lift-key span:nth-child(2)::before{background:var(--accent);width:17px;height:3px}
 .lift-key span:nth-child(3)::before{background:var(--amber);height:8px;width:8px;border-radius:50%}
 #lift-period{font-size:12px;color:var(--text2);margin:-8px 0 14px;line-height:1.5}
+.lift-verdict{--signal:var(--accent2);border-left:3px solid var(--signal);padding:2px 0 2px 13px;margin:0 0 18px}
+.lift-verdict[data-tone="up"]{--signal:var(--accent)}
+.lift-verdict[data-tone="caution"]{--signal:var(--amber)}
+.lift-verdict h4{font-size:15px;line-height:1.35;font-weight:600;color:var(--signal)}
+.lift-verdict p{margin-top:4px;color:var(--text);font-size:14px;line-height:1.5}
 .compare-label{margin:18px 0 4px;color:var(--text2);font-size:12px}
 .lift-log{display:grid;grid-template-columns:minmax(110px,auto) 1fr auto;gap:5px 14px;align-items:center;padding:10px 0;border-top:1px solid var(--border);font-size:13px}
 .lift-log strong{font-weight:500}
@@ -415,6 +420,10 @@ footer span{color:var(--text2)}
     <section class="lift-trend" aria-labelledby="lift-name">
       <h3 id="lift-name"></h3>
       <p id="lift-period"></p>
+      <div class="lift-verdict" id="lift-verdict" role="status" aria-atomic="true">
+        <h4 id="verdict-title"></h4>
+        <p id="verdict-summary"></p>
+      </div>
       <dl id="lift-stats" aria-live="polite"></dl>
       <div class="lift-key" id="lift-key"></div>
       <div class="lift-plot"><canvas id="lift-chart" role="img" aria-label="Weekly strength and training volume"></canvas></div>
@@ -929,6 +938,56 @@ function renderStats(series,week,prior){
   stats.innerHTML=tiles;
 }
 
+function liftVerdict(lift,mode,week,prior){
+  const weighted=mode==='weight';
+  const assisted=mode==='assist';
+  const ongoing=week.start===currentMonday;
+  const reps=n=>liftNumber(n)+(n===1?' rep':' reps');
+  const [lb,n]=week.top;
+  if(!week.complete || week.strength===null){
+    const recorded=mode==='body'?'':assisted?'Least assistance: '+liftNumber(lb)+' lb. ':'Top weight: '+liftNumber(lb)+' lb. ';
+    return ['Incomplete set data',recorded+'Missing rep counts prevent a full comparison.','caution'];
+  }
+  const metric=weighted?'Your estimated one-rep max':assisted?'Your lowest assistance':'Your best set';
+  const value=mode==='body'?reps(week.strength):liftNumber(week.strength)+' lb';
+  const workload=weighted?'Volume':'Total reps';
+  const total=weighted?liftNumber(week.total)+' lb':reps(week.total);
+  if(!prior || !prior.complete || prior.strength===null){
+    const baseline=metric+' was '+value+'. You logged '+total+' across '+week.count+(week.count===1?' set.':' sets.');
+    return prior?['Limited comparison',baseline+' The prior week has incomplete set data.','caution']:
+      ['First logged week',baseline,'neutral'];
+  }
+
+  // Compare the same precision shown on the chart, reversing direction for assistance.
+  const change=Math.sign(Math.round(week.strength*10)-Math.round(prior.strength*10));
+  const direction=assisted?-change:change;
+  const more=week.total>prior.total,less=week.total<prior.total;
+  const [higher,lower,steady]=weighted?
+    ['Estimated strength up','Lower strength estimate','Steady strength estimate']:
+    assisted?['Less assistance used','More assistance used','Same assistance']:
+    ['More reps in your best set','Fewer reps in your best set','Best set unchanged'];
+  let title=steady;
+  if(direction>0) title=higher;
+  else if(direction<0) title=lower;
+  else if(more) title=weighted?'More volume at the same strength estimate':'More total reps';
+
+  const changeText=change===0?' held at ':(change>0?' rose':' fell')+' from '+liftNumber(prior.strength)+' to ';
+  const lines=[metric+changeText+value+'.'];
+
+  // Check all workouts for this lift, but never use later weeks to judge a past record.
+  if(weighted && lb>prior.top[0] && liftLog.get(lift).every(row=>
+    row.start>week.start || row.sets.every(([weight])=>row.start===week.start?weight<=lb:weight<lb))){
+    lines.push('You lifted '+liftNumber(lb)+' lb for '+reps(n)+', your heaviest weight yet.');
+  }
+  const changedSets=(more && week.count>prior.count) || (less && week.count<prior.count);
+  const sets=week.count+(week.count===1?' set':' sets');
+  const context=changedSets?' with '+sets+' instead of '+prior.count:'';
+  const timing=ongoing && less?', but the week is still in progress':ongoing?' so far this week':'';
+  lines.push(workload+(weighted?' is ':' are ')+(more?'higher':less?'lower':'unchanged')+context+timing+'.');
+  const tone=direction>0 || (!direction && more)?'up':direction<0 && !ongoing?'caution':'neutral';
+  return [title,lines.join(' '),tone];
+}
+
 function renderSetHistory(series,week,prior){
   const {mode}=series;
   const weightLabel=mode==='assist'?'Assistance':'Weight';
@@ -1019,6 +1078,10 @@ function renderLift(){
     const week=weeks[i],prior=weeks[i-1];
     document.getElementById('lift-period').textContent=weekLabel(week.start)+
       (week.start===currentMonday?' (in progress)':'')+(prior?' vs '+shortDate(prior.start)+' - '+shortDate(addDays(prior.start,6)):' / First log');
+    const [title,summary,tone]=liftVerdict(lift,mode,week,prior);
+    document.getElementById('lift-verdict').setAttribute('data-tone',tone);
+    document.getElementById('verdict-title').textContent=title;
+    document.getElementById('verdict-summary').textContent=summary;
     renderStats(series,week,prior);
     renderSetHistory(series,week,prior);
     liftCanvas.setAttribute('aria-label',lift+' by calendar week. '+weekLabel(week.start)+': '+
