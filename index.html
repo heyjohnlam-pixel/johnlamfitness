@@ -67,6 +67,10 @@ canvas{max-width:100%}
 .snapshot-menu:focus-within{outline:2px solid var(--accent);outline-offset:3px}
 .week-heading{display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:6px 12px;margin-bottom:16px}
 .week-heading h2{font-weight:600;font-size:18px}
+#recovery-progress{margin-top:24px}
+#progress-days p{display:flex;flex-wrap:wrap;gap:6px 20px;padding:12px 0;border-top:1px solid var(--border);font:13px/1.5 var(--mono);color:var(--text2)}
+#progress-days time{color:var(--accent2);min-width:60px}
+@media(max-width:540px){#progress-days time{width:100%}}
 .week-heading span{font:500 12px var(--mono);color:var(--accent)}
 /* PROGRESS BARS */
 .pr{display:flex;align-items:center;gap:10px;margin-bottom:9px}
@@ -307,14 +311,14 @@ footer span{color:var(--text2)}
   <div>
     <h1>John Lam <span>Fitness Report</span></h1>
     <div class="header-meta">
-      <time id="snapshot-range" datetime="2026-12-14">Dec 14, 2026</time><span>·</span>
+      <time id="snapshot-range" datetime="2026-12-15">Dec 15, 2026</time><span>·</span>
       <span>San Francisco</span>
     </div>
   </div>
   <div style="text-align:right">
     <label class="scan-badge snapshot-menu">
       <select class="snapshot-select" id="snapshot-select" aria-label="Weekly snapshots" onchange="setSnapshot(this.value)">
-        <option value="dec14" selected>Latest dashboard (Dec 14, 2026)</option>
+        <option value="dec15" selected>Latest dashboard (Dec 15, 2026)</option>
         <option value="dec13">Week ending Dec 13</option>
         <option value="dec06">Week ending Dec 6</option>
         <option value="nov29">Week ending Nov 29</option>
@@ -349,12 +353,12 @@ footer span{color:var(--text2)}
 
   <section aria-labelledby="daily-nutrition-title">
     <h2 class="nutrition-heading" id="daily-nutrition-title">Daily nutrition targets</h2>
-    <p class="nutrition-sub">Logged in Cronometer · Dec 14 in progress</p>
+    <p class="nutrition-sub">Cronometer · Dec 15 · No food logged yet</p>
     <dl class="daily-grid">
-      <div class="daily-metric calories"><dt>Calories</dt><dd class="daily-target">2,440 <small>kcal</small></dd><dd class="meal-target"><strong>640 kcal</strong> per meal</dd><dd class="daily-log">2,443 kcal <span>100.1%</span></dd></div>
-      <div class="daily-metric protein"><dt>Protein</dt><dd class="daily-target">155 <small>g</small></dd><dd class="meal-target"><strong>35 g</strong> per meal</dd><dd class="daily-log">154.2 g <span>99.5%</span></dd></div>
-      <div class="daily-metric carbs"><dt>Carbs</dt><dd class="daily-target">275 <small>g</small></dd><dd class="meal-target"><strong>75 g</strong> per meal</dd><dd class="daily-log">263.6 g <span>95.9%</span></dd></div>
-      <div class="daily-metric fat"><dt>Fat</dt><dd class="daily-target">80 <small>g</small></dd><dd class="meal-target"><strong>22 g</strong> per meal</dd><dd class="daily-log">82.1 g <span>102.6%</span></dd></div>
+      <div class="daily-metric calories"><dt>Calories</dt><dd class="daily-target">2,440 <small>kcal</small></dd><dd class="meal-target"><strong>640 kcal</strong> per meal</dd><dd class="daily-log"><span>Pending</span></dd></div>
+      <div class="daily-metric protein"><dt>Protein</dt><dd class="daily-target">155 <small>g</small></dd><dd class="meal-target"><strong>35 g</strong> per meal</dd><dd class="daily-log"><span>Pending</span></dd></div>
+      <div class="daily-metric carbs"><dt>Carbs</dt><dd class="daily-target">275 <small>g</small></dd><dd class="meal-target"><strong>75 g</strong> per meal</dd><dd class="daily-log"><span>Pending</span></dd></div>
+      <div class="daily-metric fat"><dt>Fat</dt><dd class="daily-target">80 <small>g</small></dd><dd class="meal-target"><strong>22 g</strong> per meal</dd><dd class="daily-log"><span>Pending</span></dd></div>
     </dl>
     <section class="checkpoints" aria-labelledby="checkpoints-title">
       <h3 id="checkpoints-title">Cumulative meal targets</h3>
@@ -525,7 +529,7 @@ footer span{color:var(--text2)}
     <div style="font-family:var(--sans);font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);margin-bottom:14px">Nutrition insights -- Dec 7-13</div>
     <div style="display:flex;flex-direction:column;gap:14px">
       <div style="display:flex;gap:13px;align-items:flex-start"><div style="width:26px;height:26px;background:rgba(200,240,102,.12);border-radius:2px;display:flex;align-items:center;justify-content:center;font-family:var(--sans);font-size:12px;font-weight:700;color:#c8f066;flex-shrink:0">1</div><div><div style="font-size:13px;font-weight:600;margin-bottom:3px">Targets remain verified and unchanged</div><div style="font-size:13px;color:var(--text2);line-height:1.65">Cronometer and the latest coach target block both show 2,440 kcal, 155g protein, 275g carbs, and 80g fat.</div></div></div>
-      <div style="display:flex;gap:13px;align-items:flex-start"><div style="width:26px;height:26px;background:rgba(240,184,102,.12);border-radius:2px;display:flex;align-items:center;justify-content:center;font-family:var(--sans);font-size:12px;font-weight:700;color:#f0b866;flex-shrink:0">2</div><div><div style="font-size:13px;font-weight:600;margin-bottom:3px">Logged intake averaged 2,521 kcal</div><div style="font-size:13px;color:var(--text2);line-height:1.65">That's 81 kcal above the daily target. Dec 11 was backfilled to 2,618 kcal, and Dec 12-13 now have entries.</div></div></div>
+      <div style="display:flex;gap:13px;align-items:flex-start"><div style="width:26px;height:26px;background:rgba(240,184,102,.12);border-radius:2px;display:flex;align-items:center;justify-content:center;font-family:var(--sans);font-size:12px;font-weight:700;color:#f0b866;flex-shrink:0">2</div><div><div style="font-size:13px;font-weight:600;margin-bottom:3px">Logged intake averaged 2,521 kcal</div><div style="font-size:13px;color:var(--text2);line-height:1.65">That's 81 kcal above the daily target. Dec 12 was highest at 3,057 kcal. Two days were within 5% of target.</div></div></div>
       <div style="display:flex;gap:13px;align-items:flex-start"><div style="width:26px;height:26px;background:rgba(160,102,240,.12);border-radius:2px;display:flex;align-items:center;justify-content:center;font-family:var(--sans);font-size:12px;font-weight:700;color:#a066f0;flex-shrink:0">3</div><div><div style="font-size:13px;font-weight:600;margin-bottom:3px">Protein met target on three of seven logged days</div><div style="font-size:13px;color:var(--text2);line-height:1.65">Protein averaged 136.5g (88% of target). Carbs averaged 234.1g (85% of target).</div></div></div>
     </div>
   </div>
@@ -571,8 +575,8 @@ footer span{color:var(--text2)}
 <div id="recovery" class="section">
   <div class="week-heading"><h2>Weekly recovery</h2><span class="week-range">Mon, Dec 7 &ndash; Sun, Dec 13</span></div>
   <div class="sg">
-    <div class="sc"><div class="lbl">HRV average</div><div class="val">53.0<sup>ms</sup></div><div class="sub">Range 43.8-66.0 · Dec 7-13</div></div>
-    <div class="sc"><div class="lbl">RHR average</div><div class="val">56.2<sup>bpm</sup></div><div class="sub">Range 52-61 · 6 of 7 days Dec 7-13</div></div>
+    <div class="sc"><div class="lbl">HRV average</div><div class="val">52.9<sup>ms</sup></div><div class="sub">Range 45-65 · Dec 7-13</div></div>
+    <div class="sc"><div class="lbl">RHR average</div><div class="val">55.2<sup>bpm</sup></div><div class="sub">Range 52-58 · 6 of 7 days Dec 7-13</div></div>
     <div class="sc"><div class="lbl">VO2 max</div><div class="val">44.5</div><div class="sub">Last reading of the week · Dec 7</div></div>
     <div class="sc"><div class="lbl">Sleep average</div><div class="val">7<sup>h</sup> 03<sup>m</sup></div><div class="sub">7 wake-ups · Dec 7-13</div></div>
     <div class="sc"><div class="lbl">Weight average</div><div class="val">135.5<sup>lb</sup></div><div class="sub">6 of 7 check-ins · 134.8-137.0 lb</div></div>
@@ -582,9 +586,9 @@ footer span{color:var(--text2)}
   <div class="cg-eq">
     <div class="card">
       <div class="card-lbl">HRV -- Dec 7-13</div>
-      <div class="legend"><div class="li"><div class="ld" style="background:#a066f0"></div>HRV (ms)</div><div class="li"><div class="ld" style="background:#3a3a5a;height:2px;border-radius:0;width:14px"></div>Average (53.0ms)</div></div>
+      <div class="legend"><div class="li"><div class="ld" style="background:#a066f0"></div>HRV (ms)</div><div class="li"><div class="ld" style="background:#3a3a5a;height:2px;border-radius:0;width:14px"></div>Average (52.9ms)</div></div>
       <div style="position:relative;height:200px"><canvas id="hrvChart" role="img" aria-label="HRV trend December 7 to December 13"></canvas></div>
-      <p class="nutrition-sub">Apple Health recorded HRV on all seven days. Sunday had no resting heart rate reading or weight check-in.</p>
+      <p class="nutrition-sub">Apple Health via Cronometer · 7 daily HRV averages in whole milliseconds. Sunday had no resting heart rate or weight check-in.</p>
     </div>
     <div class="card">
       <div class="card-lbl">Time asleep by wake-up date · Dec 7-13</div>
@@ -612,13 +616,17 @@ footer span{color:var(--text2)}
       </div>
     </div>
   </div>
+  <section id="recovery-progress" aria-labelledby="progress-heading" hidden>
+    <div class="week-heading"><h2 id="progress-heading">This week in progress</h2><span id="progress-range"></span></div>
+    <div id="progress-days"></div>
+  </section>
 </div>
 
 </main>
 
 <footer>
   <p>Weekly reports · <span id="footer-range">Mon, Dec 7 &ndash; Sun, Dec 13</span> · Pacific time</p>
-  <p>Coach targets verified · <span id="footer-updated">Dec 14, 2026</span></p>
+  <p>Coach targets verified · <span id="footer-updated">Dec 15, 2026</span></p>
 </footer>
 
 <script>
@@ -692,13 +700,15 @@ document.querySelectorAll('.week-range, #footer-range').forEach(el=>el.textConte
 
 // Daily source values by local date. Missing values stay null; sleep uses wake-up date.
 const records={
-  '2026-12-07':{kcal:2289.6,carbs:232.3,hrv:47,sleepMin:375,steps:9560},
-  '2026-12-08':{kcal:2424.2,carbs:259.2,hrv:46.9,sleepMin:402.5,steps:8881},
-  '2026-12-09':{kcal:2600.6,carbs:208.6,hrv:49.6,sleepMin:362,steps:10392},
-  '2026-12-10':{kcal:2385.7,carbs:232.8,hrv:57.1,sleepMin:325.5,steps:7304},
-  '2026-12-11':{kcal:2617.5,carbs:249.8,hrv:60.9,sleepMin:520.5,steps:17946},
-  '2026-12-12':{kcal:3056.5,carbs:276,hrv:66,sleepMin:536,steps:13512},
-  '2026-12-13':{kcal:2275.6,carbs:179.9,hrv:43.8,sleepMin:442.5,steps:6891}
+  '2026-12-07':{kcal:2289.6,carbs:232.3,hrv:47,rhr:56,sleepMin:375,steps:9560},
+  '2026-12-08':{kcal:2424.2,carbs:259.2,hrv:47,rhr:58,sleepMin:402.5,steps:8881},
+  '2026-12-09':{kcal:2600.6,carbs:208.6,hrv:49,rhr:57,sleepMin:362,steps:10392},
+  '2026-12-10':{kcal:2385.7,carbs:232.8,hrv:57,rhr:52,sleepMin:325.5,steps:7304},
+  '2026-12-11':{kcal:2617.5,carbs:249.8,hrv:60,rhr:56,sleepMin:520.5,steps:17946},
+  '2026-12-12':{kcal:3056.5,carbs:276,hrv:65,rhr:52,sleepMin:536,steps:13512},
+  '2026-12-13':{kcal:2275.6,carbs:179.9,hrv:45,sleepMin:442.5,steps:6891},
+  '2026-12-14':{hrv:55,rhr:57,sleepMin:417,strengthMin:85.98},
+  '2026-12-15':{hrv:54,sleepMin:364}
 };
 const series=key=>weekDays.map(day=>records[day]?.[key]??null);
 
@@ -818,7 +828,8 @@ const trainingStart=rollingStart(reportDate);
 const dateLabel=iso=>shortDate(iso)+', '+iso.slice(0,4);
 const rangeLabel=(start,end)=>(start.slice(0,4)===end.slice(0,4)?shortDate(start):dateLabel(start))+' - '+dateLabel(end);
 const sessionsText=n=>n+(n===1?' session':' sessions');
-document.getElementById('training-range').textContent='Grunter \u00b7 Rolling 3 months \u00b7 '+rangeLabel(trainingStart,reportDate);
+document.getElementById('training-range').textContent='Grunter \u00b7 Rolling 3 months \u00b7 '+rangeLabel(trainingStart,reportDate)+
+  ' \u00b7 Last workout '+shortDate(grunter.map(([date])=>date).filter(date=>date<=reportDate).sort().at(-1));
 
 const liftLog=new Map();
 for(const [date,name,lifts] of grunter){
@@ -1167,13 +1178,31 @@ new Chart(document.getElementById('carbW2'),{type:'bar',data:{labels:weekLabels,
 const hrvVals=series('hrv');
 new Chart(document.getElementById('hrvChart'),{type:'line',data:{labels:weekLabels,datasets:[
   {label:'HRV',data:hrvVals,borderColor:'#a066f0',backgroundColor:'rgba(160,102,240,0.06)',fill:true,pointRadius:2,pointBackgroundColor:'#a066f0',borderWidth:1.5,tension:0.3},
-  {label:'Avg',data:Array(weekLabels.length).fill(53.0),borderColor:'#3a3a5a',backgroundColor:'transparent',pointRadius:0,borderWidth:1,borderDash:[6,4]}
+  {label:'Avg',data:Array(weekLabels.length).fill(52.9),borderColor:'#3a3a5a',backgroundColor:'transparent',pointRadius:0,borderWidth:1,borderDash:[6,4]}
   ]},options:{...base(),scales:{y:{min:0,max:90,grid:{color:gc},ticks:{color:tc,font:{family:'IBM Plex Mono, monospace',size:10},callback:v=>v+'ms'}},x:{grid:{color:gc},ticks:{color:tc,font:{family:'IBM Plex Mono, monospace',size:9},maxRotation:45,autoSkip:true,maxTicksLimit:10}}}}});
 
 const formatHours=value=>{
   const totalMinutes=Math.round(value*60);
   return Math.floor(totalMinutes/60)+'h '+String(totalMinutes%60).padStart(2,'0')+'m';
 };
+// Current-week readings are shown separately and never added to last week's charts.
+const progressDays=document.getElementById('progress-days');
+for(const [date,day] of Object.entries(records)){
+  if(date<currentMonday || date>reportDate) continue;
+  const items=[];
+  if(day.sleepMin!=null) items.push('Sleep '+formatHours(day.sleepMin/60));
+  if(day.hrv!=null) items.push('HRV '+day.hrv+' ms'+(date===reportDate?' so far':''));
+  if(day.rhr!=null) items.push('RHR '+day.rhr+' bpm');
+  if(day.strengthMin!=null) items.push('Strength '+Math.round(day.strengthMin)+' min');
+  if(day.steps!=null) items.push(day.steps.toLocaleString('en-US')+' steps');
+  if(!items.length) continue;
+  const row=document.createElement('p');
+  row.innerHTML='<time datetime="'+date+'">'+shortDate(date)+'</time>'+items.map(item=>'<span>'+item+'</span>').join('');
+  progressDays.append(row);
+}
+document.getElementById('progress-range').textContent=weekLabel(currentMonday);
+document.getElementById('recovery-progress').hidden=!progressDays.children.length;
+
 const sleepVals=series('sleepMin').map(minutes=>minutes===null?null:minutes/60);
 new Chart(document.getElementById('sleepChart'),{type:'bar',data:{labels:weekLabels,datasets:[
   {label:'Sleep',data:sleepVals,backgroundColor:sleepVals.map(v=>v===null?'transparent':v>=7?'#a066f0':v>=6?'#a066f088':'#f06666')}
