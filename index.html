@@ -147,7 +147,8 @@ footer span{color:var(--text2)}
 .checkpoint-table th:first-child{text-align:left}
 .checkpoint-table tbody th{font-size:14px;font-weight:500;color:var(--metric)}
 .checkpoint-table td{font:500 14px var(--mono);color:var(--metric)}
-.checkpoint-table tr>:last-child{background:var(--bg2);border-left:1px solid var(--border);color:var(--text2)}
+.checkpoint-table tr>:last-child{background:var(--bg2);border-left:1px solid var(--border2);color:var(--text)}
+.checkpoint-table thead th:last-child{font-weight:600}
 .scan-note{padding-bottom:12px}
 
 /* STRENGTH PROGRESS */
@@ -204,10 +205,12 @@ footer span{color:var(--text2)}
   .daily-target{font-size:1.65rem}
   .daily-log{font-size:11px}
   .checkpoints{margin-top:24px}
-  .checkpoint-table th,.checkpoint-table td{padding:12px 5px}
-  .checkpoint-table th:first-child{padding-left:9px}
-  .checkpoint-table thead th:nth-child(2){width:24%}
-  .checkpoint-table tr>:last-child{padding-right:9px}
+  .checkpoint-table{table-layout:auto}
+  .checkpoint-table th,.checkpoint-table td{padding:12px 4px}
+  .checkpoint-table td{white-space:nowrap}
+  .checkpoint-table th:first-child{padding-left:7px}
+  .checkpoint-table tr>:last-child{padding-right:7px}
+  .checkpoint-table thead th:last-child span{display:block}
   .checkpoint-table thead th{font-size:11px}
   .checkpoint-table tbody th,.checkpoint-table td{font-size:12px}
   .history .dt td{padding:9px 4px;font-size:12px}
@@ -293,17 +296,17 @@ footer span{color:var(--text2)}
       <div class="daily-metric fat"><dt>Fat</dt><dd class="daily-target">80 <small>g</small></dd><dd class="daily-log">82.1 g <span>102.6%</span></dd></div>
     </dl>
     <section class="checkpoints" aria-labelledby="checkpoints-title">
-      <h3 id="checkpoints-title">Meal checkpoints</h3>
-      <p class="nutrition-sub" id="checkpoint-note">Running totals after each meal. Snacks are a separate allowance for the day.</p>
+      <h3 id="checkpoints-title">Targets by meal</h3>
+      <p class="nutrition-sub" id="checkpoint-note">The snack allowance covers 2&ndash;3 snacks combined.</p>
       <table class="checkpoint-table" aria-labelledby="checkpoints-title" aria-describedby="checkpoint-note">
         <thead>
-          <tr><th scope="col">Target</th><th scope="col">Breakfast</th><th scope="col">Lunch</th><th scope="col">Dinner</th><th scope="col">Snacks</th></tr>
+          <tr><th scope="col">Target</th><th scope="col">Breakfast</th><th scope="col">Lunch</th><th scope="col">Dinner</th><th scope="col">Snacks</th><th scope="col">Daily <span>total</span></th></tr>
         </thead>
         <tbody>
-          <tr class="calories"><th scope="row">kcal</th><td>640</td><td>1,280</td><td>1,920</td><td>520</td></tr>
-          <tr class="protein"><th scope="row">Protein</th><td>35 g</td><td>70 g</td><td>105 g</td><td>50 g</td></tr>
-          <tr class="carbs"><th scope="row">Carbs</th><td>75 g</td><td>150 g</td><td>225 g</td><td>50 g</td></tr>
-          <tr class="fat"><th scope="row">Fat</th><td>22 g</td><td>44 g</td><td>66 g</td><td>14 g</td></tr>
+          <tr class="calories"><th scope="row">kcal</th><td>640</td><td>640</td><td>640</td><td>520</td><td>2,440</td></tr>
+          <tr class="protein"><th scope="row">Protein</th><td>35 g</td><td>35 g</td><td>35 g</td><td>50 g</td><td>155 g</td></tr>
+          <tr class="carbs"><th scope="row">Carbs</th><td>75 g</td><td>75 g</td><td>75 g</td><td>50 g</td><td>275 g</td></tr>
+          <tr class="fat"><th scope="row">Fat</th><td>22 g</td><td>22 g</td><td>22 g</td><td>14 g</td><td>80 g</td></tr>
         </tbody>
       </table>
     </section>
