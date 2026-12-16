@@ -320,7 +320,17 @@ footer span{color:var(--text2)}
 .ci-week:last-child{padding-bottom:0}
 .ci-period h3{font-size:19px;font-weight:600}
 .ci-period time{color:var(--accent);font:500 18px/1.4 var(--mono)}
-.ci-period span{font:12px var(--mono);color:var(--text2)}
+.ci-period .ci-coverage{font:12px var(--mono);color:var(--text2);margin-right:auto}
+.ci-rule{display:flex;flex-wrap:wrap;align-items:center;gap:6px 24px;flex-basis:100%;color:var(--text2);font:12px/1.6 var(--sans)}
+.ci-scale{display:flex;flex-wrap:wrap;gap:3px 14px;font:11px/1.5 var(--mono)}
+.ci-scale span{white-space:nowrap}
+.ci-rule b{color:var(--text);font-weight:500}
+.ci-score{display:flex;align-items:center;gap:10px;font-size:13px;font-weight:500}
+.ci-score strong{color:var(--accent);font:500 19px/1.3 var(--mono)}
+.ci-score small{font:12px var(--mono);color:var(--text2)}
+.ci-meter{display:flex;gap:3px}
+.ci-meter i{background:var(--border2);width:13px;height:7px;border-radius:2px}
+.ci-meter .filled{background:var(--accent)}
 .ci-table{width:100%;border-collapse:collapse;margin:12px 0 18px;font:13px/1.4 var(--mono)}
 .ci-table th,.ci-table td{text-align:right;padding:10px 10px;white-space:nowrap;border-bottom:1px solid var(--border)}
 .ci-table th:first-child{text-align:left;padding-left:0}
@@ -336,20 +346,15 @@ footer span{color:var(--text2)}
 .ci-table .ci-day:nth-child(5){padding-left:16px}
 .ci-day span{display:block;color:var(--state,var(--text3));background:var(--tint,var(--bg2));font-size:12px;padding:8px 2px;border-radius:3px}
 .ci-notes{display:grid;grid-template-columns:1fr 1.25fr;gap:18px 32px}
-.ci-notes h4,.ci-notes summary{font-size:13px;font-weight:600;line-height:1.5}
-.ci-notes h4{color:var(--accent)}
-.ci-notes p{font-size:14px;color:var(--text2);line-height:1.5;margin-top:5px}
+.ci-notes h4{color:var(--accent);font-size:13px;font-weight:600;line-height:1.5}
+.ci-notes p,.ci-coach ul{font-size:14px;color:var(--text2);line-height:1.5;margin-top:5px}
 .ci-coach{padding-left:22px;border-left:1px solid var(--border2)}
-.ci-coach h4{color:var(--accent2)}
-.ci-coach details{margin-top:8px}
-.ci-notes summary{color:var(--accent2);cursor:pointer}
-.ci-coach h4 time{font:12px var(--mono);color:var(--text2)}
-.ci-notes summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
-.ci-notes ol{list-style:none;font-size:13px;line-height:1.5}
-.ci-notes li{display:flex;align-items:baseline;gap:10px;margin-top:8px}
-.ci-notes li time{font:12px var(--mono);color:var(--accent2)}
-.ci-notes small{display:block;font-size:12px;line-height:1.5;color:var(--text2);margin-top:8px}
-.ci-notes details[open] summary{margin-bottom:8px}
+.ci-coach h4,.ci-coach li::marker{color:var(--accent2)}
+.ci-coach time{font:12px var(--mono);color:var(--text2)}
+.ci-coach ul{padding-left:17px}
+.ci-coach li+li{margin-top:5px}
+.ci-coach li time{font-size:11px;white-space:nowrap}
+.ci-coach small{display:block;font-size:12px;line-height:1.5;color:var(--text2);margin-top:8px}
 .ci-mobile{display:none}
 @media(max-width:1120px){
   .ci-table th,.ci-table td{padding:9px 6px}
@@ -376,13 +381,18 @@ footer span{color:var(--text2)}
 @media(max-width:700px){
   .ci-table tbody{grid-template-columns:minmax(0,1fr)}
   .ci-period time{font-size:15px}
-  .ci-period{gap:6px}
-  .ci-period span{font-size:11px}
+  .ci-period{gap:7px}
+  .ci-period .ci-coverage{margin:0;font-size:11px}
+  .ci-scale{justify-content:space-between;width:100%;gap:5px}
+  .ci-scale b{display:block}
+  .ci-score{flex-basis:100%;font-size:12px;gap:7px}
+  .ci-score small{margin-left:auto;font-size:11px}
+  .ci-meter i{width:10px}
   .ci-week{padding:18px 0 22px}
   .ci-table{margin-bottom:8px}
   .ci-key{gap:6px 14px}
   .ci-key span{gap:5px}
-  .ci-notes p{font-size:13px}
+  .ci-notes p,.ci-coach ul{font-size:13px}
 }
 </style>
 </head>
@@ -479,6 +489,13 @@ footer span{color:var(--text2)}
       <span class="ci-low">Below</span>
       <span class="ci-met">On target (&plusmn;5%)</span>
       <span class="ci-high">Above</span>
+    </div>
+    <div class="ci-rule">
+      <p><b>Macro score:</b> Average gap from weekly protein, carb and fat targets, above or below.</p>
+      <div class="ci-scale">
+        <span><b>5/5</b> &le;5%</span><span><b>4/5</b> &le;10%</span><span><b>3/5</b> &le;15%</span>
+        <span><b>2/5</b> &le;20%</span><span><b>1/5</b> &gt;20%</span>
+      </div>
     </div>
   </div>
   <div id="checkin-history"></div>
@@ -825,11 +842,11 @@ const checkinWeeks=[
     headline:'Calories back on target',
     takeaway:'Protein rose 29.4 g per day, but still fell 18.5 g short. Carbs averaged 40.9 g below target. Fat went from 19 g below to 12.5 g above.',
     response:'2026-12-14',
-    feedback:'Hold 2,440 kcal through year-end. Spread protein across meals and move some carbs earlier so dinner is easier to manage.',
-    highlights:[
-      ['01:37','Plan protein across four or five meals. One example is 40, 40, 40 and 35 g.'],
-      ['04:35','Keep the current targets through December, then revisit a winter cut.'],
-      ['07:07','Judge the growth phase by consistent intake, weight trends and stronger lifts together.']
+    feedback:[
+      ['01:37','Split 155 g of protein across 4 or 5 meals. Try 40, 40, 40 and 35 g.'],
+      [null,'Move some carbs earlier so dinner is easier to manage.'],
+      ['04:35','Stay at 2,440 kcal through December, then revisit a winter cut.'],
+      ['07:07','Track food consistency, weight trends and strength gains together.']
     ],
     source:'Check-in notes and Loom transcript'
   },
@@ -838,11 +855,10 @@ const checkinWeeks=[
     headline:'Seven days logged, all four averages below target',
     takeaway:'Calories averaged 623 below the daily goal. Protein had the largest percentage gap, averaging 107.2 g against a goal of 155 g.',
     response:'2026-12-08',
-    feedback:'Keep the logging habit even when meals change. Prioritize fluids and simple foods, then work back toward the same targets.',
-    highlights:[
-      ['02:15','Let appetite and comfort guide portion size.'],
-      ['02:55','Make room for fluids and water-rich foods.'],
-      ['04:27','Keep recording meals even when hitting exact macros is not the priority.']
+    feedback:[
+      ['02:15','Choose simple foods and let your appetite guide portion sizes.'],
+      ['02:55','Prioritize fluids and foods with a high water content.'],
+      ['04:27','Keep logging meals as you work back toward your usual targets, even on days you miss them.']
     ],
     source:'Check-in notes, partial Loom transcript and chapter summary'
   }
@@ -859,18 +875,39 @@ function checkStatus(value,goal){
   return value<goal?['ci-low','Below']:['ci-high','Above'];
 }
 
+function macroScore(totals,targets){
+  const keys=['protein','carbs','fat'];
+  if(keys.some(key=>totals[key]==null || !(targets[key]>0))) return null;
+  const gap=keys.reduce((sum,key)=>{
+    const goal=targets[key]*7;
+    return sum+Math.abs(totals[key]-goal)*100/goal;
+  },0)/keys.length;
+  const points=1+[5,10,15,20].filter(limit=>gap<=limit+1e-9).length;
+  return {points,gap};
+}
+
+function renderMacroScore(score){
+  if(!score) return '<div class="ci-score">Macro score <small>Pending complete logs</small></div>';
+  const bars=[1,2,3,4,5].map(n=>n<=score.points?'<i class="filled"></i>':'<i></i>').join('');
+  return '<div class="ci-score">Macro score <strong>'+score.points+'/5</strong>'+
+    '<span class="ci-meter" aria-hidden="true">'+bars+'</span>'+
+    '<small>'+checkNumber(score.gap)+'% avg gap</small></div>';
+}
+
 function renderCheckin(week){
   const {start,targets,response}=week;
   const dates=diaryDays.map((_,i)=>addDays(start,i));
   const logged=dates.filter(date=>records[date]?.kcal!=null);
   const period=rangeLabel(start,dates[6]);
   const cols=diaryDays.map((name,i)=>'<th scope="col" class="ci-day" title="'+shortDate(dates[i])+'">'+name+'</th>');
+  const totals={};
   const rows=checkinMetrics.map(([key,name,unit])=>{
     const goal=targets[key];
     const digits=key==='kcal'?0:1;
     const values=dates.map(date=>records[date]?.kcal==null?null:records[date][key]??null);
     const known=values.filter(v=>v!=null);
     const total=known.reduce((sum,v)=>sum+Math.round(v*10),0)/10;
+    totals[key]=known.length===7?total:null;
     const avg=known.length?total/known.length:null;
     const [tone,status]=checkStatus(avg,goal);
     const gap=avg==null?null:Math.round((avg/goal-1)*1000)/10;
@@ -885,21 +922,23 @@ function renderCheckin(week){
     });
     return '<tr class="'+(key==='kcal'?'calories':key)+'"><th scope="row">'+name+
       '<span class="ci-unit">'+unit+'</span></th>'+amount('Daily avg',avg,goal)+
-      amount('Weekly total',known.length===7?total:null,goal*7)+
+      amount('Weekly total',totals[key],goal*7)+
       '<td class="ci-status '+tone+'">'+change+' <strong>'+status+'</strong></td>'+days.join('')+'</tr>';
   });
-  const moments=week.highlights.map(([at,point])=>'<li><time datetime="PT'+Number(at.slice(0,2))+
-    'M'+Number(at.slice(-2))+'S">'+at+'</time>'+point+'</li>').join('');
+  const feedback=week.feedback.map(([at,point])=>{
+    const stamp=at?'&nbsp;<time datetime="PT'+Number(at.slice(0,2))+'M'+Number(at.slice(-2))+'S">'+at+'</time>':'';
+    return '<li>'+point+stamp+'</li>';
+  }).join('');
   return '<section class="ci-week" aria-labelledby="week-'+start+'">'+
     '<div class="ci-period"><h3 id="week-'+start+'"><time datetime="'+start+'">'+period+
-    '</time></h3><span>'+logged.length+'/7 days logged</span></div>'+
+    '</time></h3><span class="ci-coverage">'+logged.length+'/7 days logged</span>'+
+    renderMacroScore(macroScore(totals,targets))+'</div>'+
     '<table class="ci-table" aria-label="Nutrition for '+period+'"><thead><tr>'+
     '<th scope="col">Nutrient</th><th scope="col">Daily avg / goal</th><th scope="col">Weekly total / goal</th>'+
     '<th scope="col">Avg vs. goal</th>'+cols.join('')+'</tr></thead><tbody>'+rows.join('')+'</tbody></table>'+
     '<div class="ci-notes"><div><h4>'+week.headline+'</h4><p>'+week.takeaway+'</p></div>'+
     '<div class="ci-coach"><h4>Kevin\'s feedback <time datetime="'+response+'">&middot; '+shortDate(response)+'</time></h4>'+
-    '<p>'+week.feedback+'</p><details><summary>Loom highlights</summary><ol>'+moments+'</ol>'+
-    '<small>'+week.source+'</small></details></div></div></section>';
+    '<ul>'+feedback+'</ul><small>'+week.source+'</small></div></div></section>';
 }
 document.getElementById('checkin-history').innerHTML=checkinWeeks.map(renderCheckin).join('');
 
