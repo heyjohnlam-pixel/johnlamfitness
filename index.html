@@ -453,12 +453,12 @@ footer span{color:var(--text2)}
 
   <section aria-labelledby="daily-nutrition-title">
     <h2 class="nutrition-heading" id="daily-nutrition-title">Daily nutrition targets</h2>
-    <p class="nutrition-sub">Cronometer · Dec 30 · Logged so far</p>
+    <p class="nutrition-sub">Cronometer · Dec 30 · Logged so far, including dinner</p>
     <dl class="daily-grid">
-      <div class="daily-metric calories"><dt>Calories</dt><dd class="daily-target">2,440 <small>kcal</small></dd><dd class="meal-target"><strong>640 kcal</strong> per meal</dd><dd class="daily-log">650 kcal <span>27%</span></dd></div>
-      <div class="daily-metric protein"><dt>Protein</dt><dd class="daily-target">155 <small>g</small></dd><dd class="meal-target"><strong>35 g</strong> per meal</dd><dd class="daily-log">64 g <span>41%</span></dd></div>
-      <div class="daily-metric carbs"><dt>Carbs</dt><dd class="daily-target">275 <small>g</small></dd><dd class="meal-target"><strong>75 g</strong> per meal</dd><dd class="daily-log">62 g <span>23%</span></dd></div>
-      <div class="daily-metric fat"><dt>Fat</dt><dd class="daily-target">80 <small>g</small></dd><dd class="meal-target"><strong>22 g</strong> per meal</dd><dd class="daily-log">18 g <span>23%</span></dd></div>
+      <div class="daily-metric calories"><dt>Calories</dt><dd class="daily-target">2,440 <small>kcal</small></dd><dd class="meal-target"><strong>640 kcal</strong> per meal</dd><dd class="daily-log">2,550 kcal <span>105%</span></dd></div>
+      <div class="daily-metric protein"><dt>Protein</dt><dd class="daily-target">155 <small>g</small></dd><dd class="meal-target"><strong>35 g</strong> per meal</dd><dd class="daily-log">148 g <span>95%</span></dd></div>
+      <div class="daily-metric carbs"><dt>Carbs</dt><dd class="daily-target">275 <small>g</small></dd><dd class="meal-target"><strong>75 g</strong> per meal</dd><dd class="daily-log">213 g <span>77%</span></dd></div>
+      <div class="daily-metric fat"><dt>Fat</dt><dd class="daily-target">80 <small>g</small></dd><dd class="meal-target"><strong>22 g</strong> per meal</dd><dd class="daily-log">105.3 g <span>132%</span></dd></div>
     </dl>
     <section class="checkpoints" aria-labelledby="checkpoints-title">
       <h3 id="checkpoints-title">Cumulative meal targets</h3>
@@ -533,7 +533,7 @@ footer span{color:var(--text2)}
   <div class="ins-list">
     <div class="ins"><div class="ins-ic ia">C</div><div><h4>Carbs fell short every day</h4><p>You averaged 49 g below your daily carb goal and 13 g above your fat goal. Fat was more than 5% over target on five days.</p></div></div>
     <div class="ins"><div class="ins-ic ir">T</div><div><h4>One dedicated cardio session</h4><p>Wednesday's stair workout added 13 minutes of cardio. Tuesday's 73 minutes of walking are separate.</p></div></div>
-    <div class="ins"><div class="ins-ic ia">R</div><div><h4>Recovery data has gaps</h4><p>Only three nights of sleep and two weigh-ins were available. No step counts synced, so there's no way to assess the 10,000-step goal this week.</p></div></div>
+    <div class="ins"><div class="ins-ic ia">R</div><div><h4>Recovery data has gaps</h4><p>Only three nights of sleep and two weigh-ins were available. Step counts could not be verified against the 10,000-step goal.</p></div></div>
   </div>
 
   <div class="st">Top 3 actions for the week ahead</div>
@@ -712,7 +712,7 @@ footer span{color:var(--text2)}
     <div class="sc"><div class="lbl">VO2 max</div><div class="val">46.3</div><div class="sub">1 reading · Dec 22</div></div>
     <div class="sc"><div class="lbl">Sleep average</div><div class="val">7<sup>h</sup> 07<sup>m</sup></div><div class="sub">3 of 7 wake-ups · Dec 25-27</div></div>
     <div class="sc"><div class="lbl">Weight average</div><div class="val">136.9<sup>lb</sup></div><div class="sub">2 of 7 check-ins · 135.4-138.4 lb</div></div>
-    <div class="sc"><div class="lbl">Steps average</div><div class="val">&mdash;</div><div class="sub">0 of 7 days recorded</div></div>
+    <div class="sc"><div class="lbl">Steps average</div><div class="val">&mdash;</div><div class="sub">0 of 7 days verified</div></div>
   </div>
 
   <div class="cg-eq">
@@ -744,7 +744,7 @@ footer span{color:var(--text2)}
       <div style="position:relative;height:180px;margin-bottom:16px"><canvas id="stepsChart" role="img" aria-label="Step goal only; no recorded counts for December 21 to December 27"></canvas></div>
       <div style="padding:10px 0;border-top:1px solid var(--border)">
         <div style="font-size:13px;font-weight:600;margin-bottom:4px">No step counts available</div>
-        <p class="nutrition-sub">Neither the tracker nor Apple Health via Cronometer supplied actual steps for Dec 21-27. The line shows the daily goal only.</p>
+        <p class="nutrition-sub">No counts were available in the tracker or Cronometer for Dec 21-27. The Apple Health export could not be verified. The line shows the daily goal only.</p>
       </div>
     </div>
   </div>
@@ -866,7 +866,7 @@ const records={
   '2026-12-27':{kcal:2630,protein:135.2,carbs:206.2,fat:94.2,hrv:45,rhr:60,sleepMin:333.5},
   '2026-12-28':{kcal:2410.4,protein:135,carbs:246.7,fat:99.6,hrv:40,stairMin:34.18,coreMin:45.66,sleepMin:393},
   '2026-12-29':{kcal:2245,protein:153,carbs:224,fat:64,hrv:47,rhr:55,walkingMin:24.58,stairMin:21.74,vo2:45.29,sleepMin:385.5},
-  '2026-12-30':{kcal:650,protein:64,carbs:62,fat:18,hrv:49,stairMin:28.11,walkingMin:27.73,strengthMin:61.93,vo2:44.76,sleepMin:419}
+  '2026-12-30':{kcal:2550,protein:148,carbs:213,fat:105.3,hrv:49,rhr:71,stairMin:28.11,walkingMin:27.73,strengthMin:61.93,vo2:44.76,sleepMin:419}
 };
 const series=key=>weekDays.map(day=>records[day]?.[key]??null);
 
