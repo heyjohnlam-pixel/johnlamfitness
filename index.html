@@ -307,92 +307,100 @@ footer span{color:var(--text2)}
 }
 /* Weekly nutrition check-ins */
 #checkins{--under:#c2a1ff;--near:var(--accent2);--over:var(--amber)}
-.ci-head,.ci-period,.ci-key{display:flex;align-items:center;gap:10px 18px;flex-wrap:wrap}
-.ci-head,.ci-period{justify-content:space-between}
-.ci-head{padding-bottom:22px}
+.ci-head,.ci-period,.ci-key,.ci-legend{display:flex;align-items:center;gap:10px 18px;flex-wrap:wrap}
+.ci-head,.ci-legend{justify-content:space-between}
+#checkins button{font:500 13px var(--sans);color:var(--text2);background:transparent;border:0;cursor:pointer}
+#checkins button:hover,#checkins button[aria-pressed="true"]{color:var(--accent)}
+#checkins :is(button,summary):focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+#checkins #ci-all{border:1px solid var(--border2);border-radius:5px;padding:9px 13px}
+#checkins #ci-all[aria-pressed="true"]{border-color:var(--accent)}
+#ci-timeline{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px;margin:20px 0 10px}
+#ci-timeline button{padding:8px 8px 12px;border-bottom:2px solid var(--border2)}
+#ci-timeline button[aria-pressed="true"]{background:rgba(200,240,102,.04);border-color:var(--accent)}
+.ci-bars{display:flex;justify-content:space-around;gap:4px;margin-bottom:8px;background:repeating-linear-gradient(to top,var(--border) 0 1px,transparent 1px 14px)}
+.ci-column{height:90px;display:flex;flex-direction:column;justify-content:end;align-items:center;flex:1;gap:3px;font:12px/16px var(--mono);color:var(--text)}
+.ci-column i{display:block;width:86%;max-width:26px;border-radius:3px 3px 0 0;background:var(--accent);height:calc(var(--points)*14px);opacity:calc(.35 + var(--points)*.13)}
+.ci-column.unscored i{border-top:2px dashed var(--text2);background:transparent}
+.ci-legend{align-items:baseline;font-size:12px;line-height:1.5;color:var(--text2)}
+.ci-rule{max-width:530px}
+.ci-rule summary{cursor:pointer;color:var(--text);text-align:right}
+.ci-rule p{margin:6px 0}
+.ci-scale{display:flex;justify-content:space-between;gap:6px;flex-wrap:wrap;font:12px var(--mono)}
+.ci-scale b{color:var(--text);font-weight:500}
+.ci-filter{margin:26px 0 14px}
+.ci-filter h3{font:600 18px var(--sans);margin-right:auto}
 .ci-key{color:var(--text2);font-size:12px}
 .ci-key span{display:flex;align-items:center;gap:7px}
 .ci-key span::before{content:'';background:var(--state);height:8px;width:8px;border-radius:2px}
-.ci-low{--state:var(--under);--tint:rgba(160,102,240,.105)}
-.ci-met{--state:var(--near);--tint:rgba(102,240,200,.09)}
-.ci-high{--state:var(--over);--tint:rgba(240,184,102,.1)}
+.ci-low{--state:var(--under)}
+.ci-met{--state:var(--near)}
+.ci-high{--state:var(--over)}
 .ci-week{padding:23px 0 26px;border-top:1px solid var(--border2)}
 .ci-week:last-child{padding-bottom:0}
-.ci-period h3{font-size:19px;font-weight:600}
-.ci-period time{color:var(--accent);font:500 18px/1.4 var(--mono)}
-.ci-period .ci-coverage{font:12px var(--mono);color:var(--text2);margin-right:auto}
-.ci-rule{display:flex;flex-wrap:wrap;align-items:center;gap:6px 24px;flex-basis:100%;color:var(--text2);font:12px/1.6 var(--sans)}
-.ci-scale{display:flex;flex-wrap:wrap;gap:3px 14px;font:11px/1.5 var(--mono)}
-.ci-scale span{white-space:nowrap}
-.ci-rule b{color:var(--text);font-weight:500}
+.ci-period h3{color:var(--accent);font:500 17px/1.4 var(--mono)}
+.ci-coverage{font:12px var(--mono);color:var(--text2);margin-right:auto}
 .ci-score{display:flex;align-items:center;gap:10px;font-size:13px;font-weight:500}
 .ci-score strong{color:var(--accent);font:500 19px/1.3 var(--mono)}
 .ci-score small{font:12px var(--mono);color:var(--text2)}
 .ci-meter{display:flex;gap:3px}
 .ci-meter i{background:var(--border2);width:13px;height:7px;border-radius:2px}
 .ci-meter .filled{background:var(--accent)}
-.ci-table{width:100%;border-collapse:collapse;margin:12px 0 18px;font:13px/1.4 var(--mono)}
-.ci-table th,.ci-table td{text-align:right;padding:10px 10px;white-space:nowrap;border-bottom:1px solid var(--border)}
-.ci-table th:first-child{text-align:left;padding-left:0}
-.ci-table thead th{font:500 12px var(--sans);color:var(--text2)}
+.ci-review{display:grid;grid-template-columns:minmax(400px,1fr) 1.2fr;gap:32px;margin-top:15px}
+.ci-table{width:100%;align-self:start;border-collapse:collapse;font:13px/1.5 var(--mono)}
+.ci-table th,.ci-table td{text-align:right;white-space:nowrap;border-bottom:1px solid var(--border);padding:8px 0}
+.ci-table th:first-child{text-align:left}
+.ci-table thead th{font:500 12px var(--sans);color:var(--text2);padding-top:0}
 .ci-table tbody th{font:500 14px var(--sans)}
-.ci-table tbody th::before{content:'';display:inline-block;vertical-align:middle;margin-right:9px;height:15px;width:3px;background:var(--metric)}
-.ci-table .ci-unit{font:11px var(--mono);color:var(--text2);margin-left:4px}
-.ci-amount span{color:var(--text2);font-size:12px}
+.ci-table tbody th::before{content:'';display:inline-block;vertical-align:middle;margin-right:8px;height:14px;width:3px;background:var(--metric)}
+.ci-table span{color:var(--text2);font:12px var(--mono)}
 .ci-status{color:var(--state,var(--text2))}
 .ci-status strong{display:inline-block;font:500 12px var(--sans);min-width:64px}
-.ci-table .ci-day{padding:4px 2px;text-align:center;width:6.2%}
-.ci-table .ci-day:last-child{padding-right:0}
-.ci-table .ci-day:nth-child(5){padding-left:16px}
-.ci-day span{display:block;color:var(--state,var(--text3));background:var(--tint,var(--bg2));font-size:12px;padding:8px 2px;border-radius:3px}
-.ci-notes{display:grid;grid-template-columns:1fr 1.25fr;gap:18px 32px}
-.ci-notes h4{color:var(--accent);font-size:13px;font-weight:600;line-height:1.5}
-.ci-notes p,.ci-coach ul{font-size:14px;color:var(--text2);line-height:1.5;margin-top:5px}
-.ci-coach{padding-left:22px;border-left:1px solid var(--border2)}
+.ci-notes{border-left:1px solid var(--border2);padding-left:26px;font:14px/1.5 var(--sans)}
+.ci-coach{margin-top:12px}
+.ci-coach h4{font-size:13px;font-weight:600}
+.ci-coach ul{color:var(--text2);margin-top:4px}
 .ci-coach h4,.ci-coach li::marker{color:var(--accent2)}
 .ci-coach time{font:12px var(--mono);color:var(--text2)}
 .ci-coach ul{padding-left:17px}
 .ci-coach li+li{margin-top:5px}
 .ci-coach li time{font-size:11px;white-space:nowrap}
 .ci-coach small{display:block;font-size:12px;line-height:1.5;color:var(--text2);margin-top:8px}
-.ci-mobile{display:none}
-@media(max-width:1120px){
-  .ci-table th,.ci-table td{padding:9px 6px}
-  .ci-table .ci-day:nth-child(5){padding-left:6px}
-  .ci-table .ci-day{width:5.9%}
-  .ci-day span{font-size:11px}
-}
-@media(max-width:985px){
-  .ci-table,.ci-table tbody{display:block}
-  .ci-table thead{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
-  .ci-table tbody{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 22px}
-  .ci-table tr{display:grid;grid-template-columns:repeat(14,minmax(0,1fr));align-items:center;border-top:1px solid var(--border2);padding:13px 0;row-gap:8px}
-  .ci-table th,.ci-table td{border:0;padding:0;grid-column:span 7}
-  .ci-table tbody th{grid-row:1}
-  .ci-table .ci-status{grid-column:8/-1;grid-row:1}
-  .ci-table .ci-amount:nth-child(2){text-align:left}
-  .ci-table .ci-amount .ci-mobile{display:block;font:11px/1.7 var(--sans)}
-  .ci-table .ci-day,.ci-table .ci-day:nth-child(5){grid-column:span 2;padding:0 1px;width:auto}
-  .ci-day .ci-mobile{display:block;color:var(--text2);font:11px/1.6 var(--sans);margin-bottom:3px}
-  .ci-day span{padding:6px 0}
-  .ci-notes{grid-template-columns:1fr;gap:14px}
-  .ci-coach{padding-left:14px}
+@media(max-width:900px){
+  .ci-review{grid-template-columns:minmax(0,1fr);gap:12px}
+  .ci-notes{border:0;padding:0}
+  .ci-notes:empty{display:none}
+  #ci-timeline{gap:6px}
+  #ci-timeline button{padding:6px 4px 9px}
 }
 @media(max-width:700px){
-  .ci-table tbody{grid-template-columns:minmax(0,1fr)}
-  .ci-period time{font-size:15px}
-  .ci-period{gap:7px}
-  .ci-period .ci-coverage{margin:0;font-size:11px}
-  .ci-scale{justify-content:space-between;width:100%;gap:5px}
+  #ci-timeline{grid-template-columns:repeat(3,minmax(0,1fr));margin-top:12px}
+  .ci-column{height:68px;font-size:11px}
+  .ci-column i{height:calc(var(--points)*10px)}
+  .ci-bars{margin-bottom:4px;background-image:repeating-linear-gradient(to top,var(--border) 0 1px,transparent 1px 10px)}
+  .ci-period h3{font-size:15px}
+  .ci-period,.ci-legend{gap:6px;justify-content:space-between}
+  .ci-coverage{margin:0;font-size:11px}
+  .ci-rule[open] summary{text-align:left}
   .ci-scale b{display:block}
-  .ci-score{flex-basis:100%;font-size:12px;gap:7px}
-  .ci-score small{margin-left:auto;font-size:11px}
+  .ci-scale{font-size:11px}
+  .ci-score{flex-basis:100%;font-size:12px;gap:8px}
+  .ci-score small{font-size:11px}
   .ci-meter i{width:10px}
-  .ci-week{padding:18px 0 22px}
-  .ci-table{margin-bottom:8px}
-  .ci-key{gap:6px 14px}
+  .ci-week{padding:16px 0 19px}
+  .ci-key{gap:6px 12px}
   .ci-key span{gap:5px}
-  .ci-notes p,.ci-coach ul{font-size:13px}
+  .ci-notes,.ci-table tbody th{font-size:13px}
+  .ci-filter{margin:22px 0 12px}
+  .ci-filter .ci-key{order:3;flex-basis:100%}
+  #checkins #ci-all{font-size:12px;padding:7px 10px}
+}
+@media(max-width:455px){
+  .ci-table tbody th span{font-size:10px}
+  .ci-table tbody th::before{margin-right:6px}
+  .ci-table td,.ci-table span{font-size:12px}
+  .ci-status strong{display:block;margin-top:1px;font-size:11px}
+  .ci-table thead th{font-size:11px}
+  .ci-table th,.ci-table td{padding:5px 0}
 }
 </style>
 </head>
@@ -401,14 +409,15 @@ footer span{color:var(--text2)}
   <div>
     <h1>John Lam <span>Fitness Report</span></h1>
     <div class="header-meta">
-      <time id="snapshot-range" datetime="2026-12-15">Dec 15, 2026</time><span>·</span>
+      <time id="snapshot-range" datetime="2026-12-15">Dec 15, 2026</time><time id="checkin-date" datetime="2026-12-30" hidden>Dec 30, 2026</time><span>·</span>
       <span>San Francisco</span>
     </div>
   </div>
   <div style="text-align:right">
     <label class="scan-badge snapshot-menu">
       <select class="snapshot-select" id="snapshot-select" aria-label="Weekly snapshots" onchange="setSnapshot(this.value)">
-        <option value="dec15" selected>Latest dashboard (Dec 15, 2026)</option>
+        <option value="dec15" selected>Latest dashboard</option>
+        <option value="dec15archive">Week ending Dec 20 (as of Dec 15)</option>
         <option value="dec13">Week ending Dec 13</option>
         <option value="dec06">Week ending Dec 6</option>
         <option value="nov29">Week ending Nov 29</option>
@@ -483,20 +492,29 @@ footer span{color:var(--text2)}
   <div class="ci-head">
     <div>
       <h2 class="nutrition-heading">Weekly nutrition check-ins</h2>
-      <p class="nutrition-sub">Cronometer diaries &middot; Monday to Sunday</p>
+      <p class="nutrition-sub" id="ci-range"></p>
     </div>
+  </div>
+  <div id="ci-timeline" role="group" aria-label="Weekly macro scores by month"></div>
+  <div class="ci-legend">
+    <span>Weekly macro score (1&ndash;5)</span>
+    <details class="ci-rule">
+      <summary>How scoring works</summary>
+      <p>Protein, carbs and fat count equally. The score uses the average percentage gap from each goal, above or below. Calories are separate. A dash marks an open week or one with fewer than seven logged days.</p>
+      <div class="ci-scale">
+        <span><b>5/5</b> &le;5%</span><span><b>4/5</b> &le;10%</span><span><b>3/5</b> &le;15%</span>
+        <span><b>2/5</b> &le;20%</span><span><b>1/5</b> &gt;20%</span>
+      </div>
+    </details>
+  </div>
+  <div class="ci-head ci-filter">
+    <h3 id="ci-month" aria-live="polite"></h3>
     <div class="ci-key" aria-label="Target ranges">
       <span class="ci-low">Below</span>
       <span class="ci-met">On target (&plusmn;5%)</span>
       <span class="ci-high">Above</span>
     </div>
-    <div class="ci-rule">
-      <p><b>Macro score:</b> Average gap from weekly protein, carb and fat targets, above or below.</p>
-      <div class="ci-scale">
-        <span><b>5/5</b> &le;5%</span><span><b>4/5</b> &le;10%</span><span><b>3/5</b> &le;15%</span>
-        <span><b>2/5</b> &le;20%</span><span><b>1/5</b> &gt;20%</span>
-      </div>
-    </div>
+    <button id="ci-all" type="button" aria-controls="checkin-history" aria-pressed="false">All weeks</button>
   </div>
   <div id="checkin-history"></div>
 </div>
@@ -744,6 +762,9 @@ footer span{color:var(--text2)}
 </footer>
 
 <script>
+const checkinDate=document.getElementById('checkin-date');
+const checkinThrough=checkinDate.dateTime;
+const dashboardDate=document.getElementById('snapshot-range');
 function showTab(el){
   const id=el.getAttribute('aria-controls');
   const active=document.querySelector('.nav-btn.active');
@@ -754,6 +775,9 @@ function showTab(el){
   el.classList.add('active');
   el.setAttribute('aria-current','page');
   document.getElementById('footer-range').parentElement.hidden=id==='training' || id==='checkins';
+  dashboardDate.hidden=id==='checkins';
+  checkinDate.hidden=id!=='checkins';
+  document.getElementById('footer-updated').textContent=(id==='checkins'?checkinDate:dashboardDate).textContent;
   if(location.hash!=='#'+id) history.replaceState(null,'','#'+id);
   if(document.querySelector('nav').getBoundingClientRect().top<=0){
     window.scrollTo(0,document.querySelector('header').offsetHeight);
@@ -771,6 +795,7 @@ window.addEventListener('hashchange',openLinkedTab);
 openLinkedTab();
 
 const snapshotPages={
+  dec15archive:'snapshots/dec-15-2026.html',
   dec13:'snapshots/dec-13-2026.html',
   dec06:'snapshots/dec-06-2026.html',
   nov29:'snapshots/nov-29-2026.html',
@@ -835,11 +860,138 @@ const records={
 };
 const series=key=>weekDays.map(day=>records[day]?.[key]??null);
 
-// Freeze goals by reporting week. Kevin's response may arrive after that Sunday.
-const checkinWeeks=[
-  {
-    start:'2026-12-07',targets:{kcal:2440,protein:155,carbs:275,fat:80},
-    headline:'Calories back on target',
+// Monday start, logged days, then Cronometer energy consumed, protein, total carbs and fat.
+// Historical aggregates keep food-level data private. The open week excludes today.
+const checkinData=[
+  ['2026-06-29',0,null,null,null,null],
+  ['2026-07-06',7,11703.4,1030.5,1023.4,370.2],
+  ['2026-07-13',7,10726.2,958.6,900,338.7],
+  ['2026-07-20',0,null,null,null,null],
+  ['2026-07-27',7,13725.3,1113.2,1132.3,467.5],
+  ['2026-08-03',7,11605.5,956.7,1104.8,379.5],
+  ['2026-08-10',7,11654.9,1012.4,1104.7,344.3],
+  ['2026-08-17',7,12941,1060.5,1095.5,451.6],
+  ['2026-08-24',7,13019.2,897.3,1106.6,439.4],
+  ['2026-08-31',4,6978.5,625.4,662.5,209.8],
+  ['2026-09-07',6,11653.4,856.5,1027,393.9],
+  ['2026-09-14',7,12489.7,950.2,1033.2,481.9],
+  ['2026-09-21',7,13517.6,988.7,1214.9,489.1],
+  ['2026-09-28',7,12455.5,968,1078,449.3],
+  ['2026-10-05',7,14946.4,955,1233.9,587.4],
+  ['2026-10-12',7,15099.1,1072.8,1375.3,567.5],
+  ['2026-10-19',7,15633.2,1218.3,1257.9,618.5],
+  ['2026-10-26',7,15373,914.3,1217.1,543.3],
+  ['2026-11-02',7,15447.5,1041.6,1506.2,574.9],
+  ['2026-11-09',7,13531.1,861.6,1106.6,481.7],
+  ['2026-11-16',7,15224.4,1081.8,1468.2,421.4],
+  ['2026-11-23',7,14418.1,946.5,1360.5,553.2],
+  ['2026-11-30',7,12717.9,750.2,1480.6,427.1],
+  ['2026-12-07',7,17649.7,955.8,1638.6,647.8],
+  ['2026-12-14',7,16797.2,1047.5,1677.8,628.9],
+  ['2026-12-21',7,17417.3,1066.5,1582.7,651.7],
+  ['2026-12-28',2,4655.4,288,470.7,163.6]
+];
+
+// Match each Monday to its dated coach block, not Cronometer's current default.
+const checkinPlans=[
+  ['2026-06-29',1675,145,150,55],
+  ['2026-08-31',1905,155,175,65],
+  ['2026-10-12',2159,155,225,71],
+  ['2026-10-26',2440,155,275,80]
+];
+
+// Notes belong to the week reviewed. Response dates are separate where verified.
+const checkinNotes={
+  '2026-07-06':{
+    takeaway:'All three macro averages were within 5%. One 130 kcal log may be incomplete.',
+    feedback:[[null,'Keep the progress from the trip going through mid-August.']]
+  },
+  '2026-07-13':{takeaway:'Carbs averaged 21 g below goal. One 130 kcal log may pull the averages down.'},
+  '2026-07-27':{
+    takeaway:'Fat was the biggest gap, averaging nearly 12 g above target.',
+    feedback:[[null,'Return to the usual meal plan and prioritize hydration.']]
+  },
+  '2026-08-03':{
+    takeaway:'Calories and fat were close to target. Protein averaged 8 g low and carbs 8 g high.',
+    feedback:[[null,'Keep the current plan going and check in early if weight reaches the agreed threshold.']]
+  },
+  '2026-08-10':{
+    takeaway:'Protein averaged within 1 g of target. Fat was nearly 6 g below.',
+    feedback:[[null,'Stay consistent through August before the shift to building muscle.']]
+  },
+  '2026-08-17':{
+    takeaway:'Protein and carbs were on target. Fat averaged 9.5 g high.',
+    response:'2026-08-25',
+    feedback:[
+      ['03:15','Plan room for dinners out without repeatedly cutting earlier meals too far.'],
+      ['05:41','Choose protein and vegetables early so there is room for carbs and fat later.']
+    ],
+    source:'Loom summary and chapters'
+  },
+  '2026-08-24':{
+    takeaway:'The last week at 1,675 kcal ended about 17 g short on daily protein.',
+    feedback:[
+      [null,'Raise intake gradually and keep the same tracking habits.'],
+      [null,'Prioritize lean protein as the next plan moves to 155 g a day.']
+    ]
+  },
+  '2026-08-31':{takeaway:'Protein was on target across the four logged days of the new 1,905 kcal plan.'},
+  '2026-09-07':{
+    takeaway:'Calories, carbs and fat were within 5% across six logged days.',
+    feedback:[
+      [null,'Keep the 1,905 kcal target.'],
+      [null,'Log during travel and holidays, even when an estimate is the best available.']
+    ]
+  },
+  '2026-09-14':{
+    takeaway:'Protein and carbs both fell more than 10% short.',
+    feedback:[[null,'Close the remaining macro gaps in the evening, even if it only takes a snack.']]
+  },
+  '2026-09-21':{takeaway:'Carbs came within 2 g of goal. Protein averaged about 14 g low.'},
+  '2026-09-28':{takeaway:'Fat was on target. Both protein and carbs averaged more than 10% low.'},
+  '2026-10-05':{
+    takeaway:'Carbs were close to goal, while fat averaged almost 19 g high.',
+    feedback:[
+      [null,'Keep logging when routines change.'],
+      [null,'Plan three predictable meals and pre-log a flexible dinner when eating out.']
+    ]
+  },
+  '2026-10-12':{
+    takeaway:'The new calorie target was within 2 kcal a day. Carbs were low and fat was high.',
+    feedback:[[null,'Hold the new intake steady and compare the weight trend with progress on key lifts.']]
+  },
+  '2026-10-19':{
+    takeaway:'Calories were close, but fat ran 17 g high and carbs 45 g low.',
+    feedback:[[null,'Move to 2,440 kcal with 155 g protein, 275 g carbs and 80 g fat for the next phase.']]
+  },
+  '2026-10-26':{
+    takeaway:'Against the new coach target, carbs were the largest gap at about 101 g below goal.',
+    feedback:[[null,'Plan meals and drinks around the usual targets instead of cutting baseline calories for the holidays.']]
+  },
+  '2026-11-02':{takeaway:'Protein and fat were on target. Carbs averaged almost 60 g low.'},
+  '2026-11-09':{takeaway:'All four averages were low. Carbs were furthest off, at 158 g against 275 g.'},
+  '2026-11-16':{
+    takeaway:'Protein returned to target, but carbs and fat were both about 24% low.',
+    feedback:[
+      [null,'Build more meals around whole foods while keeping calories and macros in focus.'],
+      [null,'Keep check-ins consistent so plan changes are based on several comparable weeks.']
+    ]
+  },
+  '2026-11-23':{
+    takeaway:'Fat was close to goal. Carbs averaged about 81 g low.',
+    feedback:[[null,'Hold the plan and bring intake closer to 2,440 kcal each day.']]
+  },
+  '2026-11-30':{
+    takeaway:'Calories averaged 623 below the daily goal. Protein had the largest percentage gap, averaging 107.2 g against a goal of 155 g.',
+    response:'2026-12-08',
+    feedback:[
+      ['02:15','Choose simple foods and let your appetite guide portion sizes.'],
+      ['02:55','Prioritize fluids and foods with a high water content.'],
+      ['04:27','Keep logging meals as you work back toward your usual targets, even on days you miss them.']
+    ],
+    source:'Check-in notes, partial Loom transcript and chapter summary'
+  },
+  '2026-12-07':{
     takeaway:'Protein rose 29.4 g per day, but still fell 18.5 g short. Carbs averaged 40.9 g below target. Fat went from 19 g below to 12.5 g above.',
     response:'2026-12-14',
     feedback:[
@@ -850,24 +1002,21 @@ const checkinWeeks=[
     ],
     source:'Check-in notes and Loom transcript'
   },
-  {
-    start:'2026-11-30',targets:{kcal:2440,protein:155,carbs:275,fat:80},
-    headline:'Seven days logged, all four averages below target',
-    takeaway:'Calories averaged 623 below the daily goal. Protein had the largest percentage gap, averaging 107.2 g against a goal of 155 g.',
-    response:'2026-12-08',
+  '2026-12-14':{
+    takeaway:'Protein moved back within 5% of target. The carb shortfall narrowed to 35 g a day.',
     feedback:[
-      ['02:15','Choose simple foods and let your appetite guide portion sizes.'],
-      ['02:55','Prioritize fluids and foods with a high water content.'],
-      ['04:27','Keep logging meals as you work back toward your usual targets, even on days you miss them.']
-    ],
-    source:'Check-in notes, partial Loom transcript and chapter summary'
-  }
-];
+      [null,'Swap foods freely within the meal targets. Spread a protein shortfall across the next meals.'],
+      [null,'For a richer dinner, leave room for carbs and fat while keeping protein in earlier meals.'],
+      [null,'Keep logging during the holidays, including meals that go over plan.']
+    ]
+  },
+  '2026-12-21':{takeaway:'Calories and protein stayed on target. Carbs averaged 49 g low and fat 13 g high.'},
+  '2026-12-28':{takeaway:'Calories and fat are within 5% so far. Protein averaged 11 g below goal and carbs about 40 g below.'}
+};
 
 const checkinMetrics=[
   ['kcal','Calories','kcal'],['protein','Protein','g'],['carbs','Carbs','g'],['fat','Fat','g']
 ];
-const diaryDays=['Mon','Tue','Wed','Thu','Fri','Sat','Sun'];
 const checkNumber=(value,digits=1)=>value.toLocaleString('en-US',{maximumFractionDigits:digits});
 function checkStatus(value,goal){
   if(value==null) return ['','Unlogged'];
@@ -886,61 +1035,92 @@ function macroScore(totals,targets){
   return {points,gap};
 }
 
-function renderMacroScore(score){
-  if(!score) return '<div class="ci-score">Macro score <small>Pending complete logs</small></div>';
+function renderMacroScore(score,open){
+  if(!score) return '<div class="ci-score"><small>'+(open?'In progress':'Unscored')+'</small></div>';
   const bars=[1,2,3,4,5].map(n=>n<=score.points?'<i class="filled"></i>':'<i></i>').join('');
   return '<div class="ci-score">Macro score <strong>'+score.points+'/5</strong>'+
     '<span class="ci-meter" aria-hidden="true">'+bars+'</span>'+
     '<small>'+checkNumber(score.gap)+'% avg gap</small></div>';
 }
 
-function renderCheckin(week){
-  const {start,targets,response}=week;
-  const dates=diaryDays.map((_,i)=>addDays(start,i));
-  const logged=dates.filter(date=>records[date]?.kcal!=null);
-  const period=rangeLabel(start,dates[6]);
-  const cols=diaryDays.map((name,i)=>'<th scope="col" class="ci-day" title="'+shortDate(dates[i])+'">'+name+'</th>');
-  const totals={};
+const checkinWeeks=checkinData.map(([start,days,kcal,protein,carbs,fat])=>{
+  const [,energy,p,c,f]=checkinPlans.filter(([date])=>date<=start).at(-1);
+  const targets={kcal:energy,protein:p,carbs:c,fat:f};
+  const totals={kcal,protein,carbs,fat};
+  const sunday=addDays(start,6);
+  const open=sunday>=checkinThrough;
+  const end=open?checkinThrough:sunday;
+  // Group by the last date in view so a cross-month week only appears once.
+  const score=!open && days===7?macroScore(totals,targets):null;
+  return {start,end,month:end.slice(0,7),days,totals,targets,score,open};
+});
+const ciMonths=[...new Set(checkinWeeks.map(week=>week.month))];
+const monthName=month=>new Date(month+'-01').toLocaleDateString('en-US',{
+  month:'long',year:'numeric',timeZone:'UTC'
+});
+
+function renderFeedback(note){
+  if(!note.feedback) return '';
+  const stamp=note.response?' <time datetime="'+note.response+'">&middot; '+shortDate(note.response)+'</time>':'';
+  const bullets=note.feedback.map(([at,point])=>{
+    const time=at?'&nbsp;<time datetime="PT'+Number(at.slice(0,2))+'M'+Number(at.slice(-2))+'S">'+at+'</time>':'';
+    return '<li>'+point+time+'</li>';
+  }).join('');
+  return '<div class="ci-coach"><h4>Kevin\'s feedback'+stamp+'</h4><ul>'+bullets+'</ul>'+
+    (note.source?'<small>'+note.source+'</small>':'')+'</div>';
+}
+
+function renderCheckin({start,end,days,totals,targets,score,open}){
+  const period=shortDate(start)+' &ndash; '+shortDate(end);
+  const coverage=open?days+' logged through '+shortDate(addDays(checkinThrough,-1)):days+'/7 days logged';
+  const header='<section class="ci-week" aria-labelledby="week-'+start+'">'+
+    '<div class="ci-period"><h3 id="week-'+start+'">'+period+'</h3><span class="ci-coverage">'+coverage+'</span>'+
+    renderMacroScore(score,open)+'</div>';
+  if(!days) return header+'<p class="nutrition-sub">'+(open?'Waiting for the first completed food log.':'No food logged in Cronometer.')+'</p></section>';
   const rows=checkinMetrics.map(([key,name,unit])=>{
     const goal=targets[key];
-    const digits=key==='kcal'?0:1;
-    const values=dates.map(date=>records[date]?.kcal==null?null:records[date][key]??null);
-    const known=values.filter(v=>v!=null);
-    const total=known.reduce((sum,v)=>sum+Math.round(v*10),0)/10;
-    totals[key]=known.length===7?total:null;
-    const avg=known.length?total/known.length:null;
+    const avg=totals[key]==null?null:totals[key]/days;
     const [tone,status]=checkStatus(avg,goal);
     const gap=avg==null?null:Math.round((avg/goal-1)*1000)/10;
-    const change=gap==null?'':(gap>0?'+':'')+checkNumber(gap)+'%';
-    const amount=(label,value,goal)=>'<td class="ci-amount"><span class="ci-mobile">'+label+' / goal</span>'+
-      (value==null?'&ndash;':checkNumber(value,digits))+' <span>/ '+checkNumber(goal)+'</span></td>';
-    const days=values.map((v,i)=>{
-      const [color,state]=checkStatus(v,goal);
-      const description=shortDate(dates[i])+': '+(v==null?'':checkNumber(v)+' '+unit+', ')+state;
-      return '<td class="ci-day '+color+'" aria-label="'+description+'" title="'+description+'">'+
-        '<small class="ci-mobile">'+diaryDays[i]+'</small><span>'+(v==null?'&ndash;':checkNumber(v,digits))+'</span></td>';
-    });
+    const change=gap==null?'&ndash;':(gap>0?'+':'')+checkNumber(gap)+'%';
+    const value=avg==null?'&ndash;':checkNumber(avg,key==='kcal'?0:1);
     return '<tr class="'+(key==='kcal'?'calories':key)+'"><th scope="row">'+name+
-      '<span class="ci-unit">'+unit+'</span></th>'+amount('Daily avg',avg,goal)+
-      amount('Weekly total',totals[key],goal*7)+
-      '<td class="ci-status '+tone+'">'+change+' <strong>'+status+'</strong></td>'+days.join('')+'</tr>';
+      ' <span>'+unit+'</span></th><td>'+value+' <span>/ '+checkNumber(goal)+'</span></td>'+
+      '<td class="ci-status '+tone+'">'+change+' <strong>'+status+'</strong></td></tr>';
   });
-  const feedback=week.feedback.map(([at,point])=>{
-    const stamp=at?'&nbsp;<time datetime="PT'+Number(at.slice(0,2))+'M'+Number(at.slice(-2))+'S">'+at+'</time>':'';
-    return '<li>'+point+stamp+'</li>';
-  }).join('');
-  return '<section class="ci-week" aria-labelledby="week-'+start+'">'+
-    '<div class="ci-period"><h3 id="week-'+start+'"><time datetime="'+start+'">'+period+
-    '</time></h3><span class="ci-coverage">'+logged.length+'/7 days logged</span>'+
-    renderMacroScore(macroScore(totals,targets))+'</div>'+
-    '<table class="ci-table" aria-label="Nutrition for '+period+'"><thead><tr>'+
-    '<th scope="col">Nutrient</th><th scope="col">Daily avg / goal</th><th scope="col">Weekly total / goal</th>'+
-    '<th scope="col">Avg vs. goal</th>'+cols.join('')+'</tr></thead><tbody>'+rows.join('')+'</tbody></table>'+
-    '<div class="ci-notes"><div><h4>'+week.headline+'</h4><p>'+week.takeaway+'</p></div>'+
-    '<div class="ci-coach"><h4>Kevin\'s feedback <time datetime="'+response+'">&middot; '+shortDate(response)+'</time></h4>'+
-    '<ul>'+feedback+'</ul><small>'+week.source+'</small></div></div></section>';
+  const note=checkinNotes[start]||{};
+  const takeaway=note.takeaway?'<p>'+note.takeaway+'</p>':'';
+  return header+'<div class="ci-review"><table class="ci-table" aria-label="Daily averages for '+period+'">'+
+    '<thead><tr><th scope="col">Nutrient</th><th scope="col">Daily avg / goal</th>'+
+    '<th scope="col">vs. goal</th></tr></thead><tbody>'+rows.join('')+'</tbody></table>'+
+    '<div class="ci-notes">'+takeaway+renderFeedback(note)+'</div></div></section>';
 }
-document.getElementById('checkin-history').innerHTML=checkinWeeks.map(renderCheckin).join('');
+
+const ciHistory=document.getElementById('checkin-history');
+const ciTimeline=document.getElementById('ci-timeline');
+const ciAll=document.getElementById('ci-all');
+document.getElementById('ci-range').textContent='Cronometer \u00b7 '+monthName(ciMonths[0]).split(' ')[0]+
+  ' to '+dateLabel(checkinThrough)+' \u00b7 Mon-Sun';
+function showCheckinMonth(month){
+  const selected=checkinWeeks.filter(w=>!month || w.month===month);
+  ciTimeline.querySelectorAll('button').forEach(btn=>btn.setAttribute('aria-pressed',btn.dataset.month===month));
+  ciAll.setAttribute('aria-pressed',!month);
+  document.getElementById('ci-month').textContent=month?monthName(month):'All '+selected.length+' weeks';
+  ciHistory.innerHTML=selected.reverse().map(renderCheckin).join('');
+}
+ciTimeline.innerHTML=ciMonths.map(month=>{
+  const bars=checkinWeeks.filter(w=>w.month===month).map(w=>{
+    const n=w.score?.points;
+    const title=shortDate(w.start)+' - '+shortDate(w.end)+': '+(n?n+'/5':w.open?'In progress':'Unscored');
+    return '<span class="ci-column'+(n?'':' unscored')+'" title="'+title+'"><span>'+(n||'&ndash;')+'</span>'+
+      '<i style="--points:'+(n||0)+'"></i></span>';
+  }).join('');
+  return '<button type="button" data-month="'+month+'" aria-controls="checkin-history" aria-label="'+
+    monthName(month)+'"><span class="ci-bars">'+bars+'</span>'+monthName(month).split(' ')[0]+'</button>';
+}).join('');
+ciTimeline.querySelectorAll('button').forEach(btn=>btn.addEventListener('click',()=>showCheckinMonth(btn.dataset.month)));
+ciAll.addEventListener('click',()=>showCheckinMonth(null));
+showCheckinMonth(ciMonths.at(-1));
 
 // -- CHARTS --
 const gc='rgba(255,255,255,0.05)',tc='#7a7672';
