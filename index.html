@@ -409,14 +409,14 @@ footer span{color:var(--text2)}
   <div>
     <h1>John Lam <span>Fitness Report</span></h1>
     <div class="header-meta">
-      <time id="snapshot-range" datetime="2026-12-30">Dec 30, 2026</time><time id="checkin-date" datetime="2026-12-30" hidden>Dec 30, 2026</time><span>·</span>
+      <time id="snapshot-range" datetime="2026-12-31">Dec 31, 2026</time><time id="checkin-date" datetime="2026-12-31" hidden>Dec 31, 2026</time><span>·</span>
       <span>San Francisco</span>
     </div>
   </div>
   <div style="text-align:right">
     <label class="scan-badge snapshot-menu">
       <select class="snapshot-select" id="snapshot-select" aria-label="Weekly snapshots" onchange="setSnapshot(this.value)">
-        <option value="dec30" selected>Latest dashboard</option>
+        <option value="dec31" selected>Latest dashboard</option>
         <option value="dec15archive">Week ending Dec 20 (as of Dec 15)</option>
         <option value="dec13">Week ending Dec 13</option>
         <option value="dec06">Week ending Dec 6</option>
@@ -453,12 +453,12 @@ footer span{color:var(--text2)}
 
   <section aria-labelledby="daily-nutrition-title">
     <h2 class="nutrition-heading" id="daily-nutrition-title">Daily nutrition targets</h2>
-    <p class="nutrition-sub">Cronometer · Dec 30 · Logged so far, including dinner</p>
+    <p class="nutrition-sub">Cronometer · Dec 31 · Logged so far</p>
     <dl class="daily-grid">
-      <div class="daily-metric calories"><dt>Calories</dt><dd class="daily-target">2,440 <small>kcal</small></dd><dd class="meal-target"><strong>640 kcal</strong> per meal</dd><dd class="daily-log">2,550 kcal <span>105%</span></dd></div>
-      <div class="daily-metric protein"><dt>Protein</dt><dd class="daily-target">155 <small>g</small></dd><dd class="meal-target"><strong>35 g</strong> per meal</dd><dd class="daily-log">148 g <span>95%</span></dd></div>
-      <div class="daily-metric carbs"><dt>Carbs</dt><dd class="daily-target">275 <small>g</small></dd><dd class="meal-target"><strong>75 g</strong> per meal</dd><dd class="daily-log">213 g <span>77%</span></dd></div>
-      <div class="daily-metric fat"><dt>Fat</dt><dd class="daily-target">80 <small>g</small></dd><dd class="meal-target"><strong>22 g</strong> per meal</dd><dd class="daily-log">105.3 g <span>132%</span></dd></div>
+      <div class="daily-metric calories"><dt>Calories</dt><dd class="daily-target">2,440 <small>kcal</small></dd><dd class="meal-target"><strong>640 kcal</strong> per meal</dd><dd class="daily-log">170 kcal <span>7%</span></dd></div>
+      <div class="daily-metric protein"><dt>Protein</dt><dd class="daily-target">155 <small>g</small></dd><dd class="meal-target"><strong>35 g</strong> per meal</dd><dd class="daily-log">20 g <span>13%</span></dd></div>
+      <div class="daily-metric carbs"><dt>Carbs</dt><dd class="daily-target">275 <small>g</small></dd><dd class="meal-target"><strong>75 g</strong> per meal</dd><dd class="daily-log">14 g <span>5%</span></dd></div>
+      <div class="daily-metric fat"><dt>Fat</dt><dd class="daily-target">80 <small>g</small></dd><dd class="meal-target"><strong>22 g</strong> per meal</dd><dd class="daily-log">3 g <span>4%</span></dd></div>
     </dl>
     <section class="checkpoints" aria-labelledby="checkpoints-title">
       <h3 id="checkpoints-title">Cumulative meal targets</h3>
@@ -758,7 +758,7 @@ footer span{color:var(--text2)}
 
 <footer>
   <p>Weekly reports · <span id="footer-range">Mon, Dec 21 &ndash; Sun, Dec 27</span> · Pacific time</p>
-  <p>Coach targets verified · <span id="footer-updated">Dec 30, 2026</span></p>
+  <p>Coach targets verified · <span id="footer-updated">Dec 31, 2026</span></p>
 </footer>
 
 <script>
@@ -866,7 +866,8 @@ const records={
   '2026-12-27':{kcal:2630,protein:135.2,carbs:206.2,fat:94.2,hrv:45,rhr:60,sleepMin:333.5},
   '2026-12-28':{kcal:2410.4,protein:135,carbs:246.7,fat:99.6,hrv:40,stairMin:34.18,coreMin:45.66,sleepMin:393},
   '2026-12-29':{kcal:2245,protein:153,carbs:224,fat:64,hrv:47,rhr:55,walkingMin:24.58,stairMin:21.74,vo2:45.29,sleepMin:385.5},
-  '2026-12-30':{kcal:2550,protein:148,carbs:213,fat:105.3,hrv:49,rhr:71,stairMin:28.11,walkingMin:27.73,strengthMin:61.93,vo2:44.76,sleepMin:419}
+  '2026-12-30':{kcal:2550,protein:148,carbs:213,fat:105.3,hrv:45,rhr:70,stairMin:28.11,walkingMin:27.73,strengthMin:61.93,vo2:44.76,sleepMin:419},
+  '2026-12-31':{kcal:170,protein:20,carbs:14,fat:3,hrv:27,sleepMin:381.5}
 };
 const series=key=>weekDays.map(day=>records[day]?.[key]??null);
 
@@ -899,7 +900,7 @@ const checkinData=[
   ['2026-12-07',7,17649.7,955.8,1638.6,647.8],
   ['2026-12-14',7,16797.2,1047.5,1677.8,628.9],
   ['2026-12-21',7,17417.3,1066.5,1582.7,651.7],
-  ['2026-12-28',2,4655.4,288,470.7,163.6]
+  ['2026-12-28',3,7205.4,436,683.7,268.9]
 ];
 
 // Match each Monday to its dated coach block, not Cronometer's current default.
@@ -1021,7 +1022,7 @@ const checkinNotes={
     ]
   },
   '2026-12-21':{takeaway:'Calories and protein stayed on target. Carbs averaged 49 g low and fat 13 g high.'},
-  '2026-12-28':{takeaway:'Calories and fat are within 5% so far. Protein averaged 11 g below goal and carbs about 40 g below.'}
+  '2026-12-28':{takeaway:'Calories averaged within 2% of goal. Carbs were 47 g below target per day, protein 10 g below and fat 10 g above.'}
 };
 
 const checkinMetrics=[
