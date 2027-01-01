@@ -2,7 +2,7 @@
 <html lang="en"><head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>John's Fitness Dashboard · 2026</title>
+<title>John's Fitness Dashboard</title>
 <link rel="icon" href="data:,">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
@@ -314,7 +314,7 @@ footer span{color:var(--text2)}
 #checkins :is(button,summary):focus-visible{outline:2px solid var(--accent);outline-offset:3px}
 #checkins #ci-all{border:1px solid var(--border2);border-radius:5px;padding:9px 13px}
 #checkins #ci-all[aria-pressed="true"]{border-color:var(--accent)}
-#ci-timeline{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px;margin:20px 0 10px}
+#ci-timeline{display:grid;grid-template-columns:repeat(auto-fit,minmax(90px,1fr));gap:12px;margin:20px 0 10px}
 #ci-timeline button{padding:8px 8px 12px;border-bottom:2px solid var(--border2)}
 #ci-timeline button[aria-pressed="true"]{background:rgba(200,240,102,.04);border-color:var(--accent)}
 .ci-bars{display:flex;justify-content:space-around;gap:4px;margin-bottom:8px;background:repeating-linear-gradient(to top,var(--border) 0 1px,transparent 1px 14px)}
@@ -373,10 +373,10 @@ footer span{color:var(--text2)}
   #ci-timeline button{padding:6px 4px 9px}
 }
 @media(max-width:700px){
-  #ci-timeline{grid-template-columns:repeat(3,minmax(0,1fr));margin-top:12px}
+  #ci-timeline{grid-template-columns:repeat(4,minmax(0,1fr));margin-top:12px}
   .ci-column{height:68px;font-size:11px}
   .ci-column i{height:calc(var(--points)*10px)}
-  .ci-bars{margin-bottom:4px;background-image:repeating-linear-gradient(to top,var(--border) 0 1px,transparent 1px 10px)}
+  .ci-bars{gap:2px;margin-bottom:4px;background-image:repeating-linear-gradient(to top,var(--border) 0 1px,transparent 1px 10px)}
   .ci-period h3{font-size:15px}
   .ci-period,.ci-legend{gap:6px;justify-content:space-between}
   .ci-coverage{margin:0;font-size:11px}
@@ -409,14 +409,14 @@ footer span{color:var(--text2)}
   <div>
     <h1>John Lam <span>Fitness Report</span></h1>
     <div class="header-meta">
-      <time id="snapshot-range" datetime="2026-12-31">Dec 31, 2026</time><time id="checkin-date" datetime="2026-12-31" hidden>Dec 31, 2026</time><span>·</span>
+      <time id="snapshot-range" datetime="2027-01-01">Jan 1, 2027</time><time id="checkin-date" datetime="2027-01-01" hidden>Jan 1, 2027</time><span>·</span>
       <span>San Francisco</span>
     </div>
   </div>
   <div style="text-align:right">
     <label class="scan-badge snapshot-menu">
       <select class="snapshot-select" id="snapshot-select" aria-label="Weekly snapshots" onchange="setSnapshot(this.value)">
-        <option value="dec31" selected>Latest dashboard</option>
+        <option value="jan01" selected>Latest dashboard</option>
         <option value="dec15archive">Week ending Dec 20 (as of Dec 15)</option>
         <option value="dec13">Week ending Dec 13</option>
         <option value="dec06">Week ending Dec 6</option>
@@ -453,12 +453,12 @@ footer span{color:var(--text2)}
 
   <section aria-labelledby="daily-nutrition-title">
     <h2 class="nutrition-heading" id="daily-nutrition-title">Daily nutrition targets</h2>
-    <p class="nutrition-sub">Cronometer · Dec 31 · Logged so far</p>
+    <p class="nutrition-sub">Cronometer · Jan 1 · No food logged yet</p>
     <dl class="daily-grid">
-      <div class="daily-metric calories"><dt>Calories</dt><dd class="daily-target">2,440 <small>kcal</small></dd><dd class="meal-target"><strong>640 kcal</strong> per meal</dd><dd class="daily-log">170 kcal <span>7%</span></dd></div>
-      <div class="daily-metric protein"><dt>Protein</dt><dd class="daily-target">155 <small>g</small></dd><dd class="meal-target"><strong>35 g</strong> per meal</dd><dd class="daily-log">20 g <span>13%</span></dd></div>
-      <div class="daily-metric carbs"><dt>Carbs</dt><dd class="daily-target">275 <small>g</small></dd><dd class="meal-target"><strong>75 g</strong> per meal</dd><dd class="daily-log">14 g <span>5%</span></dd></div>
-      <div class="daily-metric fat"><dt>Fat</dt><dd class="daily-target">80 <small>g</small></dd><dd class="meal-target"><strong>22 g</strong> per meal</dd><dd class="daily-log">3 g <span>4%</span></dd></div>
+      <div class="daily-metric calories"><dt>Calories</dt><dd class="daily-target">2,440 <small>kcal</small></dd><dd class="meal-target"><strong>640 kcal</strong> per meal</dd><dd class="daily-log"><span>Pending</span></dd></div>
+      <div class="daily-metric protein"><dt>Protein</dt><dd class="daily-target">155 <small>g</small></dd><dd class="meal-target"><strong>35 g</strong> per meal</dd><dd class="daily-log"><span>Pending</span></dd></div>
+      <div class="daily-metric carbs"><dt>Carbs</dt><dd class="daily-target">275 <small>g</small></dd><dd class="meal-target"><strong>75 g</strong> per meal</dd><dd class="daily-log"><span>Pending</span></dd></div>
+      <div class="daily-metric fat"><dt>Fat</dt><dd class="daily-target">80 <small>g</small></dd><dd class="meal-target"><strong>22 g</strong> per meal</dd><dd class="daily-log"><span>Pending</span></dd></div>
     </dl>
     <section class="checkpoints" aria-labelledby="checkpoints-title">
       <h3 id="checkpoints-title">Cumulative meal targets</h3>
@@ -533,14 +533,14 @@ footer span{color:var(--text2)}
   <div class="ins-list">
     <div class="ins"><div class="ins-ic ia">C</div><div><h4>Carbs fell short every day</h4><p>You averaged 49 g below your daily carb goal and 13 g above your fat goal. Fat was more than 5% over target on five days.</p></div></div>
     <div class="ins"><div class="ins-ic ir">T</div><div><h4>One dedicated cardio session</h4><p>Wednesday's stair workout added 13 minutes of cardio. Tuesday's 73 minutes of walking are separate.</p></div></div>
-    <div class="ins"><div class="ins-ic ia">R</div><div><h4>Recovery data has gaps</h4><p>Only three nights of sleep and two weigh-ins were available. Step counts could not be verified against the 10,000-step goal.</p></div></div>
+    <div class="ins"><div class="ins-ic ia">S</div><div><h4>Six days below 10,000 steps</h4><p>You averaged 6,771 steps a day. Sunday was the only day above goal, with 10,532 steps.</p></div></div>
   </div>
 
   <div class="st">Top 3 actions for the week ahead</div>
   <div class="ins-list">
     <div class="ins"><div class="ins-ic ic">1</div><div><h4>Plan carbs earlier in the day</h4><p>Use the 75 g carb target at breakfast and lunch. Check portions of rice or oats alongside added fats when logging those meals.</p></div></div>
     <div class="ins"><div class="ins-ic ic">2</div><div><h4>Reserve time for cardio</h4><p>Pick a day for a second stair session or a bike ride alongside your strength workouts.</p></div></div>
-    <div class="ins"><div class="ins-ic ic">3</div><div><h4>Fill the step-count gap</h4><p>Check the daily totals in Apple Health and enter any missing counts in the tracker. Leave days without readings blank.</p></div></div>
+    <div class="ins"><div class="ins-ic ic">3</div><div><h4>Check steps after lunch</h4><p>On lower-step days, plan a walk before dinner. Count it toward your step goal, separate from dedicated cardio.</p></div></div>
   </div>
 
 </div>
@@ -707,27 +707,27 @@ footer span{color:var(--text2)}
 <div id="recovery" class="section">
   <div class="week-heading"><h2>Weekly recovery</h2><span class="week-range">Mon, Dec 21 &ndash; Sun, Dec 27</span></div>
   <div class="sg">
-    <div class="sc"><div class="lbl">HRV average</div><div class="val">44.1<sup>ms</sup></div><div class="sub">Range 36-60 · 7 of 7 days</div></div>
-    <div class="sc"><div class="lbl">RHR average</div><div class="val">56.4<sup>bpm</sup></div><div class="sub">Range 52-60 · 5 of 7 days</div></div>
+    <div class="sc"><div class="lbl">HRV average</div><div class="val">42.3<sup>ms</sup></div><div class="sub">Range 25.5-56.8 · 7 of 7 days</div></div>
+    <div class="sc"><div class="lbl">RHR average</div><div class="val">54.7<sup>bpm</sup></div><div class="sub">Range 52-60 · 5 of 7 days</div></div>
     <div class="sc"><div class="lbl">VO2 max</div><div class="val">46.3</div><div class="sub">1 reading · Dec 22</div></div>
-    <div class="sc"><div class="lbl">Sleep average</div><div class="val">7<sup>h</sup> 07<sup>m</sup></div><div class="sub">3 of 7 wake-ups · Dec 25-27</div></div>
-    <div class="sc"><div class="lbl">Weight average</div><div class="val">136.9<sup>lb</sup></div><div class="sub">2 of 7 check-ins · 135.4-138.4 lb</div></div>
-    <div class="sc"><div class="lbl">Steps average</div><div class="val">&mdash;</div><div class="sub">0 of 7 days verified</div></div>
+    <div class="sc"><div class="lbl">Sleep average</div><div class="val">6<sup>h</sup> 54<sup>m</sup></div><div class="sub">7 of 7 wake-ups · Dec 21-27</div></div>
+    <div class="sc"><div class="lbl">Weight average</div><div class="val">137.4<sup>lb</sup></div><div class="sub">3 of 7 check-ins · 135.4-138.4 lb</div></div>
+    <div class="sc"><div class="lbl">Steps average</div><div class="val">6,771</div><div class="sub">7 of 7 days · 1 day at goal</div></div>
   </div>
 
   <div class="cg-eq">
     <div class="card">
       <div class="card-lbl">HRV -- Dec 21-27</div>
-      <div class="legend"><div class="li"><div class="ld" style="background:#a066f0"></div>HRV (ms)</div><div class="li"><div class="ld" style="background:#3a3a5a;height:2px;border-radius:0;width:14px"></div>Average (44.1 ms)</div></div>
+      <div class="legend"><div class="li"><div class="ld" style="background:#a066f0"></div>HRV (ms)</div><div class="li"><div class="ld" style="background:#3a3a5a;height:2px;border-radius:0;width:14px"></div>Average (42.3 ms)</div></div>
       <div style="position:relative;height:200px"><canvas id="hrvChart" role="img" aria-label="HRV trend December 21 to December 27"></canvas></div>
-      <p class="nutrition-sub">Apple Health via Cronometer · Daily HRV averages were available all week. Resting heart rate was missing on Friday and Saturday. Weight uses Monday and Tuesday check-ins only.</p>
+      <p class="nutrition-sub">Apple Health · Daily averages use Pacific dates. Resting heart rate was missing Wednesday and Saturday. Weight uses check-ins from Monday, Tuesday and Sunday.</p>
     </div>
     <div class="card">
       <div class="card-lbl">Time asleep by wake-up date · Dec 21-27</div>
-      <div style="position:relative;height:180px;margin-bottom:16px"><canvas id="sleepChart" role="img" aria-label="Sleep by wake-up date, December 21 to December 27; data available December 25 to 27"></canvas></div>
+      <div style="position:relative;height:180px;margin-bottom:16px"><canvas id="sleepChart" role="img" aria-label="Sleep by wake-up date, December 21 to December 27"></canvas></div>
       <div style="padding:10px 0;border-top:1px solid var(--border)">
-        <div style="font-size:13px;font-weight:600;margin-bottom:4px">3 of 7 nights recorded</div>
-        <p class="nutrition-sub">Apple Health: 7h 04m and 8h 42m, assigned to Dec 25 and 26 from overnight start times and durations. Eight Sleep: 5h 34m on Dec 27. Overlapping records count once.</p>
+        <div style="font-size:13px;font-weight:600;margin-bottom:4px">7 of 7 nights recorded</div>
+        <p class="nutrition-sub">Apple Health supplied Dec 21-26, rounded to the nearest tenth of an hour. Eight Sleep supplied Dec 27 (5h 34m). Each night counts once, on its wake-up date.</p>
       </div>
     </div>
   </div>
@@ -741,16 +741,17 @@ footer span{color:var(--text2)}
     <div class="card">
       <div class="card-lbl">Daily steps -- Dec 21-27</div>
       <div class="legend"><div class="li"><div class="ld" style="background:#66f0c8"></div>10k+</div><div class="li"><div class="ld" style="background:#f06666"></div>Below 10k</div><div class="li"><div class="ld" style="background:#f0b866;height:2px;border-radius:0;width:14px"></div>10k target</div></div>
-      <div style="position:relative;height:180px;margin-bottom:16px"><canvas id="stepsChart" role="img" aria-label="Step goal only; no recorded counts for December 21 to December 27"></canvas></div>
+      <div style="position:relative;height:180px;margin-bottom:16px"><canvas id="stepsChart" role="img" aria-label="Daily steps against the 10,000-step goal, December 21 to December 27"></canvas></div>
       <div style="padding:10px 0;border-top:1px solid var(--border)">
-        <div style="font-size:13px;font-weight:600;margin-bottom:4px">No step counts available</div>
-        <p class="nutrition-sub">No counts were available in the tracker or Cronometer for Dec 21-27. The Apple Health export could not be verified. The line shows the daily goal only.</p>
+        <div style="font-size:13px;font-weight:600;margin-bottom:4px">1 of 7 days at 10,000 steps</div>
+        <p class="nutrition-sub">Apple Health · Daily counts ranged from 2,139 on Friday to 10,532 on Sunday. Walking counts toward steps, not dedicated cardio.</p>
       </div>
     </div>
   </div>
   <section id="recovery-progress" aria-labelledby="progress-heading" hidden>
     <div class="week-heading"><h2 id="progress-heading">This week in progress</h2><span id="progress-range"></span></div>
     <div id="progress-days"></div>
+    <p class="nutrition-sub">Apple Health activity and heart metrics · Check-in weights · Eight Sleep through Dec 31. Jan 1 sleep is incomplete.</p>
   </section>
 </div>
 
@@ -758,7 +759,7 @@ footer span{color:var(--text2)}
 
 <footer>
   <p>Weekly reports · <span id="footer-range">Mon, Dec 21 &ndash; Sun, Dec 27</span> · Pacific time</p>
-  <p>Coach targets verified · <span id="footer-updated">Dec 31, 2026</span></p>
+  <p>Coach targets verified · <span id="footer-updated">Jan 1, 2027</span></p>
 </footer>
 
 <script>
@@ -832,7 +833,11 @@ const mondayOf=iso=>addDays(iso,-((new Date(iso).getUTCDay()+6)%7));
 const shortDate=iso=>new Date(iso).toLocaleDateString('en-US',{month:'short',day:'numeric',timeZone:'UTC'});
 const dateLabel=iso=>shortDate(iso)+', '+iso.slice(0,4);
 const rangeLabel=(start,end)=>(start.slice(0,4)===end.slice(0,4)?shortDate(start):dateLabel(start))+' - '+dateLabel(end);
-const weekLabel=start=>'Mon, '+shortDate(start)+' \u2013 Sun, '+shortDate(addDays(start,6));
+const weekLabel=start=>{
+  const end=addDays(start,6);
+  const first=start.slice(0,4)===end.slice(0,4)?shortDate(start):dateLabel(start);
+  return 'Mon, '+first+' \u2013 Sun, '+dateLabel(end);
+};
 const currentMonday=mondayOf(reportDate);
 const weekStart=addDays(currentMonday,-7);
 const weekDays=Array.from({length:7},(_,i)=>addDays(weekStart,i));
@@ -857,17 +862,18 @@ const records={
   '2026-12-13':{kcal:2275.6,protein:159.9,carbs:179.9,fat:95.3,hrv:45,sleepMin:442.5,steps:6891},
   '2026-12-14':{hrv:55,rhr:57,sleepMin:417,strengthMin:85.98},
   '2026-12-15':{hrv:54,sleepMin:364},
-  '2026-12-21':{kcal:2397.6,protein:185.1,carbs:253.9,fat:78.2,hrv:60,rhr:59,strengthMin:70.59,weight:138.4},
-  '2026-12-22':{kcal:2614.2,protein:141.8,carbs:250.7,fat:97.8,hrv:36,rhr:56,weight:135.4,walkingMin:73.15,vo2:46.27},
-  '2026-12-23':{kcal:2443.9,protein:153.4,carbs:237.3,fat:80,hrv:42,rhr:52,strengthMin:27.75,stairMin:12.99},
-  '2026-12-24':{kcal:2440,protein:153,carbs:229,fat:102.5,hrv:41,rhr:55,strengthMin:83.49},
-  '2026-12-25':{kcal:2374.1,protein:145,carbs:202.6,fat:105.5,hrv:42,sleepMin:424},
-  '2026-12-26':{kcal:2517.5,protein:153,carbs:203,fat:93.5,hrv:43,sleepMin:522},
-  '2026-12-27':{kcal:2630,protein:135.2,carbs:206.2,fat:94.2,hrv:45,rhr:60,sleepMin:333.5},
-  '2026-12-28':{kcal:2410.4,protein:135,carbs:246.7,fat:99.6,hrv:40,stairMin:34.18,coreMin:45.66,sleepMin:393},
-  '2026-12-29':{kcal:2245,protein:153,carbs:224,fat:64,hrv:47,rhr:55,walkingMin:24.58,stairMin:21.74,vo2:45.29,sleepMin:385.5},
-  '2026-12-30':{kcal:2550,protein:148,carbs:213,fat:105.3,hrv:45,rhr:70,stairMin:28.11,walkingMin:27.73,strengthMin:61.93,vo2:44.76,sleepMin:419},
-  '2026-12-31':{kcal:170,protein:20,carbs:14,fat:3,hrv:27,sleepMin:381.5}
+  '2026-12-21':{kcal:2397.6,protein:185.1,carbs:253.9,fat:78.2,hrv:56.78,rhr:56.25,strengthMin:70.59,weight:138.4,steps:4567,sleepMin:438},
+  '2026-12-22':{kcal:2614.2,protein:141.8,carbs:250.7,fat:97.8,hrv:42.69,rhr:52,weight:135.4,walkingMin:73.15,vo2:46.27,steps:8675,sleepMin:438},
+  '2026-12-23':{kcal:2443.9,protein:153.4,carbs:237.3,fat:80,hrv:25.54,strengthMin:27.75,stairMin:12.99,steps:7657,sleepMin:384},
+  '2026-12-24':{kcal:2440,protein:153,carbs:229,fat:102.5,hrv:40.54,rhr:52.8,strengthMin:83.49,steps:6757,sleepMin:426},
+  '2026-12-25':{kcal:2374.1,protein:145,carbs:202.6,fat:105.5,hrv:42.25,sleepMin:522,steps:2139,rhr:52.5},
+  '2026-12-26':{kcal:2517.5,protein:153,carbs:203,fat:93.5,hrv:43.39,sleepMin:354,steps:7068},
+  '2026-12-27':{kcal:2630,protein:135.2,carbs:206.2,fat:94.2,hrv:45.12,rhr:60,sleepMin:333.5,steps:10532,weight:138.4},
+  '2026-12-28':{kcal:2410.4,protein:135,carbs:246.7,fat:99.6,hrv:39.76,stairMin:34.18,coreMin:45.66,sleepMin:393,steps:7128,weight:139.4},
+  '2026-12-29':{kcal:2245,protein:153,carbs:224,fat:64,hrv:46.31,rhr:55,walkingMin:24.58,stairMin:21.74,vo2:45.29,sleepMin:385.5,steps:14282,weight:137.6},
+  '2026-12-30':{kcal:2725,protein:148,carbs:213,fat:105.3,hrv:44.66,rhr:70.75,stairMin:28.11,walkingMin:27.73,strengthMin:61.93,vo2:44.76,sleepMin:419,steps:11314,weight:137.2},
+  '2026-12-31':{kcal:820,protein:60,carbs:69,fat:33,hrv:34.54,sleepMin:381.5,steps:13031,weight:137.6,strengthMin:48.8,stairMin:34.7,walkingMin:32.7,vo2:43.98},
+  '2027-01-01':{sleepPending:true,steps:820}
 };
 const series=key=>weekDays.map(day=>records[day]?.[key]??null);
 
@@ -900,7 +906,7 @@ const checkinData=[
   ['2026-12-07',7,17649.7,955.8,1638.6,647.8],
   ['2026-12-14',7,16797.2,1047.5,1677.8,628.9],
   ['2026-12-21',7,17417.3,1066.5,1582.7,651.7],
-  ['2026-12-28',3,7205.4,436,683.7,268.9]
+  ['2026-12-28',4,8200.4,496,752.7,301.9]
 ];
 
 // Match each Monday to its dated coach block, not Cronometer's current default.
@@ -1022,7 +1028,7 @@ const checkinNotes={
     ]
   },
   '2026-12-21':{takeaway:'Calories and protein stayed on target. Carbs averaged 49 g low and fat 13 g high.'},
-  '2026-12-28':{takeaway:'Calories averaged within 2% of goal. Carbs were 47 g below target per day, protein 10 g below and fat 10 g above.'}
+  '2026-12-28':{takeaway:'Carbs were below target on all four logged days. Only breakfast and lunch were logged on Dec 31, so the averages may understate intake.'}
 };
 
 const checkinMetrics=[
@@ -1110,7 +1116,7 @@ function renderCheckin({start,end,days,totals,targets,score,open}){
 const ciHistory=document.getElementById('checkin-history');
 const ciTimeline=document.getElementById('ci-timeline');
 const ciAll=document.getElementById('ci-all');
-document.getElementById('ci-range').textContent='Cronometer \u00b7 '+monthName(ciMonths[0]).split(' ')[0]+
+document.getElementById('ci-range').textContent='Cronometer \u00b7 '+monthName(ciMonths[0])+
   ' to '+dateLabel(checkinThrough)+' \u00b7 Mon-Sun';
 function showCheckinMonth(month){
   const selected=checkinWeeks.filter(w=>!month || w.month===month);
@@ -1127,7 +1133,7 @@ ciTimeline.innerHTML=ciMonths.map(month=>{
       '<i style="--points:'+(n||0)+'"></i></span>';
   }).join('');
   return '<button type="button" data-month="'+month+'" aria-controls="checkin-history" aria-label="'+
-    monthName(month)+'"><span class="ci-bars">'+bars+'</span>'+monthName(month).split(' ')[0]+'</button>';
+    monthName(month)+'"><span class="ci-bars">'+bars+'</span>'+monthName(month).slice(0,3)+'</button>';
 }).join('');
 ciTimeline.querySelectorAll('button').forEach(btn=>btn.addEventListener('click',()=>showCheckinMonth(btn.dataset.month)));
 ciAll.addEventListener('click',()=>showCheckinMonth(null));
@@ -1136,7 +1142,7 @@ showCheckinMonth(ciMonths.at(-1));
 // -- CHARTS --
 const gc='rgba(255,255,255,0.05)',tc='#7a7672';
 const tt={backgroundColor:'#1a1a1a',borderColor:'rgba(255,255,255,0.1)',borderWidth:1,titleColor:'#f0ede8',bodyColor:'#a8a4a0',titleFont:{family:'Geist, sans-serif',size:12},bodyFont:{family:'IBM Plex Mono, monospace',size:11}};
-const base=(extra={})=>({responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:tt},scales:{x:{grid:{color:gc},ticks:{color:tc,font:{family:'IBM Plex Mono, monospace',size:10}}},y:{grid:{color:gc},ticks:{color:tc,font:{family:'IBM Plex Mono, monospace',size:10}}}}, ...extra});
+const base=(extra={})=>({responsive:true,animation:false,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:tt},scales:{x:{grid:{color:gc},ticks:{color:tc,font:{family:'IBM Plex Mono, monospace',size:10}}},y:{grid:{color:gc},ticks:{color:tc,font:{family:'IBM Plex Mono, monospace',size:10}}}}, ...extra});
 
 // Grunter: primary area per exercise, then dated workouts with [lb, reps, optional set type].
 // The export also included CSV copies of native sets; only the originals are stored.
@@ -1248,7 +1254,7 @@ function rollingStart(end){
 const trainingStart=rollingStart(reportDate);
 const sessionsText=n=>n+(n===1?' session':' sessions');
 document.getElementById('training-range').textContent='Grunter \u00b7 Rolling 3 months \u00b7 '+rangeLabel(trainingStart,reportDate)+
-  ' \u00b7 Last workout '+shortDate(grunter.map(([date])=>date).filter(date=>date<=reportDate).sort().at(-1));
+  ' \u00b7 Last workout '+dateLabel(grunter.map(([date])=>date).filter(date=>date<=reportDate).sort().at(-1));
 
 const liftLog=new Map();
 for(const [date,name,lifts] of grunter){
@@ -1612,13 +1618,15 @@ for(const [date,day] of Object.entries(records)){
   if(date<currentMonday || date>reportDate) continue;
   const items=[];
   if(day.sleepMin!=null) items.push('Sleep '+formatHours(day.sleepMin/60));
-  if(day.hrv!=null) items.push('HRV '+day.hrv+' ms'+(date===reportDate?' so far':''));
-  if(day.rhr!=null) items.push('RHR '+day.rhr+' bpm');
+  else if(day.sleepPending) items.push('Sleep pending');
+  if(day.weight!=null) items.push(day.weight.toFixed(1)+' lb');
+  if(day.hrv!=null) items.push('HRV '+day.hrv.toFixed(1)+' ms'+(date===reportDate?' so far':''));
+  if(day.rhr!=null) items.push('RHR '+day.rhr.toFixed(1)+' bpm');
   if(day.strengthMin!=null) items.push('Strength '+Math.round(day.strengthMin)+' min');
   if(day.coreMin!=null) items.push('Core '+Math.round(day.coreMin)+' min');
   if(day.stairMin!=null) items.push('Stairs '+Math.round(day.stairMin)+' min');
   if(day.vo2!=null) items.push('VO2 max '+day.vo2.toFixed(1));
-  if(day.steps!=null) items.push(day.steps.toLocaleString('en-US')+' steps');
+  if(day.steps!=null) items.push(day.steps.toLocaleString('en-US')+' steps'+(date===reportDate?' so far':''));
   if(!items.length) continue;
   const row=document.createElement('p');
   row.innerHTML='<time datetime="'+date+'">'+shortDate(date)+'</time>'+items.map(item=>'<span>'+item+'</span>').join('');
